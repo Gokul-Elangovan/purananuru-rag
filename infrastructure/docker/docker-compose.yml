@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: purananuru-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: purananuru
+      POSTGRES_USER: purananuru
+      POSTGRES_PASSWORD: purananuru_dev
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U purananuru -d purananuru"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
