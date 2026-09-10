@@ -98,3 +98,6 @@ tmp/
 temp/
 dist/
 build/
+
+# Generated retrieval evaluation reports
+backend/retrieval_evaluation_report.json

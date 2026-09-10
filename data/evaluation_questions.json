@@ -1,0 +1,413 @@
+[
+  {
+    "question_id": "Q01",
+    "category": "English Conceptual",
+    "question": "According to Kudapulaviyanar in Verse 18, what is the relationship between food, water, land, and life?",
+    "options": [
+      "A) Food is secondary to spiritual enlightenment, and land belongs strictly to the gods.",
+      "B) Water is a threat to the land, and those who distribute food are commercial traders.",
+      "C) Land and water must be combined to produce food; therefore, those who give food are the true creators of life and body.",
+      "D) Human life is independent of food, and water should only be stored for domestic cleansing."
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      18
+    ],
+    "explanation": "In Verse 18, the poet Kudapulaviyanar explicitly notes: 'நீரும் நிலமும் புணரியோர் ஈண்டு உடம்பும் உயிரும் படைத்திசினோரே' (Those who have combined land and water in this world have created the body and life), establishing that agricultural sustenance is the foundation of existence."
+  },
+  {
+    "question_id": "Q02",
+    "category": "English Conceptual",
+    "question": "In Verse 182 ('Undal Amma Ivvulagam'), why does the world continue to exist according to the poet Kadalul Maintha Ilamperuvazhuthi?",
+    "options": [
+      "A) Because of the divine protection of Lord Indra and the celestial deities.",
+      "B) Because of noble people who do not eat even sweet nectar alone, do not harbor hatred, and live unselfishly for others.",
+      "C) Because of the abundant physical wealth, gold, and military strength of the Pandiyan kings.",
+      "D) Because the world is eternal and unaffected by human virtues or vices."
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      182
+    ],
+    "explanation": "Verse 182 celebrates noble individuals who do not consume even the nectar of the gods ('இந்திரர் அமிழ்தம்') alone, show no anger or dread, and live entirely for the welfare of others rather than their own self-interest."
+  },
+  {
+    "question_id": "Q03",
+    "category": "English Conceptual",
+    "question": "In Verse 191, what reason does the poet Pisiranthaiyar give for having no grey hair despite his advanced age?",
+    "options": [
+      "A) He uses a secret herbal dye made from forest roots.",
+      "B) He performs daily ascetic rituals and yoga in the mountains.",
+      "C) He resides in a cool climate away from the heat of the agricultural fields.",
+      "D) His wife is virtuous, his children are wise, his servants are loyal, and his king and citizens are noble."
+    ],
+    "correct_answer": "D",
+    "source_verses": [
+      191
+    ],
+    "explanation": "Pisiranthaiyar attributes his youthfulness ('யாண்டு பலவாக நரையிலவாதல்') to his surrounding community: an understanding wife, intelligent children, faithful helpers, a righteous ruler, and wise citizens who live in his town."
+  },
+  {
+    "question_id": "Q04",
+    "category": "English Conceptual",
+    "question": "What is the core philosophical concept of Kaniyan Poongundranar's Verse 192 ('Yadhum Oore Yavarum Kelir') regarding human suffering and fortune?",
+    "options": [
+      "A) Good and evil are sent directly by the gods as punishments or rewards.",
+      "B) Suffering is caused by the misdeeds of our ancestors and must be borne patiently.",
+      "C) Good and evil do not come from others, and pain and its relief are self-caused.",
+      "D) The wealthy are destined for joy, whereas the poor are destined for perpetual suffering."
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      192
+    ],
+    "explanation": "Verse 192 teaches that 'தீதும் நன்றும் பிறர்தர வாரா' (good and evil do not come from others) and that pain and its mitigation are internal, comparing life's journey to a raft guided down a rocky, torrential river."
+  },
+  {
+    "question_id": "Q05",
+    "category": "English Conceptual",
+    "question": "In Verse 3, what advice does Irumpidarthalaiyar give to the Pandiyan king regarding the treatment of poverty?",
+    "options": [
+      "A) The king must ignore the poor to focus his treasury on expanding his military forces.",
+      "B) The king must read the desires of the poor on their faces and remove their poverty immediately.",
+      "C) The king should only feed those who are willing to fight in his army.",
+      "D) The king should distribute charity once a year during the full moon festival."
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      3
+    ],
+    "explanation": "The poet advises Pandiyan Karunkai Olval Perumpeyar Vazhuthi to understand the desires of beggars by reading their faces and to eradicate their poverty immediately ('முன்னம் முகத்தின் உணர்ந்து, அவர் இன்மை தீர்த்தல் வன்மையானே')."
+  },
+  {
+    "question_id": "Q06",
+    "category": "Tamil",
+    "question": "\"இந்திரர் அமிழ்தம் இயைவது ஆயினும் இனிது எனத் தமியர் உண்டலும் இலரே\" (புறநானூறு 182) - இப்பாடல் வரியில் \"தமியர்\" என்பதன் பொருள் என்ன?",
+    "options": [
+      "A) தர்மம் செய்பவர்",
+      "B) தனித்தவர் (தனியாக உண்பவர்)",
+      "C) தமிழ் அறிந்தவர்",
+      "D) கோபப்படுபவர்"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      182
+    ],
+    "explanation": "இப்பாடலில் 'தமியர் உண்டலும் இலரே' என்பது 'தனியாக உண்ண மாட்டார்கள்' என்று பொருள்படும். தமியர் என்றால் தனித்தவர் என்று பொருள்."
+  },
+  {
+    "question_id": "Q07",
+    "category": "Tamil",
+    "question": "\"தீதும் நன்றும் பிறர்தர வாரா\" (புறநானூறு 192) - இப்பாடல் வரி உணர்த்தும் முக்கியக் கருத்து என்ன?",
+    "options": [
+      "A) நன்மையும் தீமையும் பிற மனிதர்களால் நமக்கு வழங்கப்படுகிறது.",
+      "B) விதி மட்டுமே மனிதனின் வாழ்க்கையை முழுமையாகத் தீர்மானிக்கிறது.",
+      "C) நன்மையும் தீமையும் பிறரால் நமக்கு வருவதில்லை; அவை நமது சொந்தச் செயல்களின் விளைவேயாகும்.",
+      "D) அரசனின் செயல்களே குடிமக்களின் நன்மை தீமைகளைத் தீர்மானிக்கின்றன."
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      192
+    ],
+    "explanation": "கணியன் பூங்குன்றனார், ஒருவருடைய நல்வாழ்வும் துன்பமும் பிறரால் ஏற்படுவதில்லை, அவை அவரவர் மனநிலை மற்றும் செயல்களாலேயே ஏற்படுகின்றன என்பதை 'தீதும் நன்றும் பிறர்தர வாரா' என்று விளக்குகிறார்."
+  },
+  {
+    "question_id": "Q08",
+    "category": "Tamil",
+    "question": "\"பாஅல் புளிப்பினும் பகல் இருளினும்\" (புறநானூறு 2) - இப்பாடலில் சேர மன்னனின் சுற்றத்தார் எத்தகைய நிலையிலும் மாறாதவர்கள் என்று உவமிக்கப்படுகிறார்கள்?",
+    "options": [
+      "A) போர் நேரிட்டாலும் தங்களின் செல்வத்தைப் பெருக்கிக் கொள்ளும் சுற்றத்தார்.",
+      "B) பால் புளித்துப் போனாலும், பகல் இருண்டாலும், வேத நெறிகள் மாறினாலும் தங்களின் நேர்மையான நெறியிலிருந்து மாறாதவர்கள்.",
+      "C) நாட்டின் எல்லைகள் மாறினாலும் தங்களின் எல்லையை மாற்றிக் கொள்ளாதவர்கள்.",
+      "D) அரசன் மாறினாலும் தங்களின் விசுவாசத்தை மாற்றிக் கொள்ளாதவர்கள்."
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      2
+    ],
+    "explanation": "பாடல் 2-இல் முரஞ்சியூர் முடிநாகராயர் சேரமானின் அமைச்சர்களை/சுற்றத்தாரைப் பற்றிப் பாடும்போது, இயற்கையே மாறினாலும் அல்லது வேத நெறிகளே மாறினாலும் அவனது சுற்றத்தார் தம் நெறியிலிருந்து மாற மாட்டார்கள் ('திரியாச் சுற்றமொடு') என்று புகழ்கிறார்."
+  },
+  {
+    "question_id": "Q09",
+    "category": "Tamil",
+    "question": "\"நீர் இன்று அமையா யாக்கைக்கு எல்லாம் உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே\" (புறநானூறு 18) - இப்பாடல் வரியில் \"யாக்கை\" என்பதன் பொருள் யாது?",
+    "options": [
+      "A) உலகம்",
+      "B) உரம்",
+      "C) உடம்பு",
+      "D) நீர்நிலை"
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      18
+    ],
+    "explanation": "சங்க இலக்கியத்தில் 'யாக்கை' என்பது மனித உடலைக் குறிக்கும் சொல் ஆகும். உண்டி (உணவு) உடம்பையும் உயிரையும் வளர்ப்பதால், உணவு கொடுத்தவர் உயிர் கொடுத்தவர் ஆகிறார்."
+  },
+  {
+    "question_id": "Q10",
+    "category": "Tamil",
+    "question": "\"ஆன்றவிந்து அடங்கிய கொள்கைச் சான்றோர் பலர் யான் வாழும் ஊரே\" (புறநானூறு 191) - இப்பாடல் வரியின்படி கவிஞர் வாழும் ஊரில் யார் பலர் இருப்பதாகக் கூறப்படுகிறது?",
+    "options": [
+      "A) போர்க்களத்தில் மடிந்த வீர மறவர்கள் பலர்.",
+      "B) அரண்மனையில் உள்ள அரசவைக் கவிஞர்கள் பலர்.",
+      "C) நற்பண்புகள் நிறைந்து மனதை அடக்கிய கொள்கையுடைய சான்றோர்கள் பலர்.",
+      "D) தரும காரியங்களைச் செய்யும் பெருஞ்செல்வந்தர்கள் பலர்."
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      191
+    ],
+    "explanation": "பிசிராந்தையார் தனது நரை இல்லாத் தன்மைக்குக் காரணமாகக் கூறும்போது, தன் ஊரில் உள்ள அறிவு ஒழுக்கங்களில் நிறைந்து மனமடங்கிய சான்றோர்களைக் குறிப்பிடுகிறார்."
+  },
+  {
+    "question_id": "Q11",
+    "category": "Thanglish",
+    "question": "Kaniyan Poongundranar paadina 'Yaadhum oore yaavarum kelir' song la 'kelir' nu varra vaarthaiyoda meaning enna?",
+    "options": [
+      "A) Paghaivar",
+      "B) Uravinar / Relatives",
+      "C) Arasar",
+      "D) Anniyar"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      192
+    ],
+    "explanation": "Kaniyan Poongundranar paadina paadalla 'kelir' nu sonnadhu uravinargalai (relatives). Yaadhum oore yaavarum kelir endral yellam oorum yennoda oor dhan, yella makkanum yennoda uravinargal dhan endru porul."
+  },
+  {
+    "question_id": "Q12",
+    "category": "Thanglish",
+    "question": "Purananuru 2nd song la Perunchotru Uthiyan Cheralathanukku sollapattulla 'perunchotru' nu varra vaarthai enna meaning ah kurikudhu?",
+    "options": [
+      "A) Malaiyila vilayura oru vithiyasamana arisi",
+      "B) Mahabharata porula rendu pakka senaiyukkum kodukapatta alavillaadha virundhu / food",
+      "C) Pulavargalukku kodukapatta thanga kasu",
+      "D) Kovil padaiyal saatham"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      2
+    ],
+    "explanation": "'Perunchotru' endral periya virundhu endru porul. Mahabharata poril Pandavargalukkum Kauravargalukkum Chera mannan varaiyaraindri virundhithan (perunchotru koduthan) endru mudinagarayar paadugiraar."
+  },
+  {
+    "question_id": "Q13",
+    "category": "Thanglish",
+    "question": "Purananuru 18 la Kudapulaviyanar arasargitta 'Nilam neliya neer niruthal vendum' nu solli enna panna solraaru?",
+    "options": [
+      "A) Varanda nelathula nalla aalama kinaru thonda solraaru",
+      "B) Malaiyellam aruthu vivasaaya nelatha samamaaka solraaru",
+      "C) Pallamaana nelathula kulam, kuttai katti malai neera saemikka solraaru",
+      "D) Kadal karayila ethrigal varama paathukaaka solraaru"
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      18
+    ],
+    "explanation": "'Nilam neliya neer niruthal vendum' endral pallamana nilapagudhila madhugu (dams/reservoirs) katti thanneerai thaekka vendum endru porul, idhan moolam vivasaayathai perukalaam."
+  },
+  {
+    "question_id": "Q14",
+    "category": "Thanglish",
+    "question": "Pisiranthaiyar paadina 'Yandu palavaaga naraiyilavaadhal' paadalla 'narai' nu varra vaarthaikku enna artham?",
+    "options": [
+      "A) Narai mudi / Grey hair",
+      "B) Noy / Disease",
+      "C) Maradhi / Memory loss",
+      "D) Kadan / Debt"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      191
+    ],
+    "explanation": "'Narai' endral narai mudi (grey hair) endru porul. Pisiranthaiyarukku vayadhana podhum yavanum naraiyillaadhadharku kaaranam nalla manaivi, makkal matrum nalla aatchi endru paadugirar."
+  },
+  {
+    "question_id": "Q15",
+    "category": "Thanglish",
+    "question": "Purananuru 1st song la Sivanoda thalaimudiyai 'thaazh sadai' nu solranga, idhila 'sadai' nu varra vaarthaiyoda meaning enna?",
+    "options": [
+      "A) Thanga kireedam",
+      "B) Sadai mudi / Matted hair",
+      "C) Periya vil",
+      "D) Kamandalam"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      1
+    ],
+    "explanation": "'Sadai' endral sadai mudi (matted hair/dreadlocks) endru porul. Sivan thaazhndha sadai mudi poliyumbadi thavam seibavan endru kadavul vazhthil paadapadugiradhu."
+  },
+  {
+    "question_id": "Q16",
+    "category": "Exact/Literary Terminology",
+    "question": "The term 'முத்தீ' (Muththī) in Verse 2 refers to which classical concept?",
+    "options": [
+      "A) The three Tamil dynasties: Chera, Chola, and Pandiya.",
+      "B) Three kinds of weapon fire used in siege warfare.",
+      "C) The three sacrificial fires maintained by Vedic Brahmins (Ahavaneeyam, Garuhapathiyam, and Dakshinagni).",
+      "D) The three stages of hot climate in Sangam geography."
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      2
+    ],
+    "explanation": "Literally 'three fires', 'முத்தீ' refers to the three ritual fires maintained by Brahmins, where fawns sleep in their light at dusk ('முத்தீ விளக்கில் துஞ்சும்')."
+  },
+  {
+    "question_id": "Q17",
+    "category": "Exact/Literary Terminology",
+    "question": "The term 'முந்நீர்' (Munneer) in Verse 18 refers to the ocean. What are the three water sources implied in this term?",
+    "options": [
+      "A) Ocean water, river water, and mountain spring water.",
+      "B) Rain water, river water, and spring water.",
+      "C) Dew water, well water, and lake water.",
+      "D) Drinking water, washing water, and cooking water."
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      18
+    ],
+    "explanation": "Literally 'three waters', 'முந்நீர்' is an ancient Tamil poetic term for the sea/ocean, referring to the confluence of rain water ('மழை நீர்'), river water ('ஆற்று நீர்'), and spring water ('ஊற்று நீர்')."
+  },
+  {
+    "question_id": "Q18",
+    "category": "Exact/Literary Terminology",
+    "question": "In Verse 1, the term 'கண்ணி' (Kanni) is used. How does it differ from a 'தார்' (Thār) in classical Tamil literature?",
+    "options": [
+      "A) Kanni is a flower strand worn on the head, while Thar is a garland worn on the chest.",
+      "B) Kanni is a metal crown, while Thar is a woven cotton sash.",
+      "C) Kanni is worn by women, while Thar is worn exclusively by war horses.",
+      "D) Kanni represents defeat, while Thar represents absolute victory."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      1
+    ],
+    "explanation": "Verse 1 says: 'கண்ணி கார் நறுங் கொன்றை, காமர் வண்ண மார்பின் தாருங் கொன்றை'. A 'കണ്ണി' (Kanni) is a floral crown/strand worn on the head, whereas 'தார்' (Thar) is a garland worn across the chest."
+  },
+  {
+    "question_id": "Q19",
+    "category": "Exact/Literary Terminology",
+    "question": "The title 'வானவரம்பன்' (Vanavaramban) used in Verse 2 is a royal epithet. What does it literally mean?",
+    "options": [
+      "A) One who was born in the heavens.",
+      "B) One whose generous hands reach the stars.",
+      "C) One whose kingdom's boundary is the sky.",
+      "D) One who conquered the celestial world of Indra."
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      2
+    ],
+    "explanation": "'வானவரம்பன்' (Vana-varamban) combines 'வானம்' (sky) and 'வரம்பு' (boundary/limit). It refers to the Chera kings, denoting that their authority or fame extends all the way to the sky."
+  },
+  {
+    "question_id": "Q20",
+    "category": "Exact/Literary Terminology",
+    "question": "In the phrase 'உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே' (Verse 18), what does the root term 'உண்டி' (Undi) mean?",
+    "options": [
+      "A) Clothing or vestments",
+      "B) Land or territory",
+      "C) Water or rain",
+      "D) Food or meals"
+    ],
+    "correct_answer": "D",
+    "source_verses": [
+      18
+    ],
+    "explanation": "'உண்டி' (Undi) is the classical Tamil word for food or sustenance. Thus, the phrase means 'those who gave food are those who gave life'."
+  },
+  {
+    "question_id": "Q21",
+    "category": "Thinai-specific",
+    "question": "Purananuru Verses 2 and 18, which praise a king's lineage, valor, and agricultural benevolence, belong to which Thinai?",
+    "options": [
+      "A) முல்லைத் திணை (Mullai Thinai)",
+      "B) பாடாண் திணை (Pādān Thinai)",
+      "C) குறிஞ்சித் திணை (Kurinji Thinai)",
+      "D) வஞ்சித் திணை (Vanji Thinai)"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      2,
+      18
+    ],
+    "explanation": "பாடாண் திணை (Padan Thinai) deals with praising the virtues, strength, generosity, and achievements of a king or hero ('பாடுதற்குரிய தகுதியுடைய ஒரு ஆணின் ஒழுக்கலாறுகளைப் பாடுவது')."
+  },
+  {
+    "question_id": "Q22",
+    "category": "Thinai-specific",
+    "question": "Verse 337, which depicts the refusal of a father to give his daughter in marriage to a powerful king, belongs to which Thurai and Thinai?",
+    "options": [
+      "A) வாகைத் திணை, அரச வாகை (Vakai Thinai, Arasa Vakai)",
+      "B) காஞ்சித் திணை, மகட்பாற் காஞ்சி (Kānji Thinai, Makatpāl Kānji)",
+      "C) கரந்தைத் திணை, வெறியாட்டு (Karanthai Thinai, Veriyattu)",
+      "D) நொச்சித் திணை, செருவிடை வீழ்தல் (Nochi Thinai, Seruvidai Veezhthal)"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      337
+    ],
+    "explanation": "Verse 337 is categorized under 'மகட்பாற் காஞ்சி' (Makatpal Kanji) thurai under 'காஞ்சித் திணை' (Kanji Thinai). It represents the refusal to yield a daughter to a king, symbolizing the transient and destructive nature of royal desire."
+  },
+  {
+    "question_id": "Q23",
+    "category": "Thinai-specific",
+    "question": "Verse 286, where a mother laments that her son was laid on a legless cot and covered in white cloth without achieving a hero's death, belongs to which Thinai?",
+    "options": [
+      "A) கரந்தைத் திணை (Karanthai Thinai)",
+      "B) நெய்தல் திணை (Neythal Thinai)",
+      "C) தும்பைத் திணை (Thumbai Thinai)",
+      "D) பாடாண் திணை (Padan Thinai)"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      286
+    ],
+    "explanation": "Verse 286 is classified under 'கரந்தைத் திணை' (Karanthai Thinai), which traditionally deals with cattle recovery and early defensive skirmishes where young soldiers fall in combat."
+  },
+  {
+    "question_id": "Q24",
+    "category": "Out-of-scope",
+    "question": "Which Sangam anthology is composed entirely of love poems set in the desert (Palai) landscape as musical dialogues, distinct from the public theme of Purananuru?",
+    "options": [
+      "A) கலித்தொகை (Kalithokai)",
+      "B) பதிற்றுப்பத்து (Pathitrupathu)",
+      "C) புறநானூறு (Purananuru)",
+      "D) சிலப்பதிகாரம் (Silappathikaram)"
+    ],
+    "correct_answer": "A",
+    "source_verses": [],
+    "explanation": "This question is out of scope as it pertains to Kalithokai (an Akam/love anthology set to music) rather than the Puram (public/heroic) verses of Purananuru."
+  },
+  {
+    "question_id": "Q25",
+    "category": "Out-of-scope",
+    "question": "What is the primary focus of the 'Porulathikaram' chapter in the Tolkappiyam?",
+    "options": [
+      "A) Detailed rules of spelling and phonetics.",
+      "B) Poetic themes of love (Akam) and public life (Puram), social conventions, and figures of speech.",
+      "C) Detailed recipes for Sangam era temple feasts.",
+      "D) The genealogy of the medieval Chola emperors."
+    ],
+    "correct_answer": "B",
+    "source_verses": [],
+    "explanation": "This question is out of scope because it concerns the grammatical and literary treatise Tolkappiyam, rather than the texts of the Purananuru anthology itself."
+  },
+  {
+    "question_id": "Q26",
+    "category": "Out-of-scope",
+    "question": "In Tirukkural, which chapter contains couplets defining the political characteristics of a righteous sovereign (Iraimatchi), written in the post-Sangam period?",
+    "options": [
+      "A) இறைமாட்சி (Iraimatchi - Chapter 39)",
+      "B) வான்சிறப்பு (Vaansurappu - Chapter 2)",
+      "C) அறன்வலியுறுத்தல் (Aran Valiquruthal - Chapter 4)",
+      "D) குறிப்பறிதல் (Kuripparithal - Chapter 110)"
+    ],
+    "correct_answer": "A",
+    "source_verses": [],
+    "explanation": "This question is out of scope because it tests Tirukkural, a post-Sangam didactive moral text, which is separate from the classical heroic poetry of Purananuru."
+  }
+]
