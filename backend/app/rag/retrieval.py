@@ -3,6 +3,10 @@ from sqlalchemy.orm import Session
 
 from app.models import Verse, VerseEmbedding
 from app.rag.embedding import EmbeddingService, MODEL_NAME
+from app.utils.text_normalizer import normalize_text
+from app.utils.logger import get_logger
+
+logger = get_logger(__name__)
 
 
 EMBEDDING_TYPE = "verse"
@@ -14,7 +18,8 @@ class RetrievalService:
         self.embedding_service = EmbeddingService()
 
     def search(self, query: str, top_k: int = 5) -> list[dict]:
-        query_embedding = self.embedding_service.encode([query])[0]
+        clean_query = normalize_text(query) or query
+        query_embedding = self.embedding_service.encode([clean_query])[0]
 
         distance = VerseEmbedding.embedding.cosine_distance(query_embedding)
         similarity = (1 - distance).label("similarity")
@@ -43,7 +48,9 @@ class RetrievalService:
             .limit(top_k)
         )
 
+        logger.info(f"Dense search query: '{query}' | top_k: {top_k}")
         results = self.db.execute(statement).all()
+        logger.info(f"Dense search returned {len(results)} candidates")
 
         return [
             {

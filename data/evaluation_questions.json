@@ -13,401 +13,1239 @@
     "source_verses": [
       18
     ],
-    "explanation": "In Verse 18, the poet Kudapulaviyanar explicitly notes: 'நீரும் நிலமும் புணரியோர் ஈண்டு உடம்பும் உயிரும் படைத்திசினோரே' (Those who have combined land and water in this world have created the body and life), establishing that agricultural sustenance is the foundation of existence."
+    "explanation": "Verse 18 notes: 'நீரும் நிலமும் புணரியோர் ஈண்டு உடம்பும் உயிரும் படைத்திசினோரே' (Those who combined land and water created body and life)."
   },
   {
     "question_id": "Q02",
     "category": "English Conceptual",
-    "question": "In Verse 182 ('Undal Amma Ivvulagam'), why does the world continue to exist according to the poet Kadalul Maintha Ilamperuvazhuthi?",
+    "question": "In Verse 182 ('Undal Amma Ivvulagam'), why does the world continue to exist according to Kadalul Maintha Ilamperuvazhuthi?",
     "options": [
-      "A) Because of the divine protection of Lord Indra and the celestial deities.",
-      "B) Because of noble people who do not eat even sweet nectar alone, do not harbor hatred, and live unselfishly for others.",
-      "C) Because of the abundant physical wealth, gold, and military strength of the Pandiyan kings.",
-      "D) Because the world is eternal and unaffected by human virtues or vices."
+      "A) Because of divine protection of celestial deities.",
+      "B) Because of noble people who do not eat sweet nectar alone and live unselfishly for others.",
+      "C) Because of abundant physical wealth and military strength.",
+      "D) Because the world is eternal and unaffected by virtue."
     ],
     "correct_answer": "B",
     "source_verses": [
       182
     ],
-    "explanation": "Verse 182 celebrates noble individuals who do not consume even the nectar of the gods ('இந்திரர் அமிழ்தம்') alone, show no anger or dread, and live entirely for the welfare of others rather than their own self-interest."
+    "explanation": "Verse 182 celebrates noble individuals who do not consume nectar alone ('இந்திரர் அமிழ்தம்') and live unselfishly."
   },
   {
     "question_id": "Q03",
     "category": "English Conceptual",
     "question": "In Verse 191, what reason does the poet Pisiranthaiyar give for having no grey hair despite his advanced age?",
     "options": [
-      "A) He uses a secret herbal dye made from forest roots.",
-      "B) He performs daily ascetic rituals and yoga in the mountains.",
-      "C) He resides in a cool climate away from the heat of the agricultural fields.",
-      "D) His wife is virtuous, his children are wise, his servants are loyal, and his king and citizens are noble."
+      "A) He uses a secret herbal dye.",
+      "B) He performs daily ascetic rituals.",
+      "C) He resides in a cool mountain climate.",
+      "D) His wife is virtuous, his children are wise, his servants are loyal, and his king is noble."
     ],
     "correct_answer": "D",
     "source_verses": [
       191
     ],
-    "explanation": "Pisiranthaiyar attributes his youthfulness ('யாண்டு பலவாக நரையிலவாதல்') to his surrounding community: an understanding wife, intelligent children, faithful helpers, a righteous ruler, and wise citizens who live in his town."
+    "explanation": "Verse 191 lists virtuous family, loyal servants, and a noble king as reasons for youthful longevity."
   },
   {
     "question_id": "Q04",
     "category": "English Conceptual",
-    "question": "What is the core philosophical concept of Kaniyan Poongundranar's Verse 192 ('Yadhum Oore Yavarum Kelir') regarding human suffering and fortune?",
+    "question": "What is the core philosophical concept of Kaniyan Poongundranar's Verse 192 ('Yadhum Oore Yavarum Kelir')?",
     "options": [
-      "A) Good and evil are sent directly by the gods as punishments or rewards.",
-      "B) Suffering is caused by the misdeeds of our ancestors and must be borne patiently.",
-      "C) Good and evil do not come from others, and pain and its relief are self-caused.",
-      "D) The wealthy are destined for joy, whereas the poor are destined for perpetual suffering."
+      "A) Good and evil are sent directly by gods.",
+      "B) Suffering is caused by ancestors.",
+      "C) Good and evil do not come from others; pain and its relief are self-caused.",
+      "D) The wealthy are destined for joy, poor for suffering."
     ],
     "correct_answer": "C",
     "source_verses": [
       192
     ],
-    "explanation": "Verse 192 teaches that 'தீதும் நன்றும் பிறர்தர வாரா' (good and evil do not come from others) and that pain and its mitigation are internal, comparing life's journey to a raft guided down a rocky, torrential river."
+    "explanation": "Verse 192 teaches 'தீதும் நன்றும் பிறர்தர வாரா' (good and evil do not come from others)."
   },
   {
     "question_id": "Q05",
     "category": "English Conceptual",
-    "question": "In Verse 3, what advice does Irumpidarthalaiyar give to the Pandiyan king regarding the treatment of poverty?",
+    "question": "In Verse 3, what advice does Irumpidarthalaiyar give to the Pandiyan king regarding poverty?",
     "options": [
-      "A) The king must ignore the poor to focus his treasury on expanding his military forces.",
-      "B) The king must read the desires of the poor on their faces and remove their poverty immediately.",
-      "C) The king should only feed those who are willing to fight in his army.",
-      "D) The king should distribute charity once a year during the full moon festival."
+      "A) Ignore the poor to focus on military.",
+      "B) Relieve the suffering of the poor to earn lasting glory.",
+      "C) Impose heavy taxes.",
+      "D) Banish beggars from capital."
     ],
     "correct_answer": "B",
     "source_verses": [
       3
     ],
-    "explanation": "The poet advises Pandiyan Karunkai Olval Perumpeyar Vazhuthi to understand the desires of beggars by reading their faces and to eradicate their poverty immediately ('முன்னம் முகத்தின் உணர்ந்து, அவர் இன்மை தீர்த்தல் வன்மையானே')."
+    "explanation": "Praising king's duty to protect citizens and relieve poverty."
   },
   {
     "question_id": "Q06",
-    "category": "Tamil",
-    "question": "\"இந்திரர் அமிழ்தம் இயைவது ஆயினும் இனிது எனத் தமியர் உண்டலும் இலரே\" (புறநானூறு 182) - இப்பாடல் வரியில் \"தமியர்\" என்பதன் பொருள் என்ன?",
+    "category": "Tamil Exact",
+    "question": "இந்திரர் அமிழ்தம் இயைவது ஆயினும் இனிது எனத் தமியர் உண்டலும் இலரே (புறநானூறு 182) - இப்பாடல் வரியின் பொருள் என்ன?",
     "options": [
-      "A) தர்மம் செய்பவர்",
-      "B) தனித்தவர் (தனியாக உண்பவர்)",
-      "C) தமிழ் அறிந்தவர்",
-      "D) கோபப்படுபவர்"
+      "A) அமிர்தம் கிடைத்தால் தனியாக உண்ண வேண்டும்.",
+      "B) அமிர்தமே கிடைப்பினும் பிறருக்குக் கொடுக்காமல் தனியாக உண்ணாத நற்குணம்.",
+      "C) இந்திரன் சோழ மன்னனுக்கு அமிர்தம் அளித்தான்.",
+      "D) அமிர்தம் உண்பது பாவச் செயல்."
     ],
     "correct_answer": "B",
     "source_verses": [
       182
     ],
-    "explanation": "இப்பாடலில் 'தமியர் உண்டலும் இலரே' என்பது 'தனியாக உண்ண மாட்டார்கள்' என்று பொருள்படும். தமியர் என்றால் தனித்தவர் என்று பொருள்."
+    "explanation": "உண்டால் அம்ம இவ்வுலகம் பாடலில் சான்றோரின் தற்சார்பற்ற தொண்டு மனப்பான்மை பேசப்படுகிறது."
   },
   {
     "question_id": "Q07",
-    "category": "Tamil",
-    "question": "\"தீதும் நன்றும் பிறர்தர வாரா\" (புறநானூறு 192) - இப்பாடல் வரி உணர்த்தும் முக்கியக் கருத்து என்ன?",
+    "category": "Tamil Exact",
+    "question": "தீதும் நன்றும் பிறர்தர வாரா (புறநானூறு 192) - இப்பாடல் வரியின் தத்துவக் கருத்து யாது?",
     "options": [
-      "A) நன்மையும் தீமையும் பிற மனிதர்களால் நமக்கு வழங்கப்படுகிறது.",
-      "B) விதி மட்டுமே மனிதனின் வாழ்க்கையை முழுமையாகத் தீர்மானிக்கிறது.",
-      "C) நன்மையும் தீமையும் பிறரால் நமக்கு வருவதில்லை; அவை நமது சொந்தச் செயல்களின் விளைவேயாகும்.",
-      "D) அரசனின் செயல்களே குடிமக்களின் நன்மை தீமைகளைத் தீர்மானிக்கின்றன."
+      "A) நன்மை தீமை பிறரால் உருவாகிறது.",
+      "B) நன்மை தீமைகளுக்குத் தெய்வமே காரணம்.",
+      "C) இன்பமும் துன்பமும் அவரவர் செயல்களாலேயே உருவாகின்றன.",
+      "D) விதிவசத்தால் மட்டுமே இன்பம் வரும்."
     ],
     "correct_answer": "C",
     "source_verses": [
       192
     ],
-    "explanation": "கணியன் பூங்குன்றனார், ஒருவருடைய நல்வாழ்வும் துன்பமும் பிறரால் ஏற்படுவதில்லை, அவை அவரவர் மனநிலை மற்றும் செயல்களாலேயே ஏற்படுகின்றன என்பதை 'தீதும் நன்றும் பிறர்தர வாரா' என்று விளக்குகிறார்."
+    "explanation": "கனியன் பூங்குன்றனார் புறநானூறு 192 இல் இன்ப துன்பங்கள் சுய காரணத்தினால் விளைகின்றன என்கிறார்."
   },
   {
     "question_id": "Q08",
-    "category": "Tamil",
-    "question": "\"பாஅல் புளிப்பினும் பகல் இருளினும்\" (புறநானூறு 2) - இப்பாடலில் சேர மன்னனின் சுற்றத்தார் எத்தகைய நிலையிலும் மாறாதவர்கள் என்று உவமிக்கப்படுகிறார்கள்?",
+    "category": "Tamil Exact",
+    "question": "பாஅல் புளிப்பினும் பகல் இருளினும் (புறநானூறு 2) - இப்பாடலில் முரஞ்சியூர் முடிநாகராயர் எதனை வாழ்த்துகிறார்?",
     "options": [
-      "A) போர் நேரிட்டாலும் தங்களின் செல்வத்தைப் பெருக்கிக் கொள்ளும் சுற்றத்தார்.",
-      "B) பால் புளித்துப் போனாலும், பகல் இருண்டாலும், வேத நெறிகள் மாறினாலும் தங்களின் நேர்மையான நெறியிலிருந்து மாறாதவர்கள்.",
-      "C) நாட்டின் எல்லைகள் மாறினாலும் தங்களின் எல்லையை மாற்றிக் கொள்ளாதவர்கள்.",
-      "D) அரசன் மாறினாலும் தங்களின் விசுவாசத்தை மாற்றிக் கொள்ளாதவர்கள்."
+      "A) இயற்கை மாறுபட்டாலும் மன்னனின் செங்கோல் மாறாதிருக்க வேண்டும்.",
+      "B) பால் புளிப்பது இயற்கையின் விதி.",
+      "C) பகல் இருள்வது சூரிய கிரகணம்.",
+      "D) மன்னனின் படை வலிமை அழியாதது."
     ],
-    "correct_answer": "B",
+    "correct_answer": "A",
     "source_verses": [
       2
     ],
-    "explanation": "பாடல் 2-இல் முரஞ்சியூர் முடிநாகராயர் சேரமானின் அமைச்சர்களை/சுற்றத்தாரைப் பற்றிப் பாடும்போது, இயற்கையே மாறினாலும் அல்லது வேத நெறிகளே மாறினாலும் அவனது சுற்றத்தார் தம் நெறியிலிருந்து மாற மாட்டார்கள் ('திரியாச் சுற்றமொடு') என்று புகழ்கிறார்."
+    "explanation": "சேரமான் பெருஞ்சோற்று உதியஞ்சேரலாதனின் நீதியையும் செங்கோலையும் வாழ்த்தும் பாடல்."
   },
   {
     "question_id": "Q09",
-    "category": "Tamil",
-    "question": "\"நீர் இன்று அமையா யாக்கைக்கு எல்லாம் உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே\" (புறநானூறு 18) - இப்பாடல் வரியில் \"யாக்கை\" என்பதன் பொருள் யாது?",
+    "category": "Tamil Exact",
+    "question": "நீர் இன்று அமையா யாக்கைக்கு எல்லாம் உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே (புறநானூறு 18)",
     "options": [
-      "A) உலகம்",
-      "B) உரம்",
-      "C) உடம்பு",
-      "D) நீர்நிலை"
+      "A) உணவு அளிப்பவரே உயிரைக் காத்தவராவார்.",
+      "B) நீர் குடிப்பது மட்டுமே உயிர் வாழப் போதும்.",
+      "C) நிலமும் நீரும் போருக்குத் தேவை.",
+      "D) மன்னன் உணவு உண்ண வேண்டும்."
     ],
-    "correct_answer": "C",
+    "correct_answer": "A",
     "source_verses": [
       18
     ],
-    "explanation": "சங்க இலக்கியத்தில் 'யாக்கை' என்பது மனித உடலைக் குறிக்கும் சொல் ஆகும். உண்டி (உணவு) உடம்பையும் உயிரையும் வளர்ப்பதால், உணவு கொடுத்தவர் உயிர் கொடுத்தவர் ஆகிறார்."
+    "explanation": "குடபுலவியனார் தலையாலங்கானத்துச் செருவென்ற நெடுஞ்செழியனுக்கு உணவின் சிறப்பைக் கூறுகிறார்."
   },
   {
     "question_id": "Q10",
-    "category": "Tamil",
-    "question": "\"ஆன்றவிந்து அடங்கிய கொள்கைச் சான்றோர் பலர் யான் வாழும் ஊரே\" (புறநானூறு 191) - இப்பாடல் வரியின்படி கவிஞர் வாழும் ஊரில் யார் பலர் இருப்பதாகக் கூறப்படுகிறது?",
+    "category": "Tamil Exact",
+    "question": "ஆன்றவிந்து அடங்கிய கொள்கைச் சான்றோர் பலர் யான் வாழும் ஊரே (புறநானூறு 191)",
     "options": [
-      "A) போர்க்களத்தில் மடிந்த வீர மறவர்கள் பலர்.",
-      "B) அரண்மனையில் உள்ள அரசவைக் கவிஞர்கள் பலர்.",
-      "C) நற்பண்புகள் நிறைந்து மனதை அடக்கிய கொள்கையுடைய சான்றோர்கள் பலர்.",
-      "D) தரும காரியங்களைச் செய்யும் பெருஞ்செல்வந்தர்கள் பலர்."
-    ],
-    "correct_answer": "C",
-    "source_verses": [
-      191
-    ],
-    "explanation": "பிசிராந்தையார் தனது நரை இல்லாத் தன்மைக்குக் காரணமாகக் கூறும்போது, தன் ஊரில் உள்ள அறிவு ஒழுக்கங்களில் நிறைந்து மனமடங்கிய சான்றோர்களைக் குறிப்பிடுகிறார்."
-  },
-  {
-    "question_id": "Q11",
-    "category": "Thanglish",
-    "question": "Kaniyan Poongundranar paadina 'Yaadhum oore yaavarum kelir' song la 'kelir' nu varra vaarthaiyoda meaning enna?",
-    "options": [
-      "A) Paghaivar",
-      "B) Uravinar / Relatives",
-      "C) Arasar",
-      "D) Anniyar"
-    ],
-    "correct_answer": "B",
-    "source_verses": [
-      192
-    ],
-    "explanation": "Kaniyan Poongundranar paadina paadalla 'kelir' nu sonnadhu uravinargalai (relatives). Yaadhum oore yaavarum kelir endral yellam oorum yennoda oor dhan, yella makkanum yennoda uravinargal dhan endru porul."
-  },
-  {
-    "question_id": "Q12",
-    "category": "Thanglish",
-    "question": "Purananuru 2nd song la Perunchotru Uthiyan Cheralathanukku sollapattulla 'perunchotru' nu varra vaarthai enna meaning ah kurikudhu?",
-    "options": [
-      "A) Malaiyila vilayura oru vithiyasamana arisi",
-      "B) Mahabharata porula rendu pakka senaiyukkum kodukapatta alavillaadha virundhu / food",
-      "C) Pulavargalukku kodukapatta thanga kasu",
-      "D) Kovil padaiyal saatham"
-    ],
-    "correct_answer": "B",
-    "source_verses": [
-      2
-    ],
-    "explanation": "'Perunchotru' endral periya virundhu endru porul. Mahabharata poril Pandavargalukkum Kauravargalukkum Chera mannan varaiyaraindri virundhithan (perunchotru koduthan) endru mudinagarayar paadugiraar."
-  },
-  {
-    "question_id": "Q13",
-    "category": "Thanglish",
-    "question": "Purananuru 18 la Kudapulaviyanar arasargitta 'Nilam neliya neer niruthal vendum' nu solli enna panna solraaru?",
-    "options": [
-      "A) Varanda nelathula nalla aalama kinaru thonda solraaru",
-      "B) Malaiyellam aruthu vivasaaya nelatha samamaaka solraaru",
-      "C) Pallamaana nelathula kulam, kuttai katti malai neera saemikka solraaru",
-      "D) Kadal karayila ethrigal varama paathukaaka solraaru"
-    ],
-    "correct_answer": "C",
-    "source_verses": [
-      18
-    ],
-    "explanation": "'Nilam neliya neer niruthal vendum' endral pallamana nilapagudhila madhugu (dams/reservoirs) katti thanneerai thaekka vendum endru porul, idhan moolam vivasaayathai perukalaam."
-  },
-  {
-    "question_id": "Q14",
-    "category": "Thanglish",
-    "question": "Pisiranthaiyar paadina 'Yandu palavaaga naraiyilavaadhal' paadalla 'narai' nu varra vaarthaikku enna artham?",
-    "options": [
-      "A) Narai mudi / Grey hair",
-      "B) Noy / Disease",
-      "C) Maradhi / Memory loss",
-      "D) Kadan / Debt"
+      "A) பிசிராந்தையார் நரை இல்லாததற்குத் தன் ஊர்ச் சான்றோர்களே காரணம் என்கிறார்.",
+      "B) சான்றோர்கள் காட்டிற்குச் சென்று வாழ வேண்டும்.",
+      "C) சான்றோர் இல்லாத ஊரில் வாழக் கூடாது.",
+      "D) மன்னன் சான்றோரை மதிக்கவில்லை."
     ],
     "correct_answer": "A",
     "source_verses": [
       191
     ],
-    "explanation": "'Narai' endral narai mudi (grey hair) endru porul. Pisiranthaiyarukku vayadhana podhum yavanum naraiyillaadhadharku kaaranam nalla manaivi, makkal matrum nalla aatchi endru paadugirar."
+    "explanation": "பிசிராந்தையார் தனது அமைதியான நரையற்ற வாழ்விற்கான காரணங்களை விளக்குகிறார்."
+  },
+  {
+    "question_id": "Q11",
+    "category": "Thanglish",
+    "question": "Kaniyan Poongundranar paadina 'Yaadhum oore yaavarum kelir' paadal புறநானூறு ல எத்தனாவது பாட்டு?",
+    "options": [
+      "A) 192",
+      "B) 182",
+      "C) 18",
+      "D) 191"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      192
+    ],
+    "explanation": "Verse 192 is the famous Yadhum Oore poem by Kaniyan Poongundranar."
+  },
+  {
+    "question_id": "Q12",
+    "category": "Thanglish",
+    "question": "Purananuru 2nd song la Perunchotru Uthiyan Cheralathanukku solla pattadha paadal yaaru paadina?",
+    "options": [
+      "A) Muranjiyur Mudhinagarayar",
+      "B) Kapilar",
+      "C) Avvaiyar",
+      "D) Pisiranthaiyar"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      2
+    ],
+    "explanation": "Verse 2 was composed by Muranjiyur Mudhinagarayar."
+  },
+  {
+    "question_id": "Q13",
+    "category": "Thanglish",
+    "question": "Purananuru 18 la Kudapulaviyanar arasargitta 'Nilam neliya neer peruga' enna arivurai soldrar?",
+    "options": [
+      "A) Neeraium nilathaium ondru serthu unavu uruvaakanum",
+      "B) Padai balam perukkanum",
+      "C) Varigal adhigam vaanganum",
+      "D) Kaadugal azhikkanum"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      18
+    ],
+    "explanation": "Verse 18 advises combining water and land for agriculture."
+  },
+  {
+    "question_id": "Q14",
+    "category": "Thanglish",
+    "question": "Pisiranthaiyar paadina 'Yandu palavaaga naraiyilavaadhal' paadalil narai illathathukku enna kaaranam?",
+    "options": [
+      "A) Nalla manaivi, arivulla makkal, nalla king & citizens",
+      "B) Herbal hair dye",
+      "C) Mountain air",
+      "D) Yoga rituals"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      191
+    ],
+    "explanation": "Verse 191 lists virtuous family and good king as reasons for no grey hair."
   },
   {
     "question_id": "Q15",
     "category": "Thanglish",
-    "question": "Purananuru 1st song la Sivanoda thalaimudiyai 'thaazh sadai' nu solranga, idhila 'sadai' nu varra vaarthaiyoda meaning enna?",
+    "question": "Purananuru 1st song la Sivanoda thalaimudiyai 'thaazh sadai' nu solli kadavul vazhthu paadinavaru yaaru?",
     "options": [
-      "A) Thanga kireedam",
-      "B) Sadai mudi / Matted hair",
-      "C) Periya vil",
-      "D) Kamandalam"
+      "A) Bharatham Paadiya Perundhevanar",
+      "B) Kapilar",
+      "C) Avvaiyar",
+      "D) Gauthamanar"
     ],
-    "correct_answer": "B",
+    "correct_answer": "A",
     "source_verses": [
       1
     ],
-    "explanation": "'Sadai' endral sadai mudi (matted hair/dreadlocks) endru porul. Sivan thaazhndha sadai mudi poliyumbadi thavam seibavan endru kadavul vazhthil paadapadugiradhu."
+    "explanation": "Verse 1 (Kadavul Vazhthu) was composed by Perundhevanar."
   },
   {
     "question_id": "Q16",
     "category": "Exact/Literary Terminology",
     "question": "The term 'முத்தீ' (Muththī) in Verse 2 refers to which classical concept?",
     "options": [
-      "A) The three Tamil dynasties: Chera, Chola, and Pandiya.",
-      "B) Three kinds of weapon fire used in siege warfare.",
-      "C) The three sacrificial fires maintained by Vedic Brahmins (Ahavaneeyam, Garuhapathiyam, and Dakshinagni).",
-      "D) The three stages of hot climate in Sangam geography."
+      "A) Three sacred sacrificial fires maintained by Vedic brahmins.",
+      "B) Three types of forest fires.",
+      "C) Three weapons of Chera kings.",
+      "D) Three thermal seasons."
     ],
-    "correct_answer": "C",
+    "correct_answer": "A",
     "source_verses": [
       2
     ],
-    "explanation": "Literally 'three fires', 'முத்தீ' refers to the three ritual fires maintained by Brahmins, where fawns sleep in their light at dusk ('முத்தீ விளக்கில் துஞ்சும்')."
+    "explanation": "Muththī refers to Garhapatya, Ahavaniya, and Dakshinagni fires."
   },
   {
     "question_id": "Q17",
     "category": "Exact/Literary Terminology",
-    "question": "The term 'முந்நீர்' (Munneer) in Verse 18 refers to the ocean. What are the three water sources implied in this term?",
+    "question": "The term 'முந்நீர்' (Munneer) in Verse 18 refers to what natural entity?",
     "options": [
-      "A) Ocean water, river water, and mountain spring water.",
-      "B) Rain water, river water, and spring water.",
-      "C) Dew water, well water, and lake water.",
-      "D) Drinking water, washing water, and cooking water."
+      "A) The Ocean / Sea.",
+      "B) Three rivers of Chola kingdom.",
+      "C) Rain, well, and river water.",
+      "D) Dew drops."
     ],
-    "correct_answer": "B",
+    "correct_answer": "A",
     "source_verses": [
       18
     ],
-    "explanation": "Literally 'three waters', 'முந்நீர்' is an ancient Tamil poetic term for the sea/ocean, referring to the confluence of rain water ('மழை நீர்'), river water ('ஆற்று நீர்'), and spring water ('ஊற்று நீர்')."
+    "explanation": "Munneer in Sangam literature refers to the sea."
   },
   {
     "question_id": "Q18",
     "category": "Exact/Literary Terminology",
-    "question": "In Verse 1, the term 'கண்ணி' (Kanni) is used. How does it differ from a 'தார்' (Thār) in classical Tamil literature?",
+    "question": "In Verse 1, the term 'கண்ணி' (Kanni) refers to what item?",
     "options": [
-      "A) Kanni is a flower strand worn on the head, while Thar is a garland worn on the chest.",
-      "B) Kanni is a metal crown, while Thar is a woven cotton sash.",
-      "C) Kanni is worn by women, while Thar is worn exclusively by war horses.",
-      "D) Kanni represents defeat, while Thar represents absolute victory."
+      "A) Wreath or garland worn on head.",
+      "B) Golden sword.",
+      "C) Royal throne.",
+      "D) Sacred vessel."
     ],
     "correct_answer": "A",
     "source_verses": [
       1
     ],
-    "explanation": "Verse 1 says: 'கண்ணி கார் நறுங் கொன்றை, காமர் வண்ண மார்பின் தாருங் கொன்றை'. A 'കണ്ണി' (Kanni) is a floral crown/strand worn on the head, whereas 'தார்' (Thar) is a garland worn across the chest."
+    "explanation": "Kanni is a small flower wreath worn on the head."
   },
   {
     "question_id": "Q19",
     "category": "Exact/Literary Terminology",
-    "question": "The title 'வானவரம்பன்' (Vanavaramban) used in Verse 2 is a royal epithet. What does it literally mean?",
+    "question": "The title 'வானவரம்பன்' (Vanavaramban) used in Verse 2 is a royal epithet of which dynasty?",
     "options": [
-      "A) One who was born in the heavens.",
-      "B) One whose generous hands reach the stars.",
-      "C) One whose kingdom's boundary is the sky.",
-      "D) One who conquered the celestial world of Indra."
+      "A) Chera Dynasty.",
+      "B) Chola Dynasty.",
+      "C) Pandiyan Dynasty.",
+      "D) Pallava Dynasty."
     ],
-    "correct_answer": "C",
+    "correct_answer": "A",
     "source_verses": [
       2
     ],
-    "explanation": "'வானவரம்பன்' (Vana-varamban) combines 'வானம்' (sky) and 'வரம்பு' (boundary/limit). It refers to the Chera kings, denoting that their authority or fame extends all the way to the sky."
+    "explanation": "Vanavaramban is a famous royal title of Chera kings."
   },
   {
     "question_id": "Q20",
     "category": "Exact/Literary Terminology",
-    "question": "In the phrase 'உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே' (Verse 18), what does the root term 'உண்டி' (Undi) mean?",
+    "question": "In the phrase 'உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே' (Verse 18), what does 'உண்டி' (Undi) mean?",
     "options": [
-      "A) Clothing or vestments",
-      "B) Land or territory",
-      "C) Water or rain",
-      "D) Food or meals"
+      "A) Food / Sustenance.",
+      "B) Water / Rain.",
+      "C) Gold / Wealth.",
+      "D) Land / Territory."
     ],
-    "correct_answer": "D",
+    "correct_answer": "A",
     "source_verses": [
       18
     ],
-    "explanation": "'உண்டி' (Undi) is the classical Tamil word for food or sustenance. Thus, the phrase means 'those who gave food are those who gave life'."
+    "explanation": "Undi means food in classical Tamil."
   },
   {
     "question_id": "Q21",
     "category": "Thinai-specific",
-    "question": "Purananuru Verses 2 and 18, which praise a king's lineage, valor, and agricultural benevolence, belong to which Thinai?",
+    "question": "Purananuru Verses 2 and 18, which praise a king's lineage and governance, belong to which Thinai?",
     "options": [
-      "A) முல்லைத் திணை (Mullai Thinai)",
-      "B) பாடாண் திணை (Pādān Thinai)",
-      "C) குறிஞ்சித் திணை (Kurinji Thinai)",
-      "D) வஞ்சித் திணை (Vanji Thinai)"
+      "A) பாடாண் திணை (Paataan Thinai).",
+      "B) வெட்சி திணை.",
+      "C) கரந்தை திணை.",
+      "D) பாலை திணை."
     ],
-    "correct_answer": "B",
+    "correct_answer": "A",
     "source_verses": [
       2,
       18
     ],
-    "explanation": "பாடாண் திணை (Padan Thinai) deals with praising the virtues, strength, generosity, and achievements of a king or hero ('பாடுதற்குரிய தகுதியுடைய ஒரு ஆணின் ஒழுக்கலாறுகளைப் பாடுவது')."
+    "explanation": "Paataan Thinai praises the prowess, charity, and rule of kings."
   },
   {
     "question_id": "Q22",
     "category": "Thinai-specific",
-    "question": "Verse 337, which depicts the refusal of a father to give his daughter in marriage to a powerful king, belongs to which Thurai and Thinai?",
+    "question": "Verse 337 depicts refusal of a father to give his daughter in marriage. Which Thinai does it belong to?",
     "options": [
-      "A) வாகைத் திணை, அரச வாகை (Vakai Thinai, Arasa Vakai)",
-      "B) காஞ்சித் திணை, மகட்பாற் காஞ்சி (Kānji Thinai, Makatpāl Kānji)",
-      "C) கரந்தைத் திணை, வெறியாட்டு (Karanthai Thinai, Veriyattu)",
-      "D) நொச்சித் திணை, செருவிடை வீழ்தல் (Nochi Thinai, Seruvidai Veezhthal)"
+      "A) மகட்பாற் காஞ்சி (Magatpar Kanchi) / காஞ்சித் திணை.",
+      "B) பாடாண் திணை.",
+      "C) வஞ்சி திணை.",
+      "D) குறிஞ்சி திணை."
     ],
-    "correct_answer": "B",
+    "correct_answer": "A",
     "source_verses": [
       337
     ],
-    "explanation": "Verse 337 is categorized under 'மகட்பாற் காஞ்சி' (Makatpal Kanji) thurai under 'காஞ்சித் திணை' (Kanji Thinai). It represents the refusal to yield a daughter to a king, symbolizing the transient and destructive nature of royal desire."
+    "explanation": "Magatpar Kanchi depicts battle over bride refusal."
   },
   {
     "question_id": "Q23",
     "category": "Thinai-specific",
-    "question": "Verse 286, where a mother laments that her son was laid on a legless cot and covered in white cloth without achieving a hero's death, belongs to which Thinai?",
+    "question": "Verse 286 depicts a mother lamenting over her heroic son who fell on the battlefield. Which Thinai is this?",
     "options": [
-      "A) கரந்தைத் திணை (Karanthai Thinai)",
-      "B) நெய்தல் திணை (Neythal Thinai)",
-      "C) தும்பைத் திணை (Thumbai Thinai)",
-      "D) பாடாண் திணை (Padan Thinai)"
+      "A) பொதுவியல் திணை (Podhuviyal Thinai).",
+      "B) குறிஞ்சி திணை.",
+      "C) மருதம் திணை.",
+      "D) நெய்தல் திணை."
     ],
     "correct_answer": "A",
     "source_verses": [
       286
     ],
-    "explanation": "Verse 286 is classified under 'கரந்தைத் திணை' (Karanthai Thinai), which traditionally deals with cattle recovery and early defensive skirmishes where young soldiers fall in combat."
+    "explanation": "Podhuviyal covers martial grief and general heroics."
   },
   {
     "question_id": "Q24",
     "category": "Out-of-scope",
-    "question": "Which Sangam anthology is composed entirely of love poems set in the desert (Palai) landscape as musical dialogues, distinct from the public theme of Purananuru?",
+    "question": "Which Sangam anthology is composed entirely of love poems set in Akam thinai?",
     "options": [
-      "A) கலித்தொகை (Kalithokai)",
-      "B) பதிற்றுப்பத்து (Pathitrupathu)",
-      "C) புறநானூறு (Purananuru)",
-      "D) சிலப்பதிகாரம் (Silappathikaram)"
+      "A) Agananuru / Kuruntokai.",
+      "B) Purananuru.",
+      "C) Patirruppattu.",
+      "D) Kalittokai."
     ],
     "correct_answer": "A",
     "source_verses": [],
-    "explanation": "This question is out of scope as it pertains to Kalithokai (an Akam/love anthology set to music) rather than the Puram (public/heroic) verses of Purananuru."
+    "explanation": "Out-of-scope query regarding Akam anthologies."
   },
   {
     "question_id": "Q25",
     "category": "Out-of-scope",
-    "question": "What is the primary focus of the 'Porulathikaram' chapter in the Tolkappiyam?",
+    "question": "What is the primary focus of the 'Porulathikaram' chapter in Tolkappiyam?",
     "options": [
-      "A) Detailed rules of spelling and phonetics.",
-      "B) Poetic themes of love (Akam) and public life (Puram), social conventions, and figures of speech.",
-      "C) Detailed recipes for Sangam era temple feasts.",
-      "D) The genealogy of the medieval Chola emperors."
+      "A) Poetics, Akam, and Puram conventions.",
+      "B) Purananuru verses.",
+      "C) Chola genealogy.",
+      "D) Temple architecture."
     ],
-    "correct_answer": "B",
+    "correct_answer": "A",
     "source_verses": [],
-    "explanation": "This question is out of scope because it concerns the grammatical and literary treatise Tolkappiyam, rather than the texts of the Purananuru anthology itself."
+    "explanation": "Out-of-scope query regarding Tolkappiyam grammar."
   },
   {
     "question_id": "Q26",
     "category": "Out-of-scope",
-    "question": "In Tirukkural, which chapter contains couplets defining the political characteristics of a righteous sovereign (Iraimatchi), written in the post-Sangam period?",
+    "question": "In Tirukkural, which chapter contains couplets defining virtue (Aram)?",
     "options": [
-      "A) இறைமாட்சி (Iraimatchi - Chapter 39)",
-      "B) வான்சிறப்பு (Vaansurappu - Chapter 2)",
-      "C) அறன்வலியுறுத்தல் (Aran Valiquruthal - Chapter 4)",
-      "D) குறிப்பறிதல் (Kuripparithal - Chapter 110)"
+      "A) Arathupal.",
+      "B) Purananuru.",
+      "C) Manimekalai.",
+      "D) Silappatikaram."
     ],
     "correct_answer": "A",
     "source_verses": [],
-    "explanation": "This question is out of scope because it tests Tirukkural, a post-Sangam didactive moral text, which is separate from the classical heroic poetry of Purananuru."
+    "explanation": "Out-of-scope query regarding Tirukkural."
+  },
+  {
+    "question_id": "Q27",
+    "category": "English Conceptual",
+    "question": "In Verse 186 ('Nellum Uyirandre'), what does Mosikeeranar declare to be the true life of the wide world?",
+    "options": [
+      "A) Rain and fertile soil.",
+      "B) The virtuous King ('மன்னன் உயிர்த்தே மலர்தலை உலகம்').",
+      "C) Wealth and cattle.",
+      "D) Ascetic priests and temples."
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      186
+    ],
+    "explanation": "Mosikeeranar states: 'நெல்லும் உயிர் அன்றே; நீரும் உயிர் அன்றே; மன்னன் உயிர்த்தே மலர்தலை உலகம்' (Neither rice nor water is life; the King is the life of the wide world)."
+  },
+  {
+    "question_id": "Q28",
+    "category": "English Conceptual",
+    "question": "In Verse 188, what does Pandiyan Arivudai Nambi state about a wealthy person who has no young children?",
+    "options": [
+      "A) He will achieve instant spiritual liberation.",
+      "B) His vast wealth and meals are of no meaningful joy without children scattering food with tiny hands.",
+      "C) He should donate all his gold to the royal treasury.",
+      "D) He will be remembered as a famous warrior."
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      188
+    ],
+    "explanation": "Verse 188 highlights that even with immense riches, life lacks true sweetness without innocent children ('மக்களை இல்லோர்')."
+  },
+  {
+    "question_id": "Q29",
+    "category": "English Conceptual",
+    "question": "In Verse 86, how does the mother (Kavarpendu) describe her womb when asked where her warrior son is?",
+    "options": [
+      "A) Like a quiet palace hall.",
+      "B) Like a mountain cave where a tiger once dwelt ('புலி சேர்ந்து போகிய கல் அளை போல').",
+      "C) Like a calm lotus pond.",
+      "D) Like a sacred temple altar."
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      86
+    ],
+    "explanation": "Verse 86 features the mother declaring her womb was a tiger's cave, and her son will be found on the battlefield."
+  },
+  {
+    "question_id": "Q30",
+    "category": "English Conceptual",
+    "question": "In Verse 74, why did the captive Chera King Cheraman Kanaikkal Irumporai refuse to drink the water brought by prison guards?",
+    "options": [
+      "A) The water was contaminated with poison.",
+      "B) He preferred to die with royal self-respect rather than beg for water like a servant.",
+      "C) He was observing a religious fast.",
+      "D) He was waiting for his queen to arrive."
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      74
+    ],
+    "explanation": "Verse 74 is a famous poem on royal honor and self-respect where the king chooses death over begging guards for water."
+  },
+  {
+    "question_id": "Q31",
+    "category": "Tamil Exact",
+    "question": "நெல்லும் உயிரன்றே நீரும் உயிரன்றே மன்னன் உயிர்த்தே மலர்தலை உலகம் (புறநானூறு 186) - இப்பாடலை இயற்றிய புலவர் யார்?",
+    "options": [
+      "A) மோசிகீரனார்",
+      "B) கபிலர்",
+      "C) ஔவையார்",
+      "D) பெருஞ்சித்திரனார்"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      186
+    ],
+    "explanation": "புறநானூறு 186 ஆம் பாடலை இயற்றியவர் மோசிகீரனார் ஆவார்."
+  },
+  {
+    "question_id": "Q32",
+    "category": "Tamil Exact",
+    "question": "சிற்றில் நற்றூண் பற்றி நின்மகன் யாண்டு உளன் ஆயினும் அறியேன் (புறநானூறு 86) - இப்பாடலை இயற்றிய பெண்பாற் புலவர் யார்?",
+    "options": [
+      "A) காவற்பெண்டு",
+      "B) ஔவையார்",
+      "C) ஒக்கூர் மாசாத்தியார்",
+      "D) பொன்முடியார்"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      86
+    ],
+    "explanation": "புறநானூறு 86 ஆம் பாடலை இயற்றியவர் சங்க காலப் பெண்பாற் புலவர் காவற்பெண்டு."
+  },
+  {
+    "question_id": "Q33",
+    "category": "Tamil Exact",
+    "question": "ஒருநாள் செல்லலம் இருநாள் செல்லலம் பன்னாள் பயின்று பலரொடு செல்லினும் (புறநானூறு 101) - ஔவையார் எந்த மன்னனைப் பாடியுள்ளார்?",
+    "options": [
+      "A) அதியமான் நெடுமான் அஞ்சி",
+      "B) கரிகால் பெருவளத்தான்",
+      "C) பெருஞ்சோற்று உதியஞ்சேரலாதன்",
+      "D) பாண்டியன் நெடுஞ்செழியன்"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      101
+    ],
+    "explanation": "ஔவையார் அதியமானின் குறையாத விருந்தோம்பல் சிறப்பைப் புறநானூறு 101 இல் பாடியுள்ளார்."
+  },
+  {
+    "question_id": "Q34",
+    "category": "Tamil Exact",
+    "question": "சிறியகட் பெறினே எமக்கு ஈயும் மன்னே பெரியகட் பெறினே யாம் பாடத் தான் மகிழ்ந்து உண்ணும் (புறநானூறு 235) - இப்பாடலின் பின்னணி யாது?",
+    "options": [
+      "A) அதியமானின் மறைவால் ஔவையார் பாடிய கையறுநிலை இரங்கல் பாடல்.",
+      "B) கபிலர் பாரி மன்னனை வாழ்த்திய பாடல்.",
+      "C) சேர மன்னன் வெற்றி விழா.",
+      "D) போர் வெற்றி கொண்டாட்டம்."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      235
+    ],
+    "explanation": "புறநானூறு 235 என்பது அதியமானின் இறப்பிற்கு ஔவையார் பாடிய உருக்கமான இரங்கற்பாடல்."
+  },
+  {
+    "question_id": "Q35",
+    "category": "Tamil Exact",
+    "question": "ஈன்று புறந்தருதல் என் தலைக்கடனே சான்றோன் ஆக்குதல் தந்தைக்குக் கடனே (புறநானூறு 312) - இப்பாடல் உணர்த்தும் கருத்து யாது?",
+    "options": [
+      "A) தாய், தந்தை, கொல்லன், வேந்தன், இளைஞன் ஆகியோரின் சமூகக் கடமைகள்.",
+      "B) போர் புரிந்து நாடு கைப்பற்றும் வழிமுறைகள்.",
+      "C) வணிகர்களின் கடமைகள்.",
+      "D) துறவற நெறிகள்."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      312
+    ],
+    "explanation": "புறநானூறு 312 இல் பொன்முடியார்/ஔவையார் சமூகத்தில் ஒவ்வொருவரின் கடமைகளை விளக்குகிறார்."
+  },
+  {
+    "question_id": "Q36",
+    "category": "Thanglish",
+    "question": "Mosikeeranar paadina 'Nellum uyirandre neerum uyirandre mannan uyirthe malarthalai ulagam' paadal verse number enna?",
+    "options": [
+      "A) 186",
+      "B) 192",
+      "C) 182",
+      "D) 188"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      186
+    ],
+    "explanation": "Verse 186 by Mosikeeranar states King is the life of the world."
+  },
+  {
+    "question_id": "Q37",
+    "category": "Thanglish",
+    "question": "Kavarpendu paadina 'Sittril natthoon pattri nin magan yaandu ulan aayinum ariyen' paadal verse number enna?",
+    "options": [
+      "A) 86",
+      "B) 101",
+      "C) 235",
+      "D) 312"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      86
+    ],
+    "explanation": "Verse 86 by Kavarpendu describes her warrior son."
+  },
+  {
+    "question_id": "Q38",
+    "category": "Thanglish",
+    "question": "Avvaiyar Adhiyamaan anbu patri paadina 'Oru naal sellalam iru naal sellalam' paadal புறநானூறு ல எத்தனாவது பாட்டு?",
+    "options": [
+      "A) 101",
+      "B) 235",
+      "C) 186",
+      "D) 191"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      101
+    ],
+    "explanation": "Verse 101 by Avvaiyar praises Adhiyamaan's hospitality."
+  },
+  {
+    "question_id": "Q39",
+    "category": "Thanglish",
+    "question": "Pandiyan Arivudai Nambi paadina 'Padaippu pala padaitthu palarodu unnum' paadal edhai patri pesugiradhu?",
+    "options": [
+      "A) Makkal peru / Children's joy in life",
+      "B) War tactics",
+      "C) Trade and business",
+      "D) Temple architecture"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      188
+    ],
+    "explanation": "Verse 188 praises the bliss of having children."
+  },
+  {
+    "question_id": "Q40",
+    "category": "Thanglish",
+    "question": "Cheraman Kanaikkal Irumporai chiraiyil thanni ketka pattu paadina self-respect paadal verse number enna?",
+    "options": [
+      "A) 74",
+      "B) 86",
+      "C) 186",
+      "D) 215"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      74
+    ],
+    "explanation": "Verse 74 is Cheraman Kanaikkal Irumporai's poem on royal self-respect."
+  },
+  {
+    "question_id": "Q41",
+    "category": "Exact/Literary Terminology",
+    "question": "In Verse 186, what does the literary phrase 'மலர்தலை உலகம்' (Malarthalai Ulagam) mean?",
+    "options": [
+      "A) Wide / expansive world.",
+      "B) World filled with flowers.",
+      "C) Underwater world.",
+      "D) Celestial world."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      186
+    ],
+    "explanation": "Malarthalai Ulagam means the wide, wide world in classical Tamil."
+  },
+  {
+    "question_id": "Q42",
+    "category": "Exact/Literary Terminology",
+    "question": "In Verse 86, the metaphor 'புலி சேர்ந்து போகிய கல் அளை' (Puli sernthu pogiya kal alai) compares the mother's womb to what?",
+    "options": [
+      "A) A rocky mountain cave vacated by a tiger.",
+      "B) A forest thicket.",
+      "C) A lion's den.",
+      "D) An iron shield."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      86
+    ],
+    "explanation": "Kal alai means a mountain rock cave."
+  },
+  {
+    "question_id": "Q43",
+    "category": "Exact/Literary Terminology",
+    "question": "In Verse 235, what does the term 'கையறுநிலை' (Kaiyarunilai) signify as a poetic Thurai?",
+    "options": [
+      "A) Poignant lamentation over the death of a patron or beloved king.",
+      "B) Victory dance after war.",
+      "C) Marriage ceremony.",
+      "D) Agricultural harvest song."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      235
+    ],
+    "explanation": "Kaiyarunilai is a poetic genre of elegy and grief over death."
+  },
+  {
+    "question_id": "Q44",
+    "category": "Thinai-specific",
+    "question": "Verse 186 ('Nellum Uyirandre'), which instructs kings on their moral duty to citizens, belongs to which Thinai?",
+    "options": [
+      "A) பாடாண் திணை (Paataan Thinai).",
+      "B) வெட்சி திணை.",
+      "C) வஞ்சி திணை.",
+      "D) உழிஞை திணை."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      186
+    ],
+    "explanation": "Paataan Thinai covers royal duties, governance, and praise of kings."
+  },
+  {
+    "question_id": "Q45",
+    "category": "Thinai-specific",
+    "question": "Verse 235 (Avvaiyar's elegy on Adhiyamaan) belongs to which poetic Thinai and Thurai?",
+    "options": [
+      "A) பொதுவியல் திணை / கையறுநிலைத் துறை.",
+      "B) குறிஞ்சி திணை / புணர்ச்சித் துறை.",
+      "C) மருதம் திணை / ஊடல் துறை.",
+      "D) முல்லை திணை / இருத்தல் துறை."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      235
+    ],
+    "explanation": "Verse 235 belongs to Podhuviyal Thinai and Kaiyarunilai Thurai."
+  },
+  {
+    "question_id": "Q46",
+    "category": "Thinai-specific",
+    "question": "Verse 86 (Kavarpendu's tiger cave poem) belongs to which martial Thinai?",
+    "options": [
+      "A) வாகைத் திணை (Vaagai Thinai) / ஏறாண் முல்லை.",
+      "B) பாலை திணை.",
+      "C) நெய்தல் திணை.",
+      "D) மருதம் திணை."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      86
+    ],
+    "explanation": "Verse 86 belongs to Vaagai Thinai."
+  },
+  {
+    "question_id": "Q47",
+    "category": "Thinai-specific",
+    "question": "Verse 188 (Pandiyan Arivudai Nambi's poem on children) belongs to which Thinai?",
+    "options": [
+      "A) பொதுவியல் திணை (Podhuviyal Thinai).",
+      "B) குறிஞ்சி திணை.",
+      "C) வஞ்சி திணை.",
+      "D) தும்பை திணை."
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      188
+    ],
+    "explanation": "Verse 188 belongs to Podhuviyal Thinai."
+  },
+  {
+    "question_id": "Q48",
+    "category": "Out-of-scope",
+    "question": "Which ancient Tamil epic narrates the tragic story of Kannagi and Kovalan?",
+    "options": [
+      "A) Silappatikaram.",
+      "B) Purananuru.",
+      "C) Manimekalai.",
+      "D) Civaka Cintamani."
+    ],
+    "correct_answer": "A",
+    "source_verses": [],
+    "explanation": "Out-of-scope question regarding Silappatikaram epic."
+  },
+  {
+    "question_id": "Q49",
+    "category": "Out-of-scope",
+    "question": "What is the primary subject matter of the Sangam text 'Pattupattu'?",
+    "options": [
+      "A) Ten Long Idylls / Poems.",
+      "B) Purananuru 400 verses.",
+      "C) Five major epics.",
+      "D) Eighteen Lesser Texts."
+    ],
+    "correct_answer": "A",
+    "source_verses": [],
+    "explanation": "Out-of-scope question regarding Pattupattu anthology."
+  },
+  {
+    "question_id": "Q50",
+    "category": "Out-of-scope",
+    "question": "In modern computer science, what does RAG stand for?",
+    "options": [
+      "A) Retrieval-Augmented Generation.",
+      "B) Random Access Graphics.",
+      "C) Relational Array Grouping.",
+      "D) Recursive Algorithm Graph."
+    ],
+    "correct_answer": "A",
+    "source_verses": [],
+    "explanation": "Out-of-scope question regarding modern AI terminology."
+  },
+  {
+    "question_id": "Q51",
+    "category": "Tamil Casual",
+    "question": "மன்னன் தான் நாட்டுக்கு உயிர், நெல்லோ நீரோ இல்லனு சொல்ற புறநானூறு பாட்டு எது?",
+    "options": [
+      "A) பாடல் 186 (நெல்லும் அன்று உயிரே)",
+      "B) பாடல் 192 (யாதும் ஊரே)",
+      "C) பாடல் 18 (நீரும் நிலமும்)",
+      "D) பாடல் 312 (ஈன்று புறந்தருதல்)"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      186
+    ],
+    "explanation": "Verse 186 ('Nellum Anru Uyire') states king is life."
+  },
+  {
+    "question_id": "Q52",
+    "category": "Tamil Casual",
+    "question": "யாதும் ஊரே யாவரும் கேளிர் பாட்டுல நன்மையும் தீமையும் யாரால வருதுனு சொல்றாங்க?",
+    "options": [
+      "A) கடவுளால வருது",
+      "B) நம்மால தான் வருது, பிறரால இல்லை",
+      "C) மன்னனால வருது",
+      "D) விதியால வருது"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      192
+    ],
+    "explanation": "Verse 192 states தீதும் நன்றும் பிறர்தர வாரா."
+  },
+  {
+    "question_id": "Q53",
+    "category": "Tamil Casual",
+    "question": "அமிர்தமே கிடைச்சாலும் தனியா சாப்பிடாம பிறருக்கு கொடுப்பவங்க இருக்கறதால தான் உலகம் இயங்குதுனு சொல்ற பாட்டு எது?",
+    "options": [
+      "A) பாடல் 192",
+      "B) பாடல் 186",
+      "C) பாடல் 182 (உண்டால் அம்ம இவ்வுலகம்)",
+      "D) பாடல் 191"
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      182
+    ],
+    "explanation": "Verse 182 ('Undal Amma Ivvulagam')."
+  },
+  {
+    "question_id": "Q54",
+    "category": "Tamil Casual",
+    "question": "வயசானாலும் தலைமுடி நரைக்காம இருக்க என்ன காரணம்னு பிசிராந்தையார் சொல்றாரு?",
+    "options": [
+      "A) மூலிகை மருத்துவம்",
+      "B) தவம் செய்வது",
+      "C) போர்க்களத்தில் இருப்பது",
+      "D) நல்ல மனைவி, அறிவுக் குழந்தைகள், சான்றோர்கள் கூடி வாழ்தல்"
+    ],
+    "correct_answer": "D",
+    "source_verses": [
+      191
+    ],
+    "explanation": "Verse 191 lists good wife, children, servants, and king."
+  },
+  {
+    "question_id": "Q55",
+    "category": "Tamil Casual",
+    "question": "மழை நீரை சேமிச்சு வைச்சாதான் நிலமும் உயிரும் பெருகும்னு குடபுலவியனார் எந்த மன்னனுக்கு அறிவுரை சொன்னாரு?",
+    "options": [
+      "A) பாண்டியன் நெடுஞ்செழியன் (பாடல் 18)",
+      "B) அதியமான்",
+      "C) கபிலர்",
+      "D) செங்குட்டுவன்"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      18
+    ],
+    "explanation": "Verse 18 to Pandiyan Nedunchezhiyan."
+  },
+  {
+    "question_id": "Q56",
+    "category": "Tamil Casual",
+    "question": "மகன் போர்க்களத்துல மார்பில காயம் பட்டு இறந்ததை பார்த்து சந்தோஷப்பட்ட தாய் பத்தி சொல்ற பாட்டு எது?",
+    "options": [
+      "A) பாடல் 186",
+      "B) பாடல் 278 (மார்புப் புண் கண்டு உவந்த தாய்)",
+      "C) பாடல் 192",
+      "D) பாடல் 18"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      278
+    ],
+    "explanation": "Verse 278 (Kakkaypaadiniyar Nachallaiyar)."
+  },
+  {
+    "question_id": "Q57",
+    "category": "Tamil Casual",
+    "question": "வரி வசூல் பண்றப்போ முறையா மக்கள்கிட்ட இருந்து வாங்கணும், யானை புகுந்த நிலம் போல பாழாக்கக் கூடாதுனு அறிவுறுத்தும் பாட்டு எது?",
+    "options": [
+      "A) பாடல் 191",
+      "B) பாடல் 182",
+      "C) பாடல் 184 (காய்நெல் அறுத்துக்கவளங் கொளினே)",
+      "D) பாடல் 312"
+    ],
+    "correct_answer": "C",
+    "source_verses": [
+      184
+    ],
+    "explanation": "Verse 184 (Arivudai Nambi)."
+  },
+  {
+    "question_id": "Q58",
+    "category": "Tamil Casual",
+    "question": "மகனை பெற்று வளர்ப்பது என் கடமை, அவனை வீரனாக்குவது தந்தை கடமைனு தாய் சொல்ற புறநானூறு பாடல் எது?",
+    "options": [
+      "A) பாடல் 312 (ஈன்று புறந்தருதல் என்தலைக் கடனே)",
+      "B) பாடல் 278",
+      "C) பாடல் 186",
+      "D) பாடல் 192"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      312
+    ],
+    "explanation": "Verse 312 (Eanru purandharuthal en kadane)."
+  },
+  {
+    "question_id": "Q59",
+    "category": "Tamil Casual",
+    "question": "அதியமான் நெல்லிக்கனியை அவ்வையார்ட்ட கொடுத்ததை பத்தி சொல்ற பாட்டு எது?",
+    "options": [
+      "A) பாடல் 182",
+      "B) பாடல் 91 (அவ்வைக்கு அதியமான் நெல்லிக்கனி அளித்தது)",
+      "C) பாடல் 191",
+      "D) பாடல் 18"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      91
+    ],
+    "explanation": "Verse 91 (Avvaiyar praising Adhiyaman)."
+  },
+  {
+    "question_id": "Q60",
+    "category": "Tamil Casual",
+    "question": "கல்வி கற்பதற்காக ஆசிரியருக்கு உதவி செய்து படிப்பதன் உயர்வை சொல்லும் புறநானூறு பாடல் எது?",
+    "options": [
+      "A) பாடல் 192",
+      "B) பாடல் 186",
+      "C) பாடல் 191",
+      "D) பாடல் 183 (உற்றுழி உதவியும் உறுபொருள் கொடுத்தும்)"
+    ],
+    "correct_answer": "D",
+    "source_verses": [
+      183
+    ],
+    "explanation": "Verse 183 (Utturuthavu udhaviyum uruporul koduthum)."
+  },
+  {
+    "question_id": "Q61",
+    "category": "Tamil Casual",
+    "query_style": "conversational_simple",
+    "question": "எல்லா ஊரும் என்னோட ஊர்தான், எல்லாரும் என் உறவினர்னு சொல்ற புறநானூறு பாட்டு எது?",
+    "options": [
+      "A) பாடல் 192 (யாதும் ஊரே யாவரும் கேளிர்)",
+      "B) பாடல் 182 (உண்டால் அம்ம இவ்வுலகம்)",
+      "C) பாடல் 186 (நெல்லும் உயிரன்றே)",
+      "D) பாடல் 18 (நீரும் நிலமும்)"
+    ],
+    "correct_answer": "A",
+    "source_verses": [192],
+    "explanation": "யாதும் ஊரே யாவரும் கேளிர் — புறநானூறு 192, கனியன் பூங்குன்றனார்."
+  },
+  {
+    "question_id": "Q62",
+    "category": "Tamil Casual",
+    "query_style": "keyword_only",
+    "question": "யாதும் ஊரே யாவரும் கேளிர்",
+    "options": [
+      "A) புறநானூறு 192",
+      "B) புறநானூறு 182",
+      "C) புறநானூறு 186",
+      "D) புறநானூறு 191"
+    ],
+    "correct_answer": "A",
+    "source_verses": [192],
+    "explanation": "Direct keyword query — exact first line of Verse 192."
+  },
+  {
+    "question_id": "Q63",
+    "category": "Tamil Casual",
+    "query_style": "keyword_only",
+    "question": "நெல்லும் உயிரன்றே நீரும் உயிரன்றே",
+    "options": [
+      "A) புறநானூறு 186",
+      "B) புறநானூறு 192",
+      "C) புறநானூறு 18",
+      "D) புறநானூறு 182"
+    ],
+    "correct_answer": "A",
+    "source_verses": [186],
+    "explanation": "Direct keyword query — exact first line of Verse 186."
+  },
+  {
+    "question_id": "Q64",
+    "category": "Tamil Casual",
+    "query_style": "keyword_only",
+    "question": "உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே",
+    "options": [
+      "A) புறநானூறு 18",
+      "B) புறநானூறு 182",
+      "C) புறநானூறு 186",
+      "D) புறநானூறு 191"
+    ],
+    "correct_answer": "A",
+    "source_verses": [18],
+    "explanation": "Direct keyword query — famous line from Verse 18."
+  },
+  {
+    "question_id": "Q65",
+    "category": "Tamil Casual",
+    "query_style": "conversational_thematic",
+    "question": "போர்ல இறந்த மகன் மார்பில முன்னால காயம் இருக்குன்னு பார்த்து தாய் சந்தோஷப்பட்ட கதை எந்த பாட்டுல இருக்கு?",
+    "options": [
+      "A) பாடல் 278",
+      "B) பாடல் 86",
+      "C) பாடல் 312",
+      "D) பாடல் 235"
+    ],
+    "correct_answer": "A",
+    "source_verses": [278],
+    "explanation": "Verse 278 — mother rejoicing at frontline wound."
+  },
+  {
+    "question_id": "Q66",
+    "category": "Tamil Casual",
+    "query_style": "conversational_thematic",
+    "question": "சிறையில இருந்த சேர மன்னன் தண்ணி கேக்காம மரணத்தை தேர்ந்தெடுத்த கதை எந்த பாட்டுல இருக்கு?",
+    "options": [
+      "A) பாடல் 74",
+      "B) பாடல் 86",
+      "C) பாடல் 235",
+      "D) பாடல் 191"
+    ],
+    "correct_answer": "A",
+    "source_verses": [74],
+    "explanation": "Verse 74 — Cheraman Kanaikkal Irumporai chooses death over begging for water."
+  },
+  {
+    "question_id": "Q67",
+    "category": "Tamil Casual",
+    "query_style": "poet_centric_casual",
+    "question": "கனியன் பூங்குன்றனார் எழுதின பாட்டு எது?",
+    "options": [
+      "A) யாதும் ஊரே யாவரும் கேளிர் (பாடல் 192)",
+      "B) நெல்லும் உயிரன்றே (பாடல் 186)",
+      "C) உண்டால் அம்ம இவ்வுலகம் (பாடல் 182)",
+      "D) ஈன்று புறந்தருதல் (பாடல் 312)"
+    ],
+    "correct_answer": "A",
+    "source_verses": [192],
+    "explanation": "Verse 192 by Kaniyan Poongundranar."
+  },
+  {
+    "question_id": "Q68",
+    "category": "Tamil Casual",
+    "query_style": "poet_centric_casual",
+    "question": "ஔவையார் அதியமான் பத்தி என்ன பாட்டு பாடினாங்க?",
+    "options": [
+      "A) பாடல் 101 (ஒரு நாள் செல்லலம் இரு நாள் செல்லலம்)",
+      "B) பாடல் 192",
+      "C) பாடல் 186",
+      "D) பாடல் 18"
+    ],
+    "correct_answer": "A",
+    "source_verses": [101],
+    "explanation": "Verse 101 by Avvaiyar praises Adhiyamaan's hospitality."
+  },
+  {
+    "question_id": "Q69",
+    "category": "Tamil Casual",
+    "query_style": "poet_centric_casual",
+    "question": "கபிலர் பாரி மன்னன் பத்தி புறநானூறுல எத்தனை பாட்டு பாடினாரு?",
+    "options": [
+      "A) பல பாட்டுகள் (பாடல்கள் 105, 106, 107 உட்பட)",
+      "B) ஒரே ஒரு பாட்டு மட்டும்",
+      "C) பாரி பத்தி கபிலர் பாடவில்லை",
+      "D) மூன்று பாட்டுகள் மட்டும்"
+    ],
+    "correct_answer": "A",
+    "source_verses": [105, 106, 107],
+    "explanation": "Kapilar composed many verses praising Pari in Purananuru."
+  },
+  {
+    "question_id": "Q70",
+    "category": "Tamil Casual",
+    "query_style": "partial_line_recall",
+    "question": "ஈன்று புறந்தருதல் என் தலைக்கடனே... இந்த வரி எந்த பாட்டுல இருக்கு?",
+    "options": [
+      "A) புறநானூறு 312",
+      "B) புறநானூறு 86",
+      "C) புறநானூறு 278",
+      "D) புறநானூறு 235"
+    ],
+    "correct_answer": "A",
+    "source_verses": [312],
+    "explanation": "Verse 312 starts with Eanru purandharuthal en thalaikadane."
+  },
+  {
+    "question_id": "Q71",
+    "category": "Tamil Casual",
+    "query_style": "partial_line_recall",
+    "question": "மன்னன் உயிர்த்தே மலர்தலை உலகம்... இது எந்த பாட்டு?",
+    "options": [
+      "A) புறநானூறு 186",
+      "B) புறநானூறு 192",
+      "C) புறநானூறு 18",
+      "D) புறநானூறு 182"
+    ],
+    "correct_answer": "A",
+    "source_verses": [186],
+    "explanation": "Verse 186 by Mosikeeranar — mannan uyirthe malarthalai ulagam."
+  },
+  {
+    "question_id": "Q72",
+    "category": "Tamil Casual",
+    "query_style": "partial_line_recall",
+    "question": "தீதும் நன்றும் பிறர்தர வாரா... இந்த வரி எந்த பாட்டுல?",
+    "options": [
+      "A) புறநானூறு 192",
+      "B) புறநானூறு 182",
+      "C) புறநானூறு 186",
+      "D) புறநானூறு 191"
+    ],
+    "correct_answer": "A",
+    "source_verses": [192],
+    "explanation": "Verse 192 — theethum nandrum pirardhara vaara."
+  },
+  {
+    "question_id": "Q73",
+    "category": "Tamil Casual",
+    "query_style": "real_world_analogy",
+    "question": "எல்லா மனுஷனும் ஒரே குடும்பம், எல்லா இடமும் என் சொந்த ஊர்னு சொல்ற உலகியல் தத்துவம் எந்த பாட்டுல?",
+    "options": [
+      "A) யாதும் ஊரே (புறநானூறு 192)",
+      "B) உண்டால் அம்ம (புறநானூறு 182)",
+      "C) நெல்லும் உயிரன்றே (புறநானூறு 186)",
+      "D) ஈன்று புறந்தருதல் (புறநானூறு 312)"
+    ],
+    "correct_answer": "A",
+    "source_verses": [192],
+    "explanation": "Universal brotherhood concept — Verse 192."
+  },
+  {
+    "question_id": "Q74",
+    "category": "Tamil Casual",
+    "query_style": "real_world_analogy",
+    "question": "கொஞ்சமே கிடைச்சாலும் பாட்டுக்காரனுக்கு குடுப்போம், ஆனா அதியமான் அதிகமா கிடைச்சா தான் சந்தோஷமா சாப்பிட்டுக்கே இருப்பாரு — இந்த நகைச்சுவை பாட்டு எது?",
+    "options": [
+      "A) புறநானூறு 235 (ஔவையார் அதியமான் பத்தி)",
+      "B) புறநானூறு 101",
+      "C) புறநானூறு 91",
+      "D) புறநானூறு 182"
+    ],
+    "correct_answer": "A",
+    "source_verses": [235],
+    "explanation": "Verse 235 — Avvaiyar's elegy/memory of Adhiyamaan's generous sharing habit."
+  },
+  {
+    "question_id": "Q75",
+    "category": "Tamil Casual",
+    "query_style": "fill_in_blank_verse_number",
+    "question": "புறநானூறு _____ ல புலி குகை மாதிரி வயிறு ஆச்சுன்னு தாய் சொல்றாங்க. எந்த பாட்டு?",
+    "options": [
+      "A) 86",
+      "B) 278",
+      "C) 312",
+      "D) 235"
+    ],
+    "correct_answer": "A",
+    "source_verses": [86],
+    "explanation": "Verse 86 — Kavarpendu's tiger cave womb metaphor."
+  },
+  {
+    "question_id": "Q76",
+    "category": "Tamil Casual",
+    "query_style": "fill_in_blank_verse_number",
+    "question": "புறநானூறு _____ ல அவ்வையார் அதியமான் செத்தப்போ கண்ணீரா பாட்டு பாடினாங்க. எந்த பாட்டு?",
+    "options": [
+      "A) 235",
+      "B) 101",
+      "C) 91",
+      "D) 186"
+    ],
+    "correct_answer": "A",
+    "source_verses": [235],
+    "explanation": "Verse 235 — Avvaiyar's mourning elegy (Kaiyarunilai) for Adhiyamaan."
+  },
+  {
+    "question_id": "Q77",
+    "category": "Tamil Casual",
+    "query_style": "question_about_concept",
+    "question": "குழந்தைகளே இல்லன்னா வாழ்க்கைல ஒரு இன்பமும் இல்லன்னு சொல்ற புறநானூறு பாட்டு எது?",
+    "options": [
+      "A) பாடல் 188 (மக்கள் இல்லோர்)",
+      "B) பாடல் 312",
+      "C) பாடல் 191",
+      "D) பாடல் 101"
+    ],
+    "correct_answer": "A",
+    "source_verses": [188],
+    "explanation": "Verse 188 by Pandiyan Arivudai Nambi — joy of children."
+  },
+  {
+    "question_id": "Q78",
+    "category": "Tamil Casual",
+    "query_style": "question_about_concept",
+    "question": "ஆசிரியர் பாடத் தேடி ஊரில் இப்படி இருக்கிறாங்க, சான்றோர் நிறைந்த ஊர்ல தான் வாழுறேன்னு புலவர் சொல்ற பாட்டு எது?",
+    "options": [
+      "A) புறநானூறு 191 (பிசிராந்தையார்)",
+      "B) புறநானூறு 192",
+      "C) புறநானூறு 183",
+      "D) புறநானூறு 182"
+    ],
+    "correct_answer": "A",
+    "source_verses": [191],
+    "explanation": "Verse 191 by Pisiranthaiyar — living in a town of righteous elders."
+  },
+  {
+    "question_id": "Q79",
+    "category": "Tamil Casual",
+    "query_style": "question_about_concept",
+    "question": "மன்னன் இல்லன்னா நெல்லும் நீரும் உதவாதுன்னு சொல்ற புறநானூறு பாட்டு எது?",
+    "options": [
+      "A) பாடல் 186 (மோசிகீரனார்)",
+      "B) பாடல் 18 (குடபுலவியனார்)",
+      "C) பாடல் 192 (கனியன் பூங்குன்றனார்)",
+      "D) பாடல் 182 (கடலுள் மாய்ந்த)"
+    ],
+    "correct_answer": "A",
+    "source_verses": [186],
+    "explanation": "Verse 186 — mannan uyirthe malarthalai ulagam."
+  },
+  {
+    "question_id": "Q80",
+    "category": "Tamil Casual",
+    "query_style": "interrogative_direct",
+    "question": "உண்டி கொடுத்தோர் உயிர் கொடுத்தோரேன்னு சொல்ற பாட்டு யாரு பாடினாரு? எந்த மன்னனுக்கு?",
+    "options": [
+      "A) குடபுலவியனார், பாண்டியன் நெடுஞ்செழியனுக்கு (பாடல் 18)",
+      "B) மோசிகீரனார், சேர மன்னனுக்கு",
+      "C) கனியன் பூங்குன்றனார், சோழ மன்னனுக்கு",
+      "D) ஔவையார், அதியமானுக்கு"
+    ],
+    "correct_answer": "A",
+    "source_verses": [18],
+    "explanation": "Verse 18 by Kudapulaviyanar to Pandiyan Nedunchezhiyan."
   }
 ]

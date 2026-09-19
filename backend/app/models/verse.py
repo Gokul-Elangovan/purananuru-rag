@@ -9,7 +9,8 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from typing import Any
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
@@ -59,6 +60,11 @@ class Verse(Base):
         default=list,
     )
 
+    search_vector: Mapped[Any] = mapped_column(
+        TSVECTOR,
+        deferred=True,
+    )
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
@@ -83,3 +89,6 @@ class Verse(Base):
         back_populates="verse",
         cascade="all, delete-orphan",
     )
+
+    def __repr__(self) -> str:
+        return f"<Verse(id={self.id}, verse_number={self.verse_number}, title='{self.title}')>"

@@ -1,7 +1,29 @@
+"""
+====================================================================================================
+PURANANURU RAG - SYSTEM CONFIGURATION & ENVIRONMENT SETTINGS
+====================================================================================================
+
+PURPOSE:
+    Loads and validates system environment variables using Pydantic BaseSettings.
+
+EXECUTION ROLE:
+    [Production Core Pipeline] - System configuration settings provider.
+
+TECHNIQUES & ALGORITHMS:
+    - Pydantic Settings V2: Enforces type validation and default environment fallback parsing.
+
+HOW IT WORKS:
+    1. Resolves backend root directory path dynamically.
+    2. Reads environment parameters from backend/.env configuration file.
+    3. Validates database connection string (database_url).
+
+LOGGING & ERROR TRACING:
+    Logs configuration loading failures via Pydantic ValidationError.
+====================================================================================================
+"""
+
 from pathlib import Path
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 

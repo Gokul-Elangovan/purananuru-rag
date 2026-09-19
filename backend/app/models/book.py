@@ -30,3 +30,6 @@ class Book(Base):
         back_populates="book",
         cascade="all, delete-orphan",
     )
+
+    def __repr__(self) -> str:
+        return f"<Book(id={self.id}, name='{self.name}', language='{self.language}')>"

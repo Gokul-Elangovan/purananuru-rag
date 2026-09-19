@@ -1,3 +1,16 @@
+"""
+====================================================================================================
+PURANANURU RAG - INTEGRATION TEST: DENSE RETRIEVAL SEARCH
+====================================================================================================
+
+PURPOSE:
+    Integration test script executing dense vector RetrievalService query search.
+
+EXECUTION ROLE:
+    [Automated Test Module] - Integration test for RetrievalService.
+====================================================================================================
+"""
+
 import sys
 from pathlib import Path
 
@@ -8,6 +21,7 @@ if str(BACKEND_DIR) not in sys.path:
 
 from app.database import SessionLocal
 from app.rag.retrieval import RetrievalService
+
 
 
 def main() -> None:

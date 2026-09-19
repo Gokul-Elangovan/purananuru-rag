@@ -1,11 +1,26 @@
 """
-Analyze the Purananuru Golden Dataset.
+====================================================================================================
+PURANANURU RAG - DATASET PROFILER & ANALYZER
+====================================================================================================
 
-Usage:
-    python backend/scripts/analyze_dataset.py
+PURPOSE:
+    Profiles the Purananuru Golden Dataset JSON file (data/Golden_Dataset.json), analyzing field
+    completeness, verse number sequences, metadata distributions (poets, thinai, thurai), and glossary counts.
 
-The script profiles the entire JSON dataset and prints a report useful
-for designing the PostgreSQL schema.
+EXECUTION ROLE:
+    [Setup & Ingestion Batch Script] - Run during dataset validation and schema design.
+
+TECHNIQUES & ALGORITHMS:
+    - Counter Distribution Profiling: Measures frequencies of poets, thinai, thurai, themes, key phrases.
+    - Completeness Ratio Calculation: Evaluates missingness per attribute across 400 verse objects.
+
+HOW IT WORKS:
+    1. Loads data/Golden_Dataset.json.
+    2. Checks required schema keys across records.
+    3. Analyzes verse number continuity and duplicate entries.
+    4. Computes frequency distribution counters for poets, thinai, thurai, and themes.
+    5. Prints formatted profile summary report to stdout.
+====================================================================================================
 """
 
 from __future__ import annotations
@@ -15,9 +30,9 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 DATASET_PATH = REPO_ROOT / "data" / "Golden_Dataset.json"
+
 
 
 def is_empty(value: Any) -> bool:

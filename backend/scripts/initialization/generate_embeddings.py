@@ -1,11 +1,40 @@
+"""
+====================================================================================================
+PURANANURU RAG - BATCH VECTOR EMBEDDING GENERATOR
+====================================================================================================
+
+PURPOSE:
+    Generates 1024-dimensional dense vector embeddings for ingested Purananuru verses and stores
+    them into the verse_embeddings pgvector table.
+
+EXECUTION ROLE:
+    [Setup & Ingestion Batch Script] - Run during initial setup or dataset re-embedding.
+
+TECHNIQUES & ALGORITHMS:
+    - BAAI/bge-m3 / LaBSE Multilingual Embeddings: Dense text vector encoding.
+    - PostgreSQL pgvector extension: Vector storage and index management.
+    - Batch Processing: Processes verses in configurable batches (default 32) with incremental commits.
+
+HOW IT WORKS:
+    1. Queries existing verses in PostgreSQL database.
+    2. Identifies verses missing vector embeddings for target model.
+    3. Builds unified embedding context strings using build_verse_embedding_text().
+    4. Encodes batch text using EmbeddingService.encode().
+    5. Stores vector embeddings into VerseEmbedding table.
+
+LOGGING & ERROR TRACING:
+    Logs batch progress and exception rollbacks to app.log.
+====================================================================================================
+"""
+
 import sys
 from pathlib import Path
 
-# Allow the script to import the backend `app` package.
-BACKEND_DIR = Path(__file__).resolve().parents[1]
+BACKEND_DIR = Path(__file__).resolve().parents[2]
 
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
+
 
 
 from sqlalchemy import select

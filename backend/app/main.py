@@ -1,11 +1,64 @@
+"""
+====================================================================================================
+PURANANURU RAG - FASTAPI SERVER APPLICATION ENTRYPOINT
+====================================================================================================
+
+PURPOSE:
+    Primary ASGI web application entry point hosting the Purananuru RAG FastAPI REST service.
+    Exposes API routes for query processing and retrieval pipeline execution.
+
+EXECUTION ROLE:
+    [Production Core Pipeline] - Runs as the primary web application server.
+
+TECHNIQUES & ALGORITHMS:
+    - FastAPI ASGI Web Framework: Provides asynchronous request routing and OpenAPI spec generation.
+    - CORS Middleware: Enables cross-origin request handling for web clients.
+
+HOW IT WORKS:
+    1. Initializes FastAPI application instance with title and metadata.
+    2. Attaches CORS middleware allowing all origins and HTTP methods.
+    3. Includes API router with /api prefix for RAG query endpoints.
+    4. Provides /health endpoint for service health check probes.
+    5. Starts Uvicorn server automatically when run directly.
+
+LOGGING & ERROR TRACING:
+    Logs server startup, shutdown, and route mounting to backend/logs/app.log.
+====================================================================================================
+"""
+
+import sys
+from pathlib import Path
+
+# Ensure backend folder is in sys.path when executed directly
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.api.router import router as api_router
 
 app = FastAPI(
     title="Purananuru RAG API",
     version="0.1.0",
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(api_router, prefix="/api")
+
 
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)

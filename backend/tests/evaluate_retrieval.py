@@ -1,18 +1,39 @@
+"""
+====================================================================================================
+PURANANURU RAG - DENSE RETRIEVAL BASELINE EVALUATOR
+====================================================================================================
+
+PURPOSE:
+    Evaluates Dense Vector Retrieval V1 performance (LaBSE/BGE-M3 + Cosine Similarity) across
+    benchmark question suite (data/evaluation_questions.json). Calculates baseline Recall@1, @5, @10, @50.
+
+EXECUTION ROLE:
+    [Evaluation & Benchmark Script] - Dense vector baseline retrieval metrics tool.
+
+TECHNIQUES & ALGORITHMS:
+    - Cosine Distance Ranking: Evaluates dense embedding vector similarity performance.
+    - Automated Report Export: Exports baseline metrics to backend/reports/retrieval_evaluation_report.json.
+
+HOW IT WORKS:
+    1. Loads evaluation questions (data/evaluation_questions.json).
+    2. Runs RetrievalService.search() dense vector queries for each test question.
+    3. Calculates Recall@1, @5, @10, and @50 metrics.
+    4. Writes baseline performance report to backend/reports/.
+====================================================================================================
+"""
+
 import json
 import sys
 from pathlib import Path
 from collections import defaultdict
 
-# -------------------------------------------------------------------
-# Project paths
-# -------------------------------------------------------------------
-
-BACKEND_DIR = Path(__file__).resolve().parents[1]
+BACKEND_DIR = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = BACKEND_DIR.parent
 EVALUATION_FILE = PROJECT_ROOT / "data" / "evaluation_questions.json"
 
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
+
 
 
 from app.database import SessionLocal
@@ -315,7 +336,9 @@ def main() -> None:
         # Save detailed JSON report
         # ----------------------------------------------------------------
 
-        report_file = BACKEND_DIR / "retrieval_evaluation_report.json"
+        reports_dir = BACKEND_DIR / "reports"
+        reports_dir.mkdir(parents=True, exist_ok=True)
+        report_file = reports_dir / "retrieval_evaluation_report.json"
 
         report = {
             "total_questions": len(questions),

@@ -99,5 +99,8 @@ temp/
 dist/
 build/
 
-# Generated retrieval evaluation reports
-backend/retrieval_evaluation_report.json
+# Generated retrieval evaluation reports & logs
+backend/*_evaluation_report.json
+backend/reports/
+backend/logs/
+backend/retrieval_failure_analysis.json
