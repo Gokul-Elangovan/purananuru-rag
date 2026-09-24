@@ -137,10 +137,10 @@ class RerankerService:
             try:
                 return self._rerank_jina(query, candidates, documents)
             except Exception as e:
-                logger.error(f"Jina API reranking failed ({e}). Returning un-reranked candidates to avoid local model slowdown.")
-                return candidates
+                logger.warning(f"Jina API reranking failed ({e}). Falling back to local CrossEncoder.")
+                # Fall through to local reranker below
 
-        # Fallback to local only if no API key is provided
+        # Fallback to local CrossEncoder
         try:
             return self._rerank_local(query, candidates, documents)
         except Exception as e:
