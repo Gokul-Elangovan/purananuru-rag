@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangam RAG · Purananuru</title>
+<meta name="description" content="Explore the Purananuru, classical Sangam Tamil poetry, in Tamil, English or Thanglish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Tamil:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <button id="menu" class="icon-btn" type="button" aria-label="Show or hide the side panel" aria-expanded="false">☰</button>
+    <div class="brand"><span class="mark" aria-hidden="true"></span><b>Sangam RAG</b><span class="sub">புறநானூறு · Purananuru</span></div>
+  </header>
+
+  <aside id="side" class="side">
+    <h2>Reading settings</h2>
+    <label class="field">Verses to retrieve: <b id="kval">3</b>
+      <input id="k" type="range" min="1" max="5" step="1" value="3">
+    </label>
+
+    <h2>Saved verses</h2>
+    <ul id="saved" class="saved"></ul>
+
+    <h2>Begin with</h2>
+    <div id="examples" class="examples"></div>
+
+    <details class="about">
+      <summary>About this library</summary>
+      <p><strong>Purananuru</strong> (புறநானூறு) is one of the eight Sangam anthologies, with 400 poems on war, death, love, generosity and universal brotherhood.</p>
+      <p>Answers come from retrieval (LaBSE dense search with full-text search, then reranking), and every score shown is the number the backend returned.</p>
+    </details>
+  </aside>
+
+  <main class="stage">
+    <div class="olai" id="olai">
+      <div class="board top" aria-hidden="true"></div>
+      <div class="leaf l4" aria-hidden="true"></div>
+      <div class="leaf l3" aria-hidden="true"></div>
+      <div class="leaf l2" aria-hidden="true"></div>
+      <div class="leaf l1" aria-hidden="true"></div>
+      <div class="sheet"><div id="log" class="log" role="log" aria-live="polite"></div></div>
+      <i class="cord a" aria-hidden="true"></i><i class="cord b" aria-hidden="true"></i>
+      <div class="board bot" aria-hidden="true"></div>
+    </div>
+
+    <form id="composer" class="query" autocomplete="off">
+      <div id="models" class="chips" role="radiogroup" aria-label="Model" hidden></div>
+      <div class="input-row">
+        <textarea id="q" rows="1" maxlength="1000" lang="ta" placeholder="Ask in Tamil, English or Thanglish… யாதும் ஊரே, kadhal paadal, Avvaiyar on generosity" aria-label="Your question" autofocus></textarea>
+        <button class="write" id="send" type="submit"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M3 29 7 20 24 3l5 5-17 17Z" fill="currentColor"/></svg><span>Write</span></button>
+      </div>
+    </form>
+  </main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
