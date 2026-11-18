@@ -5,3 +5,13 @@ alembic
 psycopg[binary]
 pgvector
 pydantic-settings
+
+# ML / Embeddings
+sentence-transformers
+FlagEmbedding
+
+# Reranker API fallback
+requests
+
+# Chatbot UI
+gradio>=4.0

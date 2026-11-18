@@ -35,6 +35,10 @@ from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
+# Singleton — instantiated once at import time, not per-request.
+# QueryProcessor loads ThanglishTransliterationService (pure Python, fast)
+# but should still be shared to avoid redundant initialisation work.
+_query_processor = QueryProcessor()
 
 router = APIRouter()
 
@@ -99,7 +103,7 @@ def query_rag(
     and return candidate verses with similarity and hybrid scores.
     """
     try:
-        processor = QueryProcessor()
+        processor = _query_processor
         processed = processor.process(request.query)
 
         # Pass processed object or effective query to HybridRetrievalService
@@ -108,9 +112,11 @@ def query_rag(
         retrieval_service = HybridRetrievalService(db)
         candidates = retrieval_service.search(
             effective_query,
+            transliterated_query=processed.transliterated_query,
+            script_type=processed.script,
             top_k=50,
             poet=processed.extracted_author,
-            thinai=processed.extracted_thinai
+            thinai=processed.extracted_thinai,
         )
 
         return QueryResponse(

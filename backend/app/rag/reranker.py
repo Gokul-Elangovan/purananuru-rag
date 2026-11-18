@@ -5,7 +5,7 @@ PURANANURU RAG - CROSS-ENCODER RERANKER SERVICE
 
 PURPOSE:
     Takes a user query and a list of candidate verses (retrieved by Hybrid Search) and re-scores
-    them using a Cross-Encoder semantic reranker model to find the absolute best match for Rank #1.
+    them using a local Cross-Encoder semantic reranker model to find the absolute best match.
 
 EXECUTION ROLE:
     [Production Core Pipeline] - Precision boosting phase of the RAG pipeline.
@@ -16,7 +16,7 @@ TECHNIQUES & ALGORITHMS:
       to simple cosine similarity of dense vectors.
 
 HOW IT WORKS:
-    1. Instantiates FlagModel reranker on startup.
+    1. Instantiates CrossEncoder reranker on startup.
     2. rerank() takes the raw query and a list of top N candidates.
     3. Builds [query, candidate_text] pairs for the model.
     4. Computes semantic relevance scores.
@@ -28,7 +28,6 @@ LOGGING & ERROR TRACING:
 """
 
 import os
-import requests
 from typing import Any
 from app.utils.logger import get_logger
 from app.rag.text_builder import build_verse_embedding_text
@@ -36,113 +35,65 @@ from app.rag.text_builder import build_verse_embedding_text
 logger = get_logger(__name__)
 
 try:
-    from sentence_transformers import CrossEncoder
-    CROSS_ENCODER_AVAILABLE = True
-except ImportError as e:
-    logger.error(f"Failed to import CrossEncoder: {e}")
-    CROSS_ENCODER_AVAILABLE = False
+    import torch
+    CUDA_AVAILABLE = torch.cuda.is_available()
+except ImportError:
+    CUDA_AVAILABLE = False
 
 LOCAL_RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"
-JINA_MODEL = "jina-reranker-v3.5"
+
 
 class RerankerService:
     def __init__(self, local_model_name: str = LOCAL_RERANKER_MODEL) -> None:
         self.local_model_name = local_model_name
-        self.is_local_available = CROSS_ENCODER_AVAILABLE
+        self.is_available = False
         self.local_model = None
-        self.jina_api_key = os.getenv("JINA_API_KEY")
 
-        if self.jina_api_key:
-            logger.info(f"JINA_API_KEY detected. Will use {JINA_MODEL} via API for fast reranking.")
-        else:
-            logger.info("No JINA_API_KEY detected. Will rely solely on local fallback.")
+        # To keep latency < 1s, heavy local Cross-Encoder (560M params) on CPU is disabled by default.
+        # It takes ~120-180s on CPU. Enable via ENABLE_LOCAL_RERANKER=true or GPU.
+        enable_env = os.getenv("ENABLE_LOCAL_RERANKER", "false").lower() in ("true", "1", "yes")
 
-        # Always initialize local fallback if available, just in case
-        if self.is_local_available:
+        if CUDA_AVAILABLE or enable_env:
             try:
-                logger.info(f"Loading local Cross-Encoder fallback: {self.local_model_name}")
-                self.local_model = CrossEncoder(self.local_model_name)
-                logger.info(f"Loaded local reranker fallback successfully.")
+                from sentence_transformers import CrossEncoder
+                device = "cuda" if CUDA_AVAILABLE else "cpu"
+                logger.info(f"Loading Cross-Encoder reranker '{self.local_model_name}' on {device}...")
+                self.local_model = CrossEncoder(self.local_model_name, device=device)
+                self.is_available = True
+                logger.info("Local reranker loaded successfully.")
             except Exception as e:
-                logger.error(f"Failed to load local Reranker fallback: {e}")
-                self.is_local_available = False
-
-    def _rerank_jina(self, query: str, candidates: list[Any], documents: list[str]) -> list[Any]:
-        import time
-        url = "https://api.jina.ai/v1/rerank"
-        headers = {
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {self.jina_api_key}"
-        }
-        payload = {
-            "model": JINA_MODEL,
-            "query": query,
-            "documents": documents,
-            "top_n": len(documents)
-        }
-
-        max_retries = 20
-        for attempt in range(max_retries):
-            response = requests.post(url, headers=headers, json=payload, timeout=10)
-            if response.status_code == 429:
-                sleep_time = 15
-                logger.warning(f"Jina API rate limit (429) hit. Sleeping for {sleep_time}s and retrying (Attempt {attempt+1}/{max_retries})...")
-                time.sleep(sleep_time)
-                continue
-
-            response.raise_for_status()
-
-            data = response.json()
-            # Jina returns 'results' array sorted by relevance with 'index' corresponding to input
-            sorted_candidates = []
-            for result in data.get("results", []):
-                original_index = result["index"]
-                sorted_candidates.append(candidates[original_index])
-
-            return sorted_candidates
-
-        raise Exception("Max retries exceeded for Jina API due to rate limiting.")
-
-    def _rerank_local(self, query: str, candidates: list[Any], documents: list[str]) -> list[Any]:
-        if not self.is_local_available or not self.local_model:
-            return candidates
-
-        pairs = [[query, doc] for doc in documents]
-
-        # Compute scores using CrossEncoder.predict()
-        scores = self.local_model.predict(pairs)
-
-        # If there's only 1 candidate, ensure scores is a list
-        if isinstance(scores, float) or scores.ndim == 0:
-            scores = [float(scores)]
+                logger.error(f"Failed to load reranker: {e}. Reranking disabled.")
         else:
-            scores = scores.tolist()
-
-        # Attach scores to candidates and sort
-        scored_candidates = list(zip(candidates, scores))
-        scored_candidates.sort(key=lambda x: x[1], reverse=True)
-
-        return [verse for verse, score in scored_candidates]
+            logger.info(
+                "Local Cross-Encoder reranker skipped on CPU to maintain sub-second response times (<1s). "
+                "Hybrid score ranking (Dense + Lexical) will be used directly. "
+                "Set ENABLE_LOCAL_RERANKER=true in .env to force-enable on CPU."
+            )
 
     def rerank(self, query: str, candidates: list[Any]) -> list[Any]:
         """
-        Re-scores a list of candidate verses against the query.
+        Re-scores candidate verses against query.
+        If reranker is disabled (CPU mode for <1s latency), returns candidates in hybrid order.
         """
-        if not candidates:
+        if not candidates or not self.is_available or not self.local_model:
             return candidates
 
-        documents = [build_verse_embedding_text(verse) for verse in candidates]
-
-        if self.jina_api_key:
-            try:
-                return self._rerank_jina(query, candidates, documents)
-            except Exception as e:
-                logger.warning(f"Jina API reranking failed ({e}). Falling back to local CrossEncoder.")
-                # Fall through to local reranker below
-
-        # Fallback to local CrossEncoder
         try:
-            return self._rerank_local(query, candidates, documents)
+            # Truncate text pairs to avoid quadratic cross-attention slowdown
+            documents = [build_verse_embedding_text(verse)[:400] for verse in candidates]
+            pairs = [[query, doc] for doc in documents]
+
+            scores = self.local_model.predict(pairs)
+
+            if hasattr(scores, 'tolist'):
+                scores = scores.tolist()
+            elif isinstance(scores, (float, int)):
+                scores = [float(scores)]
+
+            scored_candidates = list(zip(candidates, scores))
+            scored_candidates.sort(key=lambda x: x[1], reverse=True)
+
+            return [verse for verse, score in scored_candidates]
         except Exception as e:
-            logger.error(f"Error during local reranking: {e}")
+            logger.error(f"Error during reranking: {e}. Returning hybrid order.")
             return candidates

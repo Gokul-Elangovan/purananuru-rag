@@ -112,26 +112,43 @@ class ProcessedQuery:
     transliterated_query: str | None = None
     extracted_author: str | None = None
     extracted_thinai: str | None = None
+    extracted_verse_number: int | None = None
 
 
 class QueryProcessor:
     def __init__(self) -> None:
         self.transliteration_service = ThanglishTransliterationService()
 
-        # Simple extraction maps based on Purananuru dataset
+        # Stem-based extraction maps matching PostgreSQL database values
         self.known_authors = {
             "avvaiyar": "ஒளவையார்",
             "auvaiyar": "ஒளவையார்",
             "ஔவையார்": "ஒளவையார்",
+            "ஒளவையார்": "ஒளவையார்",
             "kapilar": "கபிலர்",
             "கபிலர்": "கபிலர்",
-            "kudapulaviyanar": "குடபுலவியனார்",
-            "குடபுலவியனார்": "குடபுலவியனார்",
-            "kudapulaviyanaar": "குடபுலவியனார்",
-            "pisirandaiyar": "பிசிராந்தையார்",
-            "பிசிராந்தையார்": "பிசிராந்தையார்",
-            "kanyan poongundranar": "கணியன் பூங்குன்றனார்",
-            "கணியன் பூங்குன்றனார்": "கணியன் பூங்குன்றனார்",
+            "kudapulaviyanar": "குடபுலவி",
+            "kudapulaviyanaar": "குடபுலவி",
+            "குடபுலவியனார்": "குடபுலவி",
+            "pisirandaiyar": "பிசிராந்தை",
+            "pisiranthaiyar": "பிசிராந்தை",
+            "பிசிராந்தையார்": "பிசிராந்தை",
+            "பிசிராந்தையர்": "பிசிராந்தை",
+            "kanyan poongundranar": "கணியன்",
+            "kaniyan poongundranar": "கணியன்",
+            "kaniyan": "கணியன்",
+            "poongundranar": "கணியன்",
+            "கணியன்": "கணியன்",
+            "irumpidarthalaiyar": "இரும்பிடர்த்",
+            "irumbidarthalaiyar": "இரும்பிடர்த்",
+            "இரும்பிடர்த்தலையார்": "இரும்பிடர்த்",
+            "kadalul maintha": "இளம்பெரு",
+            "ilamperuvazhuthi": "இளம்பெரு",
+            "கடலுள்": "இளம்பெரு",
+            "muranchiyur": "முரஞ்சியூர்",
+            "mudinagarayar": "முரஞ்சியூர்",
+            "perunthevanar": "பெருந்தேவனார்",
+            "பெருந்தேவனார்": "பெருந்தேவனார்",
         }
 
         self.known_thinais = {
@@ -146,6 +163,25 @@ class QueryProcessor:
             "tumbai": "தும்பை",
             "தும்பை": "தும்பை",
         }
+
+    def _extract_verse_number(self, text: str) -> int | None:
+        """Extract explicit verse number (e.g. 'Verse 18', 'Purananuru 2nd song', 'புறநானூறு 182')."""
+        patterns = [
+            r'\b(?:verse|song|poem|பாடல்|பாட்டு)\s*(?:no\.?|எண்)?\s*(\d{1,3})\b',
+            r'\b(?:purananuru|புறநானூறு)\s*(\d{1,3})\b',
+            r'\b(\d{1,3})\s*(?:st|nd|rd|th)?\s*(?:verse|song|poem|பாடல்|பாட்டு)\b',
+            r'\b(\d{1,3})\s*(?:வது|ஆவது)\s*(?:பாடல்|பாட்டு)?\b',
+        ]
+        for p in patterns:
+            m = re.search(p, text, re.IGNORECASE)
+            if m:
+                try:
+                    num = int(m.group(1))
+                    if 1 <= num <= 400:
+                        return num
+                except ValueError:
+                    pass
+        return None
 
     def process(self, query: str) -> ProcessedQuery:
         if query is None or not isinstance(query, str):
@@ -165,6 +201,7 @@ class QueryProcessor:
         # Basic metadata extraction
         extracted_author = None
         extracted_thinai = None
+        extracted_verse_number = self._extract_verse_number(query)
 
         lowered_q = query.lower()
         for k, v in self.known_authors.items():
@@ -180,7 +217,7 @@ class QueryProcessor:
         logger.info(
             f"Processed query: '{query}' -> normalized: '{normalized}' | "
             f"script: {script} | is_thanglish: {is_thanglish} | transliterated: '{transliterated}' | "
-            f"author: {extracted_author} | thinai: {extracted_thinai}"
+            f"author: {extracted_author} | thinai: {extracted_thinai} | verse_number: {extracted_verse_number}"
         )
 
         return ProcessedQuery(
@@ -191,7 +228,13 @@ class QueryProcessor:
             transliterated_query=transliterated,
             extracted_author=extracted_author,
             extracted_thinai=extracted_thinai,
+            extracted_verse_number=extracted_verse_number,
         )
+
+    def _is_garbage_query(self, text: str) -> bool:
+        """Return True if query has no meaningful content."""
+        words = re.findall(r'\b[a-zA-Z\u0B80-\u0BFF]{2,}\b', text)
+        return len(words) < 1
 
     def _detect_script(self, text: str) -> ScriptType:
         tamil_count = 0
@@ -223,8 +266,12 @@ class QueryProcessor:
         if script not in ("latin", "mixed"):
             return False
 
+        words_list = [w for w in re.findall(r'\b\w+\b', text.lower())]
+        if not words_list:
+            return False
+
         lowercased = text.lower()
-        words = set(re.findall(r"\b\w+\b", lowercased))
+        words = set(words_list)
 
         # Check explicit keyword matches
         matching_keywords = words.intersection(THANGLISH_KEYWORDS)
@@ -235,13 +282,27 @@ class QueryProcessor:
             w for w in matching_keywords if w not in ("purananuru", "purananooru", "sangam")
         }
 
-        if len(meaningful_thanglish_matches) > 0:
+        # Check if this is an English query that happens to quote a Tamil phrase or title
+        ENGLISH_INDICATORS = {
+            "what", "why", "how", "who", "when", "where", "which", "is", "are", "was", "were",
+            "the", "does", "did", "do", "in", "on", "at", "by", "for", "with", "about",
+            "tell", "me", "give", "explain", "describe", "according", "to", "between",
+            "relationship", "concept", "philosophical", "king", "poet", "verse", "song",
+            "meaning", "advice", "reason", "world", "food", "water", "land", "life", "and", "or",
+            "exist", "state", "say", "true", "false", "have", "has", "had"
+        }
+        english_count = sum(1 for w in words_list if w in ENGLISH_INDICATORS)
+        if english_count >= 3 and english_count > len(meaningful_thanglish_matches):
+            return False
+
+        # Any explicit Thanglish vocabulary word (e.g. yaadhum, oorey, kadhal, pirivu, epdi)
+        if len(meaningful_thanglish_matches) >= 1:
             return True
 
         # Check phonetic regex patterns
         for pattern in THANGLISH_PATTERNS:
             for word in words:
-                if word in ("with", "both", "through", "length", "month", "south", "north", "nothing", "anything"):
+                if word in ("with", "both", "through", "length", "month", "south", "north", "nothing", "anything", "about"):
                     continue
                 if re.search(pattern, word):
                     return True

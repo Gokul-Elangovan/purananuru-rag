@@ -98,6 +98,7 @@ tmp/
 temp/
 dist/
 build/
+*.zip
 
 # Generated retrieval evaluation reports & logs
 backend/*_evaluation_report.json

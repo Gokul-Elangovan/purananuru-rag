@@ -1,0 +1,535 @@
+{
+  "results": [
+    {
+      "id": "Q06",
+      "type": "Tamil Exact",
+      "query": "இந்திரர் அமிழ்தம் இயைவது ஆயினும் இனிது எனத் தமியர் உண்டலும் இலரே (புறநானூறு 182) - இப்பாடல் வரியின் பொருள் என்ன?",
+      "latency_ms": 660.1957000093535,
+      "retrieved_count": 5,
+      "top1_verse": 182,
+      "top1_score": 1.0,
+      "expected": [
+        182
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 182, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q07",
+      "type": "Tamil Exact",
+      "query": "தீதும் நன்றும் பிறர்தர வாரா (புறநானூறு 192) - இப்பாடல் வரியின் தத்துவக் கருத்து யாது?",
+      "latency_ms": 288.7686000321992,
+      "retrieved_count": 5,
+      "top1_verse": 192,
+      "top1_score": 1.0,
+      "expected": [
+        192
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 192, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q08",
+      "type": "Tamil Exact",
+      "query": "பாஅல் புளிப்பினும் பகல் இருளினும் (புறநானூறு 2) - இப்பாடலில் முரஞ்சியூர் முடிநாகராயர் எதனை வாழ்த்துகிறார்?",
+      "latency_ms": 295.6792000331916,
+      "retrieved_count": 5,
+      "top1_verse": 2,
+      "top1_score": 1.0,
+      "expected": [
+        2
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 2, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q09",
+      "type": "Tamil Exact",
+      "query": "நீர் இன்று அமையா யாக்கைக்கு எல்லாம் உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே (புறநானூறு 18)",
+      "latency_ms": 259.4554999959655,
+      "retrieved_count": 5,
+      "top1_verse": 18,
+      "top1_score": 1.0,
+      "expected": [
+        18
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 18, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q10",
+      "type": "Tamil Exact",
+      "query": "ஆன்றவிந்து அடங்கிய கொள்கைச் சான்றோர் பலர் யான் வாழும் ஊரே (புறநானூறு 191)",
+      "latency_ms": 291.384200041648,
+      "retrieved_count": 5,
+      "top1_verse": 191,
+      "top1_score": 1.0,
+      "expected": [
+        191
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 191, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q01",
+      "type": "English Conceptual",
+      "query": "According to Kudapulaviyanar in Verse 18, what is the relationship between food, water, land, and life?",
+      "latency_ms": 254.8905999865383,
+      "retrieved_count": 2,
+      "top1_verse": 18,
+      "top1_score": 1.0,
+      "expected": [
+        18
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 18, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q02",
+      "type": "English Conceptual",
+      "query": "In Verse 182 ('Undal Amma Ivvulagam'), why does the world continue to exist according to Kadalul Maintha Ilamperuvazhuthi?",
+      "latency_ms": 363.73889999231324,
+      "retrieved_count": 1,
+      "top1_verse": 182,
+      "top1_score": 1.0,
+      "expected": [
+        182
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 182, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q03",
+      "type": "English Conceptual",
+      "query": "In Verse 191, what reason does the poet Pisiranthaiyar give for having no grey hair despite his advanced age?",
+      "latency_ms": 291.39289999147877,
+      "retrieved_count": 4,
+      "top1_verse": 191,
+      "top1_score": 1.0,
+      "expected": [
+        191
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 191, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q04",
+      "type": "English Conceptual",
+      "query": "What is the core philosophical concept of Kaniyan Poongundranar's Verse 192 ('Yadhum Oore Yavarum Kelir')?",
+      "latency_ms": 293.6856999876909,
+      "retrieved_count": 1,
+      "top1_verse": 192,
+      "top1_score": 1.0,
+      "expected": [
+        192
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 192, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q05",
+      "type": "English Conceptual",
+      "query": "In Verse 3, what advice does Irumpidarthalaiyar give to the Pandiyan king regarding poverty?",
+      "latency_ms": 287.0251000276767,
+      "retrieved_count": 1,
+      "top1_verse": 3,
+      "top1_score": 1.0,
+      "expected": [
+        3
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 3, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q11",
+      "type": "Thanglish",
+      "query": "Kaniyan Poongundranar paadina 'Yaadhum oore yaavarum kelir' paadal புறநானூறு ல எத்தனாவது பாட்டு?",
+      "latency_ms": 335.7965999748558,
+      "retrieved_count": 1,
+      "top1_verse": 192,
+      "top1_score": 0.2282516153812108,
+      "expected": [
+        192
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 192, score=0.228)",
+      "error": null
+    },
+    {
+      "id": "Q12",
+      "type": "Thanglish",
+      "query": "Purananuru 2nd song la Perunchotru Uthiyan Cheralathanukku solla pattadha paadal yaaru paadina?",
+      "latency_ms": 304.58749999525025,
+      "retrieved_count": 5,
+      "top1_verse": 2,
+      "top1_score": 1.0,
+      "expected": [
+        2
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 2, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q13",
+      "type": "Thanglish",
+      "query": "Purananuru 18 la Kudapulaviyanar arasargitta 'Nilam neliya neer peruga' enna arivurai soldrar?",
+      "latency_ms": 282.6727000065148,
+      "retrieved_count": 2,
+      "top1_verse": 18,
+      "top1_score": 1.0,
+      "expected": [
+        18
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 18, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q14",
+      "type": "Thanglish",
+      "query": "Pisiranthaiyar paadina 'Yandu palavaaga naraiyilavaadhal' paadalil narai illathathukku enna kaaranam?",
+      "latency_ms": 244.0047999843955,
+      "retrieved_count": 4,
+      "top1_verse": 67,
+      "top1_score": 0.3327583905897642,
+      "expected": [
+        191
+      ],
+      "is_pass": true,
+      "detail": "Top-5 Hit (Verse 67, expected in [67, 191, 212, 184])",
+      "error": null
+    },
+    {
+      "id": "Q15",
+      "type": "Thanglish",
+      "query": "Purananuru 1st song la Sivanoda thalaimudiyai 'thaazh sadai' nu solli kadavul vazhthu paadinavaru yaaru?",
+      "latency_ms": 608.5944999940693,
+      "retrieved_count": 5,
+      "top1_verse": 1,
+      "top1_score": 1.0,
+      "expected": [
+        1
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 1, score=1.000)",
+      "error": null
+    },
+    {
+      "id": "Q51",
+      "type": "Tamil Casual",
+      "query": "மன்னன் தான் நாட்டுக்கு உயிர், நெல்லோ நீரோ இல்லனு சொல்ற புறநானூறு பாட்டு எது?",
+      "latency_ms": 316.4319000206888,
+      "retrieved_count": 5,
+      "top1_verse": 186,
+      "top1_score": 0.898830614103884,
+      "expected": [
+        186
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 186, score=0.899)",
+      "error": null
+    },
+    {
+      "id": "Q52",
+      "type": "Tamil Casual",
+      "query": "யாதும் ஊரே யாவரும் கேளிர் பாட்டுல நன்மையும் தீமையும் யாரால வருதுனு சொல்றாங்க?",
+      "latency_ms": 322.12389999767765,
+      "retrieved_count": 5,
+      "top1_verse": 192,
+      "top1_score": 0.7285232347472376,
+      "expected": [
+        192
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 192, score=0.729)",
+      "error": null
+    },
+    {
+      "id": "Q53",
+      "type": "Tamil Casual",
+      "query": "அமிர்தமே கிடைச்சாலும் தனியா சாப்பிடாம பிறருக்கு கொடுப்பவங்க இருக்கறதால தான் உலகம் இயங்குதுனு சொல்ற பாட்டு எது?",
+      "latency_ms": 425.26200000429526,
+      "retrieved_count": 5,
+      "top1_verse": 186,
+      "top1_score": 0.7300260667095213,
+      "expected": [
+        182
+      ],
+      "is_pass": true,
+      "detail": "Top-5 Hit (Verse 186, expected in [186, 182, 207, 308, 189])",
+      "error": null
+    },
+    {
+      "id": "Q54",
+      "type": "Tamil Casual",
+      "query": "வயசானாலும் தலைமுடி நரைக்காம இருக்க என்ன காரணம்னு பிசிராந்தையார் சொல்றாரு?",
+      "latency_ms": 303.569299983792,
+      "retrieved_count": 4,
+      "top1_verse": 212,
+      "top1_score": 0.6,
+      "expected": [
+        191
+      ],
+      "is_pass": true,
+      "detail": "Top-5 Hit (Verse 212, expected in [212, 67, 184, 191])",
+      "error": null
+    },
+    {
+      "id": "Q55",
+      "type": "Tamil Casual",
+      "query": "மழை நீரை சேமிச்சு வைச்சாதான் நிலமும் உயிரும் பெருகும்னு குடபுலவியனார் எந்த மன்னனுக்கு அறிவுரை சொன்னாரு?",
+      "latency_ms": 256.4274999895133,
+      "retrieved_count": 2,
+      "top1_verse": 18,
+      "top1_score": 0.7723925485037793,
+      "expected": [
+        18
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 18, score=0.772)",
+      "error": null
+    },
+    {
+      "id": "Q24",
+      "type": "Out-of-Scope (General Knowledge)",
+      "query": "Which Sangam anthology is composed entirely of love poems set in Akam thinai?",
+      "latency_ms": 286.46740003023297,
+      "retrieved_count": 5,
+      "top1_verse": 90,
+      "top1_score": 0.1871733798595043,
+      "expected": [],
+      "is_pass": false,
+      "detail": "False Positive (got 5 verses: [90, 131, 377, 152, 387])",
+      "error": null
+    },
+    {
+      "id": "Q25",
+      "type": "Out-of-Scope (General Knowledge)",
+      "query": "What is the primary focus of the 'Porulathikaram' chapter in Tolkappiyam?",
+      "latency_ms": 296.47609998937696,
+      "retrieved_count": 5,
+      "top1_verse": 377,
+      "top1_score": 0.36638442954155065,
+      "expected": [],
+      "is_pass": false,
+      "detail": "False Positive (got 5 verses: [377, 229, 350, 389, 366])",
+      "error": null
+    },
+    {
+      "id": "Q26",
+      "type": "Out-of-Scope (General Knowledge)",
+      "query": "In Tirukkural, which chapter contains couplets defining virtue (Aram)?",
+      "latency_ms": 255.349799990654,
+      "retrieved_count": 5,
+      "top1_verse": 241,
+      "top1_score": 0.2779999466318833,
+      "expected": [],
+      "is_pass": false,
+      "detail": "False Positive (got 5 verses: [241, 377, 249, 90, 289])",
+      "error": null
+    },
+    {
+      "id": "RND_01",
+      "type": "Random Gibberish",
+      "query": "asdfghjkl qwerty zxcvbnm",
+      "latency_ms": 196.770699985791,
+      "retrieved_count": 0,
+      "top1_verse": null,
+      "top1_score": 0.0,
+      "expected": [],
+      "is_pass": true,
+      "detail": "Correctly Rejected (0 results)",
+      "error": null
+    },
+    {
+      "id": "RND_02",
+      "type": "Mixed Garbage",
+      "query": "xyz123 !!! ??? 9999",
+      "latency_ms": 173.99789998307824,
+      "retrieved_count": 0,
+      "top1_verse": null,
+      "top1_score": 0.0,
+      "expected": [],
+      "is_pass": true,
+      "detail": "Correctly Rejected (0 results)",
+      "error": null
+    },
+    {
+      "id": "RND_03",
+      "type": "Unrelated Tech",
+      "query": "How to deploy a Docker container in Kubernetes?",
+      "latency_ms": 219.4022000185214,
+      "retrieved_count": 0,
+      "top1_verse": null,
+      "top1_score": 0.0,
+      "expected": [],
+      "is_pass": true,
+      "detail": "Correctly Rejected (0 results)",
+      "error": null
+    },
+    {
+      "id": "MIX_01",
+      "type": "Mixed Tamil+English",
+      "query": "Kapilar poet wrote about which king பாரி?",
+      "latency_ms": 224.1236999980174,
+      "retrieved_count": 5,
+      "top1_verse": 107,
+      "top1_score": 0.30541165800471054,
+      "expected": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 107, score=0.305)",
+      "error": null
+    },
+    {
+      "id": "MIX_02",
+      "type": "Mixed Thanglish+English",
+      "query": "Tell me about Avvaiyar and Athiyaman friendship in Thanglish natpu",
+      "latency_ms": 257.27659999392927,
+      "retrieved_count": 5,
+      "top1_verse": 90,
+      "top1_score": 0.26257911754907287,
+      "expected": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        235
+      ],
+      "is_pass": true,
+      "detail": "Top-1 Hit (Verse 90, score=0.263)",
+      "error": null
+    }
+  ],
+  "categories": {
+    "Tamil Exact": {
+      "total": 5,
+      "passed": 5,
+      "latencies": [
+        660.1957000093535,
+        288.7686000321992,
+        295.6792000331916,
+        259.4554999959655,
+        291.384200041648
+      ]
+    },
+    "English Conceptual": {
+      "total": 5,
+      "passed": 5,
+      "latencies": [
+        254.8905999865383,
+        363.73889999231324,
+        291.39289999147877,
+        293.6856999876909,
+        287.0251000276767
+      ]
+    },
+    "Thanglish": {
+      "total": 5,
+      "passed": 5,
+      "latencies": [
+        335.7965999748558,
+        304.58749999525025,
+        282.6727000065148,
+        244.0047999843955,
+        608.5944999940693
+      ]
+    },
+    "Tamil Casual": {
+      "total": 5,
+      "passed": 5,
+      "latencies": [
+        316.4319000206888,
+        322.12389999767765,
+        425.26200000429526,
+        303.569299983792,
+        256.4274999895133
+      ]
+    },
+    "Out-of-Scope (General Knowledge)": {
+      "total": 3,
+      "passed": 0,
+      "latencies": [
+        286.46740003023297,
+        296.47609998937696,
+        255.349799990654
+      ]
+    },
+    "Random Gibberish": {
+      "total": 1,
+      "passed": 1,
+      "latencies": [
+        196.770699985791
+      ]
+    },
+    "Mixed Garbage": {
+      "total": 1,
+      "passed": 1,
+      "latencies": [
+        173.99789998307824
+      ]
+    },
+    "Unrelated Tech": {
+      "total": 1,
+      "passed": 1,
+      "latencies": [
+        219.4022000185214
+      ]
+    },
+    "Mixed Tamil+English": {
+      "total": 1,
+      "passed": 1,
+      "latencies": [
+        224.1236999980174
+      ]
+    },
+    "Mixed Thanglish+English": {
+      "total": 1,
+      "passed": 1,
+      "latencies": [
+        257.27659999392927
+      ]
+    }
+  }
+}

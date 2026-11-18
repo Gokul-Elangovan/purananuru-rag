@@ -31,10 +31,20 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 class Settings(BaseSettings):
     database_url: str
 
+    # Optional LLM / API keys
+    anthropic_api_key: str | None = None
+    sarvam_ai_api_key: str | None = None
+    jina_api_key: str | None = None
+
+    # Gemini Interactions API key — the .env uses mixed-case "Gemini_API_Key";
+    # pydantic-settings matches env vars case-insensitively, so this works.
+    gemini_api_key: str | None = None
+
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
+        populate_by_name=True,
     )
 
 

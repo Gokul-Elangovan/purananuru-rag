@@ -38,11 +38,17 @@ class EmbeddingService:
         self.model = None
         self.is_available = False
 
-        from sentence_transformers import SentenceTransformer
-        logger.info(f"Loading dense embedding model: {MODEL_NAME}")
-        self.model = SentenceTransformer(MODEL_NAME)
-        self.is_available = True
-        logger.info(f"Loaded embedding model successfully: {MODEL_NAME}")
+        try:
+            from sentence_transformers import SentenceTransformer
+            logger.info(f"Loading dense embedding model: {MODEL_NAME}")
+            self.model = SentenceTransformer(MODEL_NAME)
+            self.is_available = True
+            logger.info(f"Loaded embedding model successfully: {MODEL_NAME}")
+        except Exception as exc:
+            logger.warning(
+                f"Could not load embedding model '{MODEL_NAME}': {exc}. "
+                "Dense search will be disabled (lexical-only fallback)."
+            )
 
     def encode(self, texts: list[str]) -> list[list[float]]:
         if not self.is_available or self.model is None:
