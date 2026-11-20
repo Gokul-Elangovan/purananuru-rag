@@ -37,11 +37,22 @@ if str(BACKEND_DIR) not in sys.path:
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.router import router as api_router
+from app.utils.logger import get_logger
+
+logger = get_logger(__name__)
 
 app = FastAPI(
     title="Purananuru RAG API",
     version="0.1.0",
 )
+
+@app.on_event("startup")
+def on_startup() -> None:
+    logger.info("🚀 Purananuru RAG FastAPI application startup complete. API router mounted at /api.")
+
+@app.on_event("shutdown")
+def on_shutdown() -> None:
+    logger.info("🛑 Purananuru RAG FastAPI application shutting down.")
 
 app.add_middleware(
     CORSMiddleware,

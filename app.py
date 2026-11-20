@@ -195,19 +195,33 @@ def _chat_events(req: ChatRequest) -> Iterator[str]:
         yield _line({"type": "done"})
         return
 
+    logger.info("Incoming chat query: %r (requested provider: %s, top_k: %d)", message, req.provider, req.top_k)
+
     try:
+        import time
+        t0 = time.perf_counter()
         results, meta = retrieve(message, top_k=req.top_k)
+        elapsed = time.perf_counter() - t0
+        logger.info(
+            "Retrieval completed in %.3fs: retrieved %d verses (script=%s, detected_verse=%s)",
+            elapsed,
+            len(results),
+            meta.get("script"),
+            meta.get("detected_verse_number"),
+        )
     except ValueError as e:
+        logger.warning("Query validation error: %s", e)
         yield _line({"type": "error", "text": str(e)})
         yield _line({"type": "done"})
         return
     except Exception as e:  # noqa: BLE001
-        logger.exception("Retrieval failed")
+        logger.exception("Retrieval pipeline failure: %s", e)
         yield _line({"type": "error", "text": f"Retrieval error: {e}"})
         yield _line({"type": "done"})
         return
 
     if not results:
+        logger.info("Retrieval returned zero candidates for query: %r", message)
         yield _line({"type": "notice", "kind": "no_results", "text": NO_RESULT_TEXT})
         yield _line({"type": "done"})
         return
@@ -216,16 +230,38 @@ def _chat_events(req: ChatRequest) -> Iterator[str]:
     yield _line({"type": "results", "results": [_public(v) for v in results]})
 
     if llm_service is None or not llm_service.get_available_providers():
+        logger.info("No LLM providers available; serving retrieval-only response.")
         yield _line({"type": "notice", "kind": "retrieval_only", "text": RETRIEVAL_ONLY_TEXT})
         yield _line({"type": "done"})
         return
 
     try:
-        for token in llm_service.generate_stream(message, results[0], provider=req.provider):
+        top_verse = results[0]
+        verse_num = top_verse.get("verse_number", "N/A")
+        logger.info("Starting LLM stream for verse %s (provider=%s)", verse_num, req.provider)
+        token_count = 0
+        for token in llm_service.generate_stream(message, top_verse, provider=req.provider):
+            token_count += 1
             yield _line({"type": "token", "text": token})
+        logger.info("LLM stream completed successfully (%d tokens emitted)", token_count)
     except Exception as e:  # noqa: BLE001
-        logger.exception("Generation failed")
-        yield _line({"type": "error", "text": f"Generation error: {e}"})
+        err_msg = str(e)
+        logger.exception("LLM generation stream failed: %s", err_msg)
+        
+        # User-friendly explanation based on exact root cause
+        if "invalid x-api-key" in err_msg or "authentication_error" in err_msg or "HTTP 401" in err_msg:
+            user_notice = (
+                "⚠️ Claude API Authentication Error (HTTP 401): The provided Anthropic API key is invalid or expired. "
+                "Please update ANTHROPIC_API_KEY in backend/.env, or select 'Sarvam AI' from the model dropdown."
+            )
+        elif "rate_limit" in err_msg or "HTTP 429" in err_msg:
+            user_notice = (
+                "⚠️ API Rate Limit Exceeded (HTTP 429): Quota exhausted. Please try again shortly or switch providers."
+            )
+        else:
+            user_notice = f"Generation error: {e}"
+
+        yield _line({"type": "error", "text": user_notice})
 
     yield _line({"type": "done"})
 

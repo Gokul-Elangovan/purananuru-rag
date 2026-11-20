@@ -48,4 +48,13 @@ class Settings(BaseSettings):
     )
 
 
-settings = Settings()
+from app.utils.logger import get_logger
+
+logger = get_logger(__name__)
+
+try:
+    settings = Settings()
+    logger.info("System configuration loaded successfully from backend/.env")
+except Exception as exc:
+    logger.critical("Failed to load system settings from backend/.env: %s", exc)
+    raise

@@ -53,10 +53,9 @@ import requests
 
 
 from app.config import settings
+from app.utils.logger import get_logger, log_root_cause_analysis
 
-
-
-logger = logging.getLogger(__name__)
+logger = get_logger(__name__)
 
 
 
@@ -1029,14 +1028,11 @@ class LLMService:
 
 
 
+            timeout_sec = float(os.getenv("LLM_TIMEOUT", "20.0"))
             client = anthropic.Anthropic(
-
                 api_key=self.anthropic_api_key,
-
                 max_retries=0,
-
-                timeout=120.0,
-
+                timeout=timeout_sec,
             )
 
 
@@ -1082,43 +1078,55 @@ class LLMService:
 
 
         except Exception as exc:
-
-
-
             status = getattr(exc, "status_code", None)
+            req_id = getattr(exc, "request_id", None)
+            if not req_id and hasattr(exc, "response") and getattr(exc, "response", None):
+                req_id = getattr(exc.response, "headers", {}).get("request-id", "N/A")
 
+            # Determine actionable remediation & root cause
+            err_text = str(exc)
+            if status == 401 or "authentication_error" in err_text or "invalid x-api-key" in err_text:
+                remediation = (
+                    "The Anthropic API key is invalid, revoked, or expired.\n"
+                    "1. Check ANTHROPIC_API_KEY in backend/.env.\n"
+                    "2. Generate a valid API key at: https://console.anthropic.com/settings/keys\n"
+                    "3. Alternatively, switch to Sarvam AI by setting LLM_DEFAULT_PROVIDER=sarvam."
+                )
+            elif status == 429:
+                remediation = (
+                    "Anthropic API rate limit or credit quota exceeded.\n"
+                    "1. Check usage and credit balance at: https://console.anthropic.com/settings/billing\n"
+                    "2. Switch to Sarvam AI or wait for quota reset."
+                )
+            elif status == 400:
+                remediation = (
+                    f"Invalid request parameters or model name ('{self.claude_model}').\n"
+                    "Verify ANTHROPIC_MODEL in backend/.env (e.g. claude-haiku-4-5-20251001)."
+                )
+            else:
+                remediation = (
+                    "Verify network connectivity and check Anthropic platform status at https://status.anthropic.com."
+                )
 
+            log_root_cause_analysis(
+                component="llm.claude",
+                action=f"Stream generation (model={self.claude_model})",
+                error=exc,
+                context={
+                    "provider": "claude",
+                    "model": self.claude_model,
+                    "status_code": status or "N/A",
+                    "request_id": req_id or "N/A",
+                },
+                remediation=remediation,
+            )
 
             retryable = (
-
                 status in (408, 409, 425, 429)
-
-                or (
-
-                    isinstance(status, int)
-
-                    and status >= 500
-
-                )
-
-                or type(exc).__name__ in (
-
-                    "APITimeoutError",
-
-                    "APIConnectionError",
-
-                )
-
+                or (isinstance(status, int) and status >= 500)
+                or type(exc).__name__ in ("APITimeoutError", "APIConnectionError")
             )
 
-
-
-            logger.warning(
-                "Claude API failure (status=%s, type=%s): %s",
-                status,
-                type(exc).__name__,
-                str(exc)[:500],
-            )
             raise ProviderError(
                 "claude",
                 f"Claude request failed: {type(exc).__name__}: {str(exc)[:300]}",
@@ -1234,14 +1242,36 @@ class LLMService:
 
 
 
-                    logger.error(
-                        "Sarvam HTTP %s response: %s", status, response.text[:1000]
-                    )
-                    raise ProviderError(
+                    if status in (401, 403):
+                        remediation = (
+                            "Sarvam API subscription key is invalid or expired.\n"
+                            "1. Verify SARVAM_AI_API_KEY in backend/.env.\n"
+                            "2. Check subscription status at https://www.sarvam.ai/."
+                        )
+                    elif status == 429:
+                        remediation = "Sarvam API rate limit exceeded. Please wait or check your quota balance."
+                    else:
+                        remediation = f"Sarvam service returned unexpected HTTP {status}."
+
+                    exc = ProviderError(
                         "sarvam",
-                        f"Sarvam returned HTTP {status}.",
+                        f"Sarvam returned HTTP {status}: {response.text[:200]}",
                         retryable=retryable,
                     )
+
+                    log_root_cause_analysis(
+                        component="llm.sarvam",
+                        action=f"Stream generation (model={self.sarvam_model})",
+                        error=exc,
+                        context={
+                            "provider": "sarvam",
+                            "model": self.sarvam_model,
+                            "status_code": status,
+                            "raw_response": response.text[:300],
+                        },
+                        remediation=remediation,
+                    )
+                    raise exc
 
 
 
