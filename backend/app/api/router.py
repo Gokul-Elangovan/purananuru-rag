@@ -31,14 +31,30 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.rag.hybrid_retrieval import HybridRetrievalService
 from app.rag.query_processing import QueryProcessor
+from app.rag.embedding import EmbeddingService
+from app.rag.reranker import RerankerService
 from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-# Singleton — instantiated once at import time, not per-request.
-# QueryProcessor loads ThanglishTransliterationService (pure Python, fast)
-# but should still be shared to avoid redundant initialisation work.
+# Singletons — instantiated once at import/runtime, not per-request.
 _query_processor = QueryProcessor()
+_embedding_service: EmbeddingService | None = None
+_reranker_service: RerankerService | None = None
+
+
+def get_embedding_service() -> EmbeddingService:
+    global _embedding_service
+    if _embedding_service is None:
+        _embedding_service = EmbeddingService()
+    return _embedding_service
+
+
+def get_reranker_service() -> RerankerService:
+    global _reranker_service
+    if _reranker_service is None:
+        _reranker_service = RerankerService()
+    return _reranker_service
 
 router = APIRouter()
 
@@ -110,7 +126,11 @@ def query_rag(
         # Pass processed object or effective query to HybridRetrievalService
         effective_query = processed.transliterated_query or processed.normalized_query
 
-        retrieval_service = HybridRetrievalService(db)
+        retrieval_service = HybridRetrievalService(
+            db,
+            embedding_service=get_embedding_service(),
+            reranker_service=get_reranker_service(),
+        )
         candidates = retrieval_service.search(
             effective_query,
             transliterated_query=processed.transliterated_query,

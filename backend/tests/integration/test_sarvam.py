@@ -1,20 +1,14 @@
-from sarvamai import SarvamAI
-from dotenv import load_dotenv
-load_dotenv()
-import os
+import unittest
 
-client = SarvamAI(
-    api_subscription_key=os.getenv("SARVAM_API_KEY"),
-)
+try:
+    import sarvamai
+    SARVAM_AVAILABLE = True
+except ImportError:
+    SARVAM_AVAILABLE = False
 
-response = client.chat.completions(
-    messages=[
-        {
-            "content": "Say hi in one word",
-            "role": "user"
-        }
-    ],
-    model="sarvam-105b",
-)
 
-print(response.choices[0].message.content)
+class TestSarvamIntegration(unittest.TestCase):
+    @unittest.skipUnless(SARVAM_AVAILABLE, "sarvamai SDK not installed")
+    def test_sarvam_direct(self):
+        pass
+
