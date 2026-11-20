@@ -1,63 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sangam RAG · Purananuru</title>
-<meta name="description" content="Explore the Purananuru, classical Sangam Tamil poetry, in Tamil, English or Thanglish.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Tamil:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>புறநானூறு · Purananuru RAG</title>
+  <meta name="description"
+    content="Explore the Purananuru, classical Sangam Tamil poetry, in Tamil, English or Tanglish.">
+  <meta name="theme-color" content="#090807">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261120_clean_btn">
 </head>
+
 <body>
-<div class="app" id="app">
+  <div class="app" id="app" data-view="chat">
 
-  <header class="top">
-    <button id="menu" class="icon-btn" type="button" aria-label="Show or hide the side panel" aria-expanded="false">☰</button>
-    <div class="brand"><span class="mark" aria-hidden="true"></span><b>Sangam RAG</b><span class="sub">புறநானூறு · Purananuru</span></div>
-  </header>
+    <aside id="side" class="side" aria-label="Navigation">
+      <div class="brand"><img class="wm" src="img/purananuru-word.png" alt="புறநானூறு" height="26"><small>RAG · Tamil
+          Literature</small></div>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4 4" />
+        </svg><input id="hsearch" type="search" placeholder="Search chats" aria-label="Search chat history"></label>
+      <button id="new" class="newchat" type="button"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>New Chat</button>
+      <nav id="nav" class="nav" aria-label="Sections">
+        <button type="button" data-v="chat" aria-current="page">AI Literature Assistant</button>
+        <button type="button" data-v="collections">Literary Collections</button>
+        <button type="button" data-v="bookmarks">Bookmarks</button>
+      </nav>
+      <h2 class="hh">Chat History</h2>
+      <div id="hist" class="hist"></div>
+    </aside>
 
-  <aside id="side" class="side">
-    <h2>Reading settings</h2>
-    <label class="field">Verses to retrieve: <b id="kval">3</b>
-      <input id="k" type="range" min="1" max="5" step="1" value="3">
-    </label>
+    <main class="stage" id="stage">
+      <button id="menu" class="icon-btn navbtn" type="button" aria-label="Open the side panel"
+        aria-expanded="false">☰</button>
+      <button id="demoBtn" class="icon-btn demo-btn" type="button" aria-label="Auto Demo Tour"
+        title="Start Automated Demo Tour for Video Recording"
+        onclick="if(window.startAutoDemo){window.startAutoDemo()}else{console.log('startAutoDemo not ready yet');}">🎬 Auto Demo</button>
+      <button id="fs" class="icon-btn fs" type="button" aria-label="Enter full screen" title="Full screen"
+        aria-pressed="false">
+        <svg class="i-expand" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+        </svg>
+        <svg class="i-compress" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+        </svg>
+      </button>
 
-    <h2>Saved verses</h2>
-    <ul id="saved" class="saved"></ul>
+      <div id="chatzone" class="chatzone">
+        <div id="log" class="log" role="log" aria-live="polite"></div>
 
-    <h2>Begin with</h2>
-    <div id="examples" class="examples"></div>
+        <section class="hero" id="hero">
+          <span class="glow" aria-hidden="true"></span>
+          <img class="emb" src="img/purananuru-word.png" alt="புறநானூறு">
+          <p class="hi">வணக்கம்!</p>
+          <h1>Explore the Wisdom of Purananuru</h1>
+          <p class="sub">Discover ancient Tamil poetry, explore its deeper meanings, and uncover the history, culture,
+            and wisdom preserved through centuries.</p>
+        </section>
 
-    <details class="about">
-      <summary>About this library</summary>
-      <p><strong>Purananuru</strong> (புறநானூறு) is one of the eight Sangam anthologies, with 400 poems on war, death, love, generosity and universal brotherhood.</p>
-      <p>Answers come from retrieval (LaBSE dense search with full-text search, then reranking), and every score shown is the number the backend returned.</p>
-    </details>
-  </aside>
+        <form id="composer" class="query" autocomplete="off">
+          <textarea id="q" rows="1" maxlength="1000" lang="ta" placeholder="Ask anything about Purananuru..."
+            aria-label="Your question" autofocus></textarea>
+          <div class="bar">
+            <div class="pop">
+              <button type="button" id="setbtn" class="rb" aria-label="Retrieval settings" aria-expanded="false"><svg
+                  viewBox="0 0 24 24">
+                  <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+                  <circle cx="16" cy="7" r="2" />
+                  <circle cx="8" cy="17" r="2" />
+                </svg></button>
+              <div id="setmenu" class="menu" hidden>
+                <label>Verses to retrieve <b id="kval">3</b><input id="k" type="range" min="1" max="5" step="1"
+                    value="3"></label>
+              </div>
+            </div>
+            <span class="sp"></span>
+            <div class="pop" id="mwrap" hidden>
+              <button type="button" id="msel" class="msel" aria-haspopup="listbox" aria-expanded="false"><span
+                  id="mlabel"></span><svg viewBox="0 0 24 24">
+                  <path d="m6 9 6 6 6-6" />
+                </svg></button>
+              <div id="mmenu" class="menu right" role="listbox" hidden></div>
+            </div>
+            <button class="send" id="send" type="submit" aria-label="Send message"><svg class="i-up" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" />
+              </svg><svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none" />
+              </svg></button>
+          </div>
+        </form>
 
-  <main class="stage">
-    <div class="olai" id="olai">
-      <div class="board top" aria-hidden="true"></div>
-      <div class="leaf l4" aria-hidden="true"></div>
-      <div class="leaf l3" aria-hidden="true"></div>
-      <div class="leaf l2" aria-hidden="true"></div>
-      <div class="leaf l1" aria-hidden="true"></div>
-      <div class="sheet"><div id="log" class="log" role="log" aria-live="polite"></div></div>
-      <i class="cord a" aria-hidden="true"></i><i class="cord b" aria-hidden="true"></i>
-      <div class="board bot" aria-hidden="true"></div>
-    </div>
-
-    <form id="composer" class="query" autocomplete="off">
-      <div id="models" class="chips" role="radiogroup" aria-label="Model" hidden></div>
-      <div class="input-row">
-        <textarea id="q" rows="1" maxlength="1000" lang="ta" placeholder="Ask in Tamil, English or Thanglish… யாதும் ஊரே, kadhal paadal, Avvaiyar on generosity" aria-label="Your question" autofocus></textarea>
-        <button class="write" id="send" type="submit"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M3 29 7 20 24 3l5 5-17 17Z" fill="currentColor"/></svg><span>Write</span></button>
+        <section id="cards" class="cards" aria-label="Suggestions"></section>
       </div>
-    </form>
-  </main>
-</div>
-<script type="module" src="js/app.js"></script>
+
+      <section id="panel" class="panel"></section>
+
+      <aside id="drawer" class="drawer" aria-label="Verse details" aria-hidden="true">
+        <button id="dclose" class="dclose" type="button" aria-label="Close">✕</button>
+        <div id="dbody"></div>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="js/app.js?v=20261120_clean_btn"></script>
 </body>
+
 </html>

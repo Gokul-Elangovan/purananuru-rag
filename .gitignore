@@ -99,6 +99,7 @@ temp/
 dist/
 build/
 *.zip
+Purananuru-rag/
 
 # Generated retrieval evaluation reports & logs
 backend/*_evaluation_report.json

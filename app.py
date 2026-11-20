@@ -256,6 +256,6 @@ api.mount("/", StaticFiles(directory=UI_DIR, html=True), name="ui")
 if __name__ == "__main__":
     print("\n" + "=" * 60)
     print("📜 Purananuru RAG is running!")
-    print("👉 Open in your browser: http://127.0.0.1:7860")
+    print("👉 Open in your browser: http://127.0.0.1:7861")
     print("=" * 60 + "\n", flush=True)
-    uvicorn.run(api, host="127.0.0.1", port=7860, log_level="warning")
+    uvicorn.run(api, host="127.0.0.1", port=7861, log_level="warning")

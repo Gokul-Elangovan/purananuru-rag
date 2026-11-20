@@ -35,6 +35,7 @@ class VerseResultItem(BaseModel):
     verse_id: int
     verse_number: int
     title: str
+    poet: str | None = None
     text_original: str
     explanation_tamil: str
     explanation_english: str

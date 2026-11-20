@@ -1,9 +1,10 @@
-import { EXAMPLES, GREETING, GREETING_SUB, SCRIPT_LABELS, API, SCORE_DEFS, POET_KEYS, THANGLISH_KEYS, BOOKMARK_KEY } from "./config.js";
+import { EXAMPLES, GREETING, GREETING_SUB, SCRIPT_LABELS, API, SCORE_DEFS, POET_KEYS, THANGLISH_KEYS, BOOKMARK_KEY, HISTORY_KEY, CARDS, COLLECTIONS } from "./config.js";
+import { setupDemoTour } from "./demo_tour.js?v=20261120_clean_btn";
 
 const $ = (id) => document.getElementById(id);
 const log = $("log"), form = $("composer"), q = $("q"), sendBtn = $("send");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let provider = "auto", busy = false;
+let provider = "auto", busy = false, ctl = null;
 
 /* ---------- helpers ---------- */
 function el(tag, cls, text) {
@@ -36,7 +37,7 @@ const isBm = (n) => bms.some((b) => String(b.n) === String(n));
 
 function toggleBm(v) {
   const n = v.verse_number;
-  bms = isBm(n) ? bms.filter((b) => String(b.n) !== String(n)) : [...bms, { n, title: v.title || "" }];
+  bms = isBm(n) ? bms.filter((b) => String(b.n) !== String(n)) : [...bms, { n, title: v.title || "", thinai: v.thinai || "" }];
   saveBms(); renderSaved(); syncStars();
 }
 function syncStars() {
@@ -45,20 +46,7 @@ function syncStars() {
     b.setAttribute("aria-pressed", on); b.textContent = on ? "★" : "☆";
   });
 }
-function renderSaved() {
-  const ul = $("saved");
-  ul.replaceChildren();
-  if (!bms.length) { ul.append(el("li", "empty", "Tap ☆ on a verse to keep it here.")); return; }
-  bms.forEach((b) => {
-    const li = el("li");
-    const open = el("button", "open", `Verse ${b.n}${b.title ? " · " + b.title : ""}`);
-    open.type = "button"; open.onclick = () => { closeMenu(); send("verse " + b.n); };
-    const rm = el("button", null, "✕");
-    rm.type = "button"; rm.setAttribute("aria-label", "Remove bookmark");
-    rm.onclick = () => { bms = bms.filter((y) => String(y.n) !== String(b.n)); saveBms(); renderSaved(); syncStars(); };
-    li.append(open, rm); ul.append(li);
-  });
-}
+function renderSaved() { if (view === "bookmarks") showPanel("bookmarks"); }
 
 /* ---------- renderers ---------- */
 function renderMeta(meta) {
@@ -89,6 +77,29 @@ function scoresBlock(v) {
   if (!box.children.length) box.append(el("div", "score none", "Score unavailable"));
   return box;
 }
+
+function sources(meta, results) {
+  const s = el("div", "src"); s.append(el("span", "slabel", "Cited verses"));
+  results.forEach((v) => {
+    const c = el("button", "vchip"); c.type = "button";
+    const t = el("span", "t", v.title || ""), tip = el("span", "vtip");
+    tip.append(el("b", null, `Verse ${v.verse_number ?? "?"}${v.title ? " · " + v.title : ""}`), el("u", null, "Click to open"));
+    c.append(el("i", null, "Verse " + (v.verse_number ?? "?")), t, tip);
+    c.onclick = () => openDrawer(v); s.append(c);
+  });
+  return s;
+}
+const citeClick = (get) => (e) => {
+  const c = e.target.closest(".cite"); if (!c) return;
+  const v = (get() || []).find((r) => String(r.verse_number) === c.dataset.v); if (v) openDrawer(v);
+};
+function openDrawer(v) {
+  const body = $("dbody"), d = card(v, true);
+  d.querySelector("summary").addEventListener("click", (e) => e.preventDefault());
+  body.replaceChildren(d); syncStars();
+  $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false");
+}
+const closeDrawer = () => { $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); };
 
 function card(v, open) {
   const d = el("details", "verse-leaf");
@@ -125,36 +136,77 @@ function card(v, open) {
     });
     body.append(tabs, pane);
   }
-  body.append(scoresBlock(v));
   d.append(body);
   return d;
+}
+
+/* ---------- avatars and the Olai Suvadi leaf bundle ---------- */
+const avatar = (who) => {
+  const a = el("span", "av " + who); a.setAttribute("role", "img");
+  a.setAttribute("aria-label", who === "bot" ? "Purananuru assistant" : "You"); return a;
+};
+const userMsg = (text, seed) => {
+  const m = el("div", "msg user"), w = el("div", "askw"), a = el("div", "ask");
+  a.append(document.createTextNode(text)); w.append(a); m.append(w, avatar("user")); return m;
+};
+function botRow(wrap) { const m = el("div", "msg bot"), c = el("div", "botcol"); m.append(avatar("bot"), c); wrap.append(m); return c; }
+
+/* A small seeded random generator, so a saved chat redraws with exactly the same torn leaf edges. */
+const mulberry = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+/* Builds a clip-path polygon for a palm leaf: gently wavering top and bottom cuts, occasional chipped notches,
+   and ragged, slightly diagonal ends. `amp` scales how rough the cut is. */
+function leafPath(r, amp) {
+  const edge = (a0, a1) => {
+    const pts = []; let x = 0;
+    while (x < 100) {
+      let d = a0 + (a1 - a0) * (x / 100) + (r() - .5) * 3.2 * amp;
+      if (r() < .09) d += (4 + r() * 8) * amp;
+      pts.push([x, Math.max(0, d)]); x += 2.5 + r() * 6;
+    }
+    pts.push([100, Math.max(0, a1 + (r() - .5) * 3 * amp)]); return pts;
+  };
+  const end = () => {
+    const pts = [], d = r() * 8 * amp, slope = (r() - .5) * 10 * amp; let y = 0;
+    while (y < 100) { pts.push([y, Math.max(0, d + slope * (y / 100) + (r() - .5) * 5 * amp + (r() < .12 ? 6 * amp : 0))]); y += 7 + r() * 12; }
+    pts.push([100, Math.max(0, d + slope + (r() - .5) * 4 * amp)]); return pts;
+  };
+  const T = edge(r() * 5 * amp, r() * 6 * amp), B = edge(r() * 6 * amp, r() * 5 * amp), R = end(), L = end(), f = (n) => n.toFixed(1);
+  return "polygon(" + [
+    ...T.map(([x, d]) => `${f(x)}% ${f(d)}px`),
+    ...R.map(([y, d]) => `calc(100% - ${f(d)}px) ${f(y)}%`),
+    ...B.slice().reverse().map(([x, d]) => `${f(x)}% calc(100% - ${f(d)}px)`),
+    ...L.slice().reverse().map(([y, d]) => `${f(d)}px ${f(y)}%`),
+  ].join(",") + ")";
+}
+
+/* The answer window: two leaves peeking out from behind the top leaf, cord holes, and the text on the front leaf. */
+function olai(seed) {
+  const r = mulberry(seed || 1), root = el("div", "olai tilt"), face = el("div", "analysis");
+  const mark = el("img", "mark"); mark.src = "img/word-ink.png"; mark.alt = "புறநானூறு"; mark.height = 26;
+  const head = el("div", "ahead"); head.append(el("div", "alabel", "Grounded answer"), mark); face.append(head);
+  root.append(el("i", "roll"), face, el("i", "hole"));
+  root.face = face; return root;
 }
 
 /* ---------- chat ---------- */
 async function send(text) {
   text = text.trim();
   if (!text || busy) return;
-  setBusy(true);
-  log.querySelector(".intro")?.remove();
+  setBusy(true); ctl = new AbortController();
+  conv.title ||= text.slice(0, 48); startChat(); const turn = { q: text, notes: [], seed: (Math.random() * 1e9) | 0 }; conv.turns.push(turn);
 
-  const wrap = el("section", "answer"), ask = el("div", "ask");
-  ask.append(el("small", null, "Your question"), document.createTextNode(text));
-  wrap.append(ask); log.append(wrap); scrollDown();
-  wrap.addEventListener("click", (e) => {
-    const c = e.target.closest(".cite");
-    if (!c) return;
-    const d = wrap.querySelector(`.verse-leaf[data-v="${c.dataset.v}"]`);
-    if (!d) return;
-    d.open = true; d.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash");
-  });
+  const wrap = el("section", "answer");
+  wrap.append(userMsg(text, turn.seed)); log.append(wrap); scrollDown();
+  let col = null; const bot = () => (col ||= botRow(wrap));
+  wrap.addEventListener("click", citeClick(() => turn.results));
 
-  let an = null, tx = null, st = null, raw = "";
+  let an = null, tx = null, st = null, raw = "", found = null;
   try {
     const res = await fetch(API.chat, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text, provider, top_k: +$("k").value }),
+      body: JSON.stringify({ message: text, provider, top_k: +$("k").value }), signal: ctl.signal,
     });
     if (!res.ok || !res.body) throw new Error("Server returned " + res.status);
 
@@ -171,13 +223,12 @@ async function send(text) {
         let ev; try { ev = JSON.parse(line); } catch { continue; }
         const follow = nearBottom();
 
-        if (ev.type === "meta") wrap.append(renderMeta(ev.meta));
+        if (ev.type === "meta") turn.meta = ev.meta;
         else if (ev.type === "results") {
-          ev.results.forEach((v, n) => wrap.append(card(v, n === 0)));
-          syncStars();
-          an = el("div", "analysis"); an.append(el("div", "alabel", "Grounded answer"));
+          turn.results = found = ev.results;
+          an = olai(turn.seed);
           tx = el("div", "text"); st = el("i", "stylus"); st.setAttribute("aria-hidden", "true");
-          tx.append(st); an.append(tx); wrap.append(an);
+          tx.append(st); an.face.append(tx); bot().append(an);
         }
         else if (ev.type === "token" && tx) {
           /* One span per real streamed chunk, inserted the moment it arrives. */
@@ -186,67 +237,216 @@ async function send(text) {
         }
         else if (ev.type === "notice") {
           if (ev.kind === "retrieval_only" && an) { an.remove(); an = tx = st = null; }
-          wrap.append(el("p", "note", ev.text));
+          turn.notes.push({ kind: "note", text: ev.text }); bot().append(el("p", "note", ev.text));
         }
-        else if (ev.type === "error") wrap.append(el("div", "warn", "⚠️ " + ev.text));
+        else if (ev.type === "error") { turn.notes.push({ kind: "warn", text: ev.text }); bot().append(el("div", "warn", "⚠️ " + ev.text)); }
         if (follow) scrollDown();
       }
     }
   } catch (err) {
-    wrap.append(el("div", "warn", "⚠️ Could not reach the server: " + err.message));
+    if (err.name === "AbortError") { turn.notes.push({ kind: "note", text: "Response stopped." }); bot().append(el("p", "note", "Response stopped.")); } // user pressed Stop
+    else { turn.notes.push({ kind: "warn", text: "Could not reach the server: " + err.message }); bot().append(el("div", "warn", "⚠️ Could not reach the server: " + err.message)); }
   } finally {
     if (tx) { if (raw) { tx.classList.add("done"); tx.innerHTML = mdFinal(raw); } else an.remove(); } // stylus stops with the stream
+    if (found) { bot().append(sources(turn.meta, found)); syncStars(); scrollDown(); }
+    turn.raw = raw; persist(); ctl = null;
     setBusy(false);
     q.focus();
   }
 }
 
 function setBusy(v) {
-  busy = v; sendBtn.disabled = v;
+  busy = v; sendBtn.classList.toggle("stop", v); sendBtn.setAttribute("aria-label", v ? "Stop response" : "Send message"); sendBtn.title = v ? "Stop" : "";
   log.setAttribute("aria-busy", v);
-  document.querySelectorAll(".example").forEach((b) => (b.disabled = v));
+  document.querySelectorAll(".tile").forEach((b) => (b.disabled = v));
 }
 
-/* ---------- init ---------- */
-function greet() {
-  log.replaceChildren();
-  const d = el("div", "intro", GREETING);
-  d.append(el("small", null, GREETING_SUB));
-  log.append(d);
+/* ---------- conversations, history, sections ---------- */
+const app = $("app"), panel = $("panel"), hist = $("hist"), hsearch = $("hsearch");
+const loadH = () => { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch { return []; } };
+let view = "chat", hs = loadH(), conv = { id: Date.now(), title: "", turns: [] };
+
+function persist() {
+  if (!conv.turns.some((t) => t.raw || t.results || t.notes.length)) return;
+  conv.t = Date.now();
+  if (!hs.includes(conv)) hs.unshift(conv);
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(hs.slice(0, 60))); } catch { /* storage unavailable */ }
+  renderHist();
 }
+function setView(v) {
+  view = v; app.dataset.view = v;
+  document.querySelectorAll("#nav button").forEach((b) => (b.dataset.v === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+  if (v !== "chat") showPanel(v);
+}
+function startChat() { app.classList.add("chatting"); setView("chat"); }
+function newChat() {
+  if (busy) return;
+  conv = { id: Date.now(), title: "", turns: [] };
+  closeDrawer(); log.replaceChildren(); app.classList.remove("chatting"); setView("chat"); closeMenu(); q.focus(); renderHist();
+}
+function renderTurn(t) {
+  const wrap = el("section", "answer"); t.seed ??= (Math.random() * 1e9) | 0;
+  wrap.append(userMsg(t.q, t.seed));
+  if (t.raw || t.results || t.notes.length) {
+    const col = botRow(wrap);
+    if (t.raw) { const an = olai(t.seed), tx = el("div", "text done"); tx.innerHTML = mdFinal(t.raw); an.face.append(tx); col.append(an); }
+    if (t.results) col.append(sources(t.meta, t.results));
+    t.notes.forEach((n) => col.append(n.kind === "warn" ? el("div", "warn", "⚠️ " + n.text) : el("p", "note", n.text)));
+  }
+  wrap.addEventListener("click", citeClick(() => t.results));
+  log.append(wrap);
+}
+function openConv(c) {
+  if (busy) return;
+  conv = c; log.replaceChildren(); c.turns.forEach(renderTurn); syncStars();
+  startChat(); closeMenu(); scrollDown(); renderHist();
+}
+function renderHist() {
+  const term = hsearch.value.trim().toLowerCase(), day = 864e5, t0 = new Date().setHours(0, 0, 0, 0);
+  const groups = { Today: [], Yesterday: [], "Previous days": [] };
+  hs.filter((c) => !term || c.title.toLowerCase().includes(term)).forEach((c) => groups[c.t >= t0 ? "Today" : c.t >= t0 - day ? "Yesterday" : "Previous days"].push(c));
+  hist.replaceChildren();
+  let any = false;
+  Object.entries(groups).forEach(([name, list]) => {
+    if (!list.length) return; any = true;
+    hist.append(el("h3", null, name));
+    list.forEach((c) => {
+      const row = el("div", "row" + (c === conv ? " on" : "")), it = el("button", "it", c.title || "Untitled");
+      it.type = "button"; it.title = c.title; it.onclick = () => openConv(c);
+      const x = el("button", "x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Delete conversation");
+      x.onclick = () => { hs = hs.filter((h) => h !== c); try { localStorage.setItem(HISTORY_KEY, JSON.stringify(hs)); } catch {} if (c === conv) newChat(); else renderHist(); };
+      row.append(it, x); hist.append(row);
+    });
+  });
+  if (!any) hist.append(el("p", "none", term ? "No matching chats." : "Your conversations will appear here."));
+}
+function ask(text) { if (busy) return; send(text); }
+function showPanel(v) {
+  panel.replaceChildren(); panel.scrollTop = 0;
+  const head = (t, d) => panel.append(el("div", "banner " + v), el("h2", null, t), el("p", "lead", d));
+  if (v === "collections") {
+    head("Literary Collections", "Curated paths through the anthology. Each one runs a real search of the poems.");
+    let last = "", box;
+    COLLECTIONS.forEach((c) => {
+      if (c.g !== last) { last = c.g; panel.append(el("div", "group", c.g)); box = el("div", "coll"); panel.append(box); }
+      const b = el("button", "tile"); b.type = "button"; if (c.img) b.style.setProperty("--im", `url(/img/${c.img}.webp)`); if (c.pos) b.style.setProperty("--ipos", c.pos);
+      b.append(el("b", null, c.t), el("span", null, c.d)); b.onclick = () => ask(c.q); box.append(b);
+    });
+  } else {
+    head("Bookmarks", "Verses you have saved in this browser.");
+    if (!bms.length) { const e = el("div", "empty"); const i = el("img"); i.src = "img/icon.png"; i.width = i.height = 56; i.alt = ""; e.append(i, el("p", null, "Tap ☆ on any verse to keep it here.")); panel.append(e); return; }
+    const l = el("div", "blist");
+    bms.forEach((b) => {
+      const r = el("div", "row"), o = el("button", "it", `Verse ${b.n}${b.title ? " · " + b.title : ""}`); o.type = "button"; o.onclick = () => ask("verse " + b.n);
+      const x = el("button", "x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Remove bookmark");
+      x.onclick = () => { bms = bms.filter((y) => String(y.n) !== String(b.n)); saveBms(); syncStars(); showPanel("bookmarks"); };
+      r.append(o, x); l.append(r);
+    });
+    panel.append(l);
+  }
+}
+
 async function loadProviders() {
   try {
     const { providers } = await (await fetch(API.config)).json();
     if (!providers.length) return;
-    const box = $("models"); box.hidden = false;
-    providers.forEach((p, i) => {
-      const b = el("button", "chip", p.label);
-      b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", i === 0);
-      b.onclick = () => { provider = p.key; box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-checked", c === b)); };
-      box.append(b);
-    });
-    provider = providers[0].key;
-  } catch { /* retrieval still works without provider chips */ }
+    $("mwrap").hidden = false; provider = providers[0].key;
+    const menu = $("mmenu"), tick = '<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
+    const draw = () => {
+      $("mlabel").textContent = providers.find((p) => p.key === provider).label; menu.replaceChildren();
+      providers.forEach((p) => {
+        const o = el("button", "opt"); o.type = "button"; o.setAttribute("role", "option"); o.setAttribute("aria-selected", p.key === provider);
+        o.append(el("span", null, p.label)); if (p.key === provider) o.insertAdjacentHTML("beforeend", tick);
+        o.onclick = () => { provider = p.key; draw(); menu.hidden = true; $("msel").setAttribute("aria-expanded", "false"); }; menu.append(o);
+      });
+    };
+    draw();
+  } catch { /* retrieval still works without a provider list */ }
 }
+const toggle = (btn, menu) => btn.addEventListener("click", (e) => { e.stopPropagation(); const o = menu.hidden; closeMenus(); menu.hidden = !o; btn.setAttribute("aria-expanded", o); });
+function closeMenus() { ["setmenu", "mmenu"].forEach((i) => ($(i).hidden = true)); ["setbtn", "msel"].forEach((i) => $(i).setAttribute("aria-expanded", "false")); }
+toggle($("setbtn"), $("setmenu")); toggle($("msel"), $("mmenu"));
+document.addEventListener("click", (e) => { if (!e.target.closest(".pop")) closeMenus(); if (!e.target.closest("#drawer,.vchip,.cite,.bm")) closeDrawer(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeMenus(); closeDrawer(); } });
+$("dclose").onclick = closeDrawer;
 
 const side = $("side"), menu = $("menu");
 const closeMenu = () => { side.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); };
-menu.onclick = () => {
-  if (matchMedia("(min-width:901px)").matches) { const w = $("app").classList.toggle("wide"); menu.setAttribute("aria-expanded", !w); return; } // desktop: widen the reading area
-  const o = side.classList.toggle("open"); menu.setAttribute("aria-expanded", o);                                                          // mobile: drawer
-};
+menu.onclick = () => { const o = side.classList.toggle("open"); menu.setAttribute("aria-expanded", o); }; // phones and tablets only
 
-form.addEventListener("submit", (e) => { e.preventDefault(); const t = q.value; q.value = ""; grow(); send(t); });
-q.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
-const grow = () => { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 130) + "px"; };
+/* Full screen button, top right corner. Hidden where the browser has no Fullscreen API (e.g. iPhone Safari). */
+const fsBtn = $("fs"), fsRoot = document.documentElement;
+const fsGet = () => document.fullscreenElement || document.webkitFullscreenElement;
+if (!(fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen)) fsBtn.hidden = true;
+const fsSync = () => {
+  const on = !!fsGet(); fsBtn.setAttribute("aria-pressed", on);
+  fsBtn.setAttribute("aria-label", on ? "Exit full screen" : "Enter full screen"); fsBtn.title = on ? "Exit full screen" : "Full screen";
+};
+fsBtn.onclick = async () => {
+  try {
+    if (fsGet()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else await (fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen).call(fsRoot);
+  } catch { /* the browser refused; nothing to do */ }
+};
+document.addEventListener("fullscreenchange", fsSync); document.addEventListener("webkitfullscreenchange", fsSync);
+document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => { setView(b.dataset.v); closeMenu(); }));
+$("new").onclick = newChat; hsearch.oninput = renderHist;
+
+form.addEventListener("submit", (e) => { e.preventDefault(); if (busy) { ctl?.abort(); return; } const t = q.value; q.value = ""; grow(); ask(t); });
+q.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy) form.requestSubmit(); } });
+const grow = () => { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 140) + "px"; };
 q.addEventListener("input", grow);
 $("k").oninput = (e) => ($("kval").textContent = e.target.value);
 
-EXAMPLES.forEach((t) => {
-  const b = el("button", "example", t);
-  b.type = "button"; b.onclick = () => { closeMenu(); send(t); };
-  $("examples").append(b);
+CARDS.forEach((c, i) => {
+  const b = el("button", "tile"); b.type = "button"; b.style.setProperty("--im", `url(/img/${c.img}.webp)`); if (c.pos) b.style.setProperty("--ipos", c.pos); b.style.animationDelay = i * 70 + "ms";
+  b.append(el("b", null, c.t), el("span", null, c.d));
+  b.onclick = () => (c.act.startsWith("view:") ? setView(c.act.slice(5)) : ask(c.act));
+  $("cards").append(b);
 });
 
-greet(); renderSaved(); loadProviders();
-setTimeout(() => $("olai").classList.add("open"), 80); // manuscript opening
+renderHist(); loadProviders();
+
+/* ---------- 3D interaction: tilt + shine, pointer parallax, ink splash, quill dust ---------- */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce) {
+  const stage = document.querySelector(".stage");
+  const TILT = { tile: 14, olai: 3.2, askw: 7 };
+  const tiltOf = (t) => (t.classList.contains("tile") ? TILT.tile : t.classList.contains("olai") ? TILT.olai : TILT.askw);
+  let lastDust = 0, lx = 0, ly = 0;
+  const spawn = (cls, x, y, extra) => {
+    const n = document.createElement("i"); n.className = cls; n.style.setProperty("--x", x + "px"); n.style.setProperty("--y", y + "px");
+    if (extra) n.style.setProperty("--dx", extra + "px");
+    document.body.append(n); n.addEventListener("animationend", () => n.remove());
+  };
+  document.addEventListener("pointermove", (e) => {
+    const t = e.target.closest?.(".tile, .tilt");
+    if (t) {
+      const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, m = tiltOf(t);
+      t.style.setProperty("--ry", (x - .5) * m + "deg"); t.style.setProperty("--rx", (.5 - y) * m + "deg");
+      t.style.setProperty("--mx", x * 100 + "%"); t.style.setProperty("--my", y * 100 + "%");
+    }
+    stage.style.setProperty("--px", (e.clientX / innerWidth - .5).toFixed(3)); stage.style.setProperty("--py", (e.clientY / innerHeight - .5).toFixed(3));
+    const now = performance.now();
+    if (now - lastDust > 55 && Math.hypot(e.clientX - lx, e.clientY - ly) > 16) {
+      lastDust = now; lx = e.clientX; ly = e.clientY;
+      spawn("dust", e.clientX, e.clientY, (Math.random() - .5) * 26);
+    }
+  });
+  document.addEventListener("pointerout", (e) => {
+    const t = e.target.closest?.(".tile, .tilt");
+    if (t && !t.contains(e.relatedTarget)) { t.style.setProperty("--rx", "0deg"); t.style.setProperty("--ry", "0deg"); }
+  });
+  document.addEventListener("pointerdown", (e) => spawn("ink", e.clientX, e.clientY));
+}
+
+/* ---------- automated demo tour for video recording ---------- */
+setupDemoTour({
+  ask,
+  newChat,
+  setView,
+  isBusy: () => busy,
+  getLog: () => log,
+  getComposerInput: () => q,
+  grow,
+});
+

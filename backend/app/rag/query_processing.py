@@ -165,7 +165,18 @@ class QueryProcessor:
         }
 
     def _extract_verse_number(self, text: str) -> int | None:
-        """Extract explicit verse number (e.g. 'Verse 18', 'Purananuru 2nd song', 'புறநானூறு 182')."""
+        """Extract explicit verse number (e.g. 'Verse 18', 'Purananuru 2nd song', 'second poem', 'புறநானூறு 182')."""
+        word_numbers = {
+            "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
+            "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10,
+            "முதல்": 1, "முதலாம்": 1, "இரண்டாம்": 2, "இரண்டாவது": 2,
+            "மூன்றாம்": 3, "மூன்றாவது": 3, "நான்காம்": 4, "நான்காவது": 4,
+            "ஐந்தாம்": 5, "ஐந்தாவது": 5,
+        }
+        for word, val in word_numbers.items():
+            if re.search(rf'\b{word}\s*(?:verse|song|poem|பாடல்|பாட்டு)\b', text, re.IGNORECASE):
+                return val
+
         patterns = [
             r'\b(?:verse|song|poem|பாடல்|பாட்டு)\s*(?:no\.?|எண்)?\s*(\d{1,3})\b',
             r'\b(?:purananuru|புறநானூறு)\s*(\d{1,3})\b',

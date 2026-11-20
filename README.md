@@ -1,6 +1,22 @@
-# Purananuru RAG (Retrieval-Augmented Generation) System
+# Purananuru RAG — AI-Powered Classical Tamil Literature Search
 
-Production-grade Retrieval-Augmented Generation (RAG) platform tailored for classical Tamil Sangam literature (**Purananuru**). The system combines LaBSE vector embeddings (pgvector) with PostgreSQL full-text keyword search (`TSVECTOR` + `GIN` index) using a normalized score fusion strategy (0.7 Dense + 0.3 Lexical).
+> **யாதும் ஊரே யாவரும் கேளிர்** — *"Every town is my own; every person is my kin."*  
+> — Kaniyan Pungundranar, Purananuru 192
+
+Production-grade Retrieval-Augmented Generation (RAG) platform tailored for classical Tamil Sangam literature (**Purananuru**). The system combines LaBSE vector embeddings (pgvector) with PostgreSQL full-text keyword search (`TSVECTOR` + `GIN` index) using a normalized score fusion strategy (0.7 Dense + 0.3 Lexical). Answers queries in **Tamil, English, and Thanglish** — responding in the same language you ask.
+
+---
+
+## 🎬 Demo Video
+
+[![Watch the Demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)
+
+> 🔗 **[▶ Watch on YouTube](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)** — Tamil / English / Thanglish queries, hybrid retrieval, AI responses
+
+<!-- 
+  TODO: Replace YOUR_VIDEO_ID with the actual YouTube video ID after uploading.
+  Example: If URL is https://www.youtube.com/watch?v=abc123XYZ  →  use abc123XYZ
+-->
 
 ---
 
@@ -152,6 +168,6 @@ Test modules covered:
 
 ## 📑 Documentation Links
 
-- [Architecture Specification](file:///d:/Agentic%20AI%20Dev/Vibe%20Coding/purananuru-rag/docs/ARCHITECTURE.md)
-- [Development Status & Roadmap](file:///d:/Agentic%20AI%20Dev/Vibe%20Coding/purananuru-rag/docs/DEVELOPMENT_STATUS.md)
-- [File Registry & Directory Map](file:///d:/Agentic%20AI%20Dev/Vibe%20Coding/purananuru-rag/docs/FILE_REGISTRY.md)
+- [Architecture Specification](docs/ARCHITECTURE.md)
+- [Development Status & Roadmap](docs/DEVELOPMENT_STATUS.md)
+- [File Registry & Directory Map](docs/FILE_REGISTRY.md)
