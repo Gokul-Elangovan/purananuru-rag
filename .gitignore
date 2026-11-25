@@ -106,3 +106,33 @@ backend/*_evaluation_report.json
 backend/reports/
 backend/logs/
 backend/retrieval_failure_analysis.json
+
+# ============================================================
+# Media & Recording Files (Audio & Video)
+# ============================================================
+*.mp4
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.ogg
+voiceover_*/
+!ui/assets/*
+!ui/images/*
+
+# Temporary video & voiceover build scripts
+build_*_audio.py
+build_*_video.py
+build_*_short.py
+build_github_demo.py
+build_synced_audio.py
+build_tamil_video.py
+build_tamil_short.py
+gen_*_audio.py
+gen_*_voiceover.py
+multiplex_*.py
+assemble_*.py
+scratch_*.py
+claude_call.py
+
+

@@ -1,0 +1,416 @@
+[
+  {
+    "question_id": "TH01",
+    "category": "Thanglish",
+    "question": "Indhirar amudham kidaithaalum thaniya saapidaama pagirndhu unnum nallavargal pathi Ilamperuvazhuthi paadina paatu edhu?",
+    "options": [
+      "A) Thanoda kudumbathukku mattum unavu kodukkanum",
+      "B) Mathavangaloda pagirndhu vaazhuravanga ulagathukku nanmai seivanga",
+      "C) Unavai panakkaarangalukku mattum kodukkanum",
+      "D) Unavu kidaikkumbodhu mattum mathavangala ninaikkanum"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      182
+    ],
+    "explanation": "Indha karuthu, ariyaana amudham kidaithaalum thaniya saapidaama pagirndhu vaazhum, suyanalam illaadha makkal dhaan ulagathai nilaiyaaga vaithirukkiraanga enbadhai valiyuruthugiradhu."
+  },
+  {
+    "question_id": "TH02",
+    "category": "Thanglish",
+    "question": "Theedhum nandrum pirarthara vaaraa nu solra Kaniyan Poongundranar paatu edhu?",
+    "options": [
+      "A) Ellame arasanaala dhaan nadakkum",
+      "B) Namma seyalum mananilaiyum vaazhkai anubavathula mukkiya pangu vagikkum",
+      "C) Mathavanga dhaan namma santhoshathai mudivu seivaanga",
+      "D) Selvam irundha theemai varaadhu"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      192
+    ],
+    "explanation": "Kaniyan Poongundranarin karuthu, nanmaiyum theemaiyum piraridamirundhu mattum varuvadhillai enbadhaiyum, vaazhkaiyin anubavangalai purindhukolla vendum enbadhaiyum unarthugiradhu."
+  },
+  {
+    "question_id": "TH03",
+    "category": "Thanglish",
+    "question": "Nalla manaivi, arivulla makkal, nalla mannan irundha narai mudi varaadhu nu Pisiranthaiyar paadina paatu edhu?",
+    "options": [
+      "A) Avanga selvam mattum adhigarikkum",
+      "B) Amaidhiyana soozhal nala manakavalai kurainthu vaazhkai nimmadhiya irukkum",
+      "C) Avangalukku uzhaippu thevaiye irukkaadhu",
+      "D) Avanga eppovum porukku pogalaam"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      191
+    ],
+    "explanation": "Pisiranthaiyar thanakku narai varaadhadharku nalla manaivi, arivulla makkal, nambikkaiyaana udhaviyalargal, nalla arasan matrum aramulla kudimakkal iruppadhai kaaranamaaga solgiraar."
+  },
+  {
+    "question_id": "TH04",
+    "category": "Thanglish",
+    "question": "Neerum nilamum serndhadhu dhaan unavu, kulam vetti neerai thekkanum nu Kudapulaviyanar sonna paadal edhu?",
+    "options": [
+      "A) Aazhamana pagudhigalil kulamum neerththekkamum amaikkanum",
+      "B) Ella neer nilaiyaiyum moodidanum",
+      "C) Vayal nilathai payanpaduthaama vida vendum",
+      "D) Mazhai neer kadalukkulla pogattum nu vittudanum"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      18
+    ],
+    "explanation": "Kudapulaviyanar nilathin amaippukku etra maadhiri pallamaana idangalil neerai thekki vaithu vivasaayathai valarkka vendum endru arivuruthugiraar."
+  },
+  {
+    "question_id": "TH05",
+    "category": "Thanglish",
+    "question": "Undi koduthor uyir koduthore nu unavin mukkiyathuvam pathi Kudapulaviyanar paadina paatu edhu?",
+    "options": [
+      "A) Unavu manushanoda udalum uyirum vaazha adippadai",
+      "B) Unavu panathai vida vilai adhigam",
+      "C) Unavu saapidradhunaala por thiran adhigarikkum",
+      "D) Unavu kadavulukk mattum uriyadhu"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      18
+    ],
+    "explanation": "Unavu illaama udal vaazha mudiyadhu. Adhanaala pasiyaara unavu koduppadhu oruvarin uyirai kaappaatruvadharku samam endru paadal vilakkugiradhu."
+  },
+  {
+    "question_id": "TH06",
+    "category": "Thanglish",
+    "question": "Irumpidarthalaiyar arasan mugam paarthu varumai theerkkanum nu sonna paatu edhu?",
+    "options": [
+      "A) Avanga ketta piragum pala naal kaathirukkanum",
+      "B) Avanga varumaiyai neekki thevaiyai niraivethanum",
+      "C) Avangalukku velai kodukkaama anuppidanum",
+      "D) Porukku udhavuravangalukku mattum udhavanum"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      3
+    ],
+    "explanation": "Irumpidarthalaiyar, varuvoroda mugathil theriyum thevaiyai purindhu avargaludaiya varumaiyai udanadiyaaga neekkum aatral arasanukku irukkanum endru solgiraar."
+  },
+  {
+    "question_id": "TH07",
+    "category": "Thanglish",
+    "question": "Kuzhandhaiyai kaappadhu pola naattai aala vendum nu Nariveruthalaiyar arasanukku arivuraitha paadal edhu?",
+    "options": [
+      "A) Naattai thanoda soththaaga mattum paarkkanum",
+      "B) Makkaloda nalanai poruppoda kaathu, theemai seivoridamirundhu vilagi aatchi seiyanum",
+      "C) Kottaiya mattum balapaduthanum",
+      "D) Arasarin kudumbathai mattum paathukaakkanum"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      5
+    ],
+    "explanation": "Nari Verūuth Thalaiyar, arasan than naattai oru kuzhandhaiyai kaappadhu pola gavanamaagavum poruppudanum paathukaakka vendum endru arivuruthugiraar."
+  },
+  {
+    "question_id": "TH08",
+    "category": "Thanglish",
+    "question": "Arasan thappukku thandanai koduthaalum manam thirundhinaal karunai kaattanum nu solra Purananuru paatu edhu?",
+    "options": [
+      "A) Yaar sonn aalum udane thandanai kodukkanum",
+      "B) Unmaiyaana thappai aaraindhu sariyana thandanai koduthu, manam thirundhinaal irakkam kaattanum",
+      "C) Panam koduthavangalai thandanaiyilirundhu viduvikkanum",
+      "D) Ellarukkum ore maadhiri kadumaiyaana thandanai kodukkanum"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      10
+    ],
+    "explanation": "Arasan pirar solgira pazhichollai nambaama, thavarai urudhippaduthi sariyana thandanai kodukkanum; thavaru seidhavar manam thirundhi vanthaal thandanaiyai kuraikkum karunaiyum irukkanum."
+  },
+  {
+    "question_id": "TH09",
+    "category": "Thanglish",
+    "question": "Sei nandri kondraal mannippe kidaiyaadhu nu Alathur Kizhar paadina paadal edhu?",
+    "options": [
+      "A) Adhu porulaadhaara izhappai mattum undaakkum",
+      "B) Seitha nanmaiyai marappadhu aramum nandriyunarvum illaadha seyal",
+      "C) Adhu arasarin anumadhi illaama nadakkum",
+      "D) Adhu kudumbathukku mattum theengu seiyum"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      34
+    ],
+    "explanation": "Indha paadal, pala vagaiyaana paavangalukku parikaaram irukkalaam endraalum, seitha nanmaiyai azhikkum nandriketta seyalukku mannippu illai endru valiyuruthugiradhu."
+  },
+  {
+    "question_id": "TH10",
+    "category": "Thanglish",
+    "question": "Kaveri neer valamum vivasaayamum sengol aatchiyum mukkiyam nu Vellai Kudi Naganar paadina paatu edhu?",
+    "options": [
+      "A) Neer valamum, makkalukku payan tharura needhiyaana aatchiyum irukkanum",
+      "B) Periya padai mattum irundha podhum",
+      "C) Arasan adhigamaana vari vasoolikkanum",
+      "D) Veli naattu porulgalai mattum nambanum"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      35
+    ],
+    "explanation": "Vellai-kudi Naganar, Kaveri neer vazhiyaaga nilam valam peruvadhaiyum, arasan semmaiyaana sengoludan needhiyaaga aatchi seivadhaiyum sirandha naattin adaiyaalamaaga kaattugiraar."
+  },
+  {
+    "question_id": "TH11",
+    "category": "Thanglish",
+    "question": "Kovur Kizhar pulavargalukum arivullavargalukum unavu kodukkum kodai gunam pathi paadina paatu edhu?",
+    "options": [
+      "A) Poril vetri perum aasai",
+      "B) Pagirndhu unnum thanmai matrum pirar kashtathai ninaikkum manam",
+      "C) Selvathai maraithu vaikkum pazhakkam",
+      "D) Pugazhukkaaga mattum seiyum nadippu"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      46
+    ],
+    "explanation": "Indha paadal, munnoorgal thangalidam iruppadhai pirarudan pagirndhu, arivullavargalin varumaiyai ninaithu udhavi seitha karunaiyai ninaivupaduthugiradhu."
+  },
+  {
+    "question_id": "TH12",
+    "category": "Thanglish",
+    "question": "Edhiri naatu kaaval marangalai yaanai kattum thoonaga payanpaduthalaam vetta koodadhu nu Karikkannanar sonna paatu edhu?",
+    "options": [
+      "A) Andha marangalai yaanaiyai kattura thoonaga payanpaduthalaam",
+      "B) Marangalai vettinaal mazhai varaadhu",
+      "C) Marangal edhirikku mattum sondham",
+      "D) Marangalai vettinaal padai payanpadutha mudiyaadhu"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      57
+    ],
+    "explanation": "Poril edhiri nilathai kaippatrinaalum, kaaval marangalai vettakoodaadhu; avai yaanaigalai kattum thoonaga payanpadum endru paadal nadaimuraiyaana arivurai koorugiradhu."
+  },
+  {
+    "question_id": "TH13",
+    "category": "Thanglish",
+    "question": "Thaayin paarvaikum oorkkum bayandhu kaadhalai velipadutha thayangum penn pathi Nakkannaiyar paadina paadal edhu?",
+    "options": [
+      "A) Avalukku kaadhal illai",
+      "B) Kaadhalum naanamum oorin paarvai patriya bayamum serndhu avalai kuzappugindrana",
+      "C) Aval porukku poganum nu ninaikkiraal",
+      "D) Aval kudumbathai verukkiraal"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      83
+    ],
+    "explanation": "Indha paadalil kaadhal kondaval thaayin paarvaiyai ninaithu bayappadugiraal; sabaiyil avanai thazhuva naanamum thadukkiradhu. Oorum irandu pakkamaaga pirindhu kuzappathil irukkiradhu."
+  },
+  {
+    "question_id": "TH14",
+    "category": "Thanglish",
+    "question": "Puli serndhu pogiya kallalai pola en vayiru nu veera maganin thaai Kavarpendu paadina paatu edhu?",
+    "options": [
+      "A) Puli vaazhnthu pinbu veliye pona malai kugai",
+      "B) Amaidhiyana kulam",
+      "C) Vayal nilam",
+      "D) Kottaiyin vaasal"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      86
+    ],
+    "explanation": "Thaai than vayittrai puli vaazhnthu pinbu veliye pona malai kugai pola oppidugiraal; magan por kalathil thondruvaan endra veera nambikkaiyai idhu kaattugiradhu."
+  },
+  {
+    "question_id": "TH15",
+    "category": "Thanglish",
+    "question": "Mudukannan Sathanar pirappinaal mattumillaamal nalla seyalgalinaal nilaitha pugazh varum nu paadina paatu edhu?",
+    "options": [
+      "A) Selva kudumbathil pirandhaal podhum",
+      "B) Nalla seyalgal moolam makkal ninaivilum pulavar paadalgalilum idam pera vendum",
+      "C) Adhigamaana nilam vaanganum",
+      "D) Arasarin uravinaaraaga irukkanum"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      27
+    ],
+    "explanation": "Pala per pirandhu maraindhaalum, silar mattume thangal seyalgalinaal pugazh petru pulavargalaal paadappadugiraargal. Nilaiththa pugazh seyalgal moolam varugiradhu."
+  },
+  {
+    "question_id": "TH16",
+    "category": "Thanglish",
+    "question": "Arasan verum padai valimai mattumillaamal sengol needhi, makkal nalan kaakka vendum nu solra Purananuru paadalgal edhu?",
+    "options": [
+      "A) Makkalai bayathula vaazha vaikkkanum",
+      "B) Needhiyudan nadandhu, makkal nalanai kaathu, thagudhiyaana idathil karunai kaattanum",
+      "C) Edhirigalai mattum gavanikkanum",
+      "D) Selvathai aranmanaikkul serkkanum"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      3,
+      10,
+      35
+    ],
+    "explanation": "Arasarin sirappu padai valimaiyil mattum illai; varumaiyai neekkudhal, thavaraigalai needhiyaaga kaiyaaludhal, neer valam matrum naattu nalanai kaathal pondra panbugalilum irukkiradhu."
+  },
+  {
+    "question_id": "TH17",
+    "category": "Thanglish",
+    "question": "Virundhinarukkum pulavargalukkum manamuvandhu unavalikkum virundhombal panbu pathi solra paadalgal edhu?",
+    "options": [
+      "A) Virundhombalum eekai gunamum",
+      "B) Por payirchiyum veeramum",
+      "C) Porul serkkum aasai",
+      "D) Thaniyaa vaazhum viruppam"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      2,
+      10
+    ],
+    "explanation": "Purananuru paadalgalil virundhinarukkum pulavargalukkum unavu alippadhu, pagirndhu vaazhum thanmai matrum eekaiyin mukkiyathuvathai kaattugiradhu."
+  },
+  {
+    "question_id": "TH18",
+    "category": "Thanglish",
+    "question": "Thunai illaadhavargalukku uravaagavum balam illaadhavarku balamaagavum irukkum Ezhiniyathan kodai paatu edhu?",
+    "options": [
+      "A) Avargalai purakkanikkanum",
+      "B) Uravinar illaadhavargalukku uravaaga, balam illaadhavargalukku balamaaga irukkanum",
+      "C) Avargalidam vari vasoolikkanum",
+      "D) Avargalai porukku anuppanum"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      396
+    ],
+    "explanation": "Ezhiniyathanin kodaiyai vivarikkum paadal, thunai illaadhavargalukku uravaagavum, thairiyam illaadhavargalukku balamaagavum irukkum arasanin gunathai pugazhgiradhu."
+  },
+  {
+    "question_id": "TH19",
+    "category": "Thanglish",
+    "question": "Pannan than selvathai koduthu pulavarin varumaiyai theertha eekai gunam pathi paadina paatu edhu?",
+    "options": [
+      "A) Eekai moolam pirar pasi matrum thunbam neengum; kodai pugazhaiyum uruvaakkum",
+      "B) Selvathai maraithu vaithaal dhaan mariyaadhai kidaikkum",
+      "C) Kodai seivadhu arasarukku mattum uriyadhu",
+      "D) Poril vetri petra piragudhaan udhavi seiyanum"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      70,
+      173,
+      384,
+      388
+    ],
+    "explanation": "Piranin thunbathai neekkum vagaiyil thannidam iruppadhai koduppadhu nalla panbu. Pannan thanakku irundhadhai koduthu varumaiyil irundhavarudaiya thuyarai neekkinaar endru paadal pugazhgiradhu."
+  },
+  {
+    "question_id": "TH20",
+    "category": "Thanglish",
+    "question": "Karikizhar paadina poril vendra kottai porutkalai makkalukku pagirndhu kodutha arasanin perunthanmai paatu edhu?",
+    "options": [
+      "A) Vetriyai vida kodaiyum pagirvum mukkiyam enbadhai",
+      "B) Poril aarvam illai enbadhai",
+      "C) Arasanukku porul thevai illai enbadhai",
+      "D) Padai balam kuraindhuvittadhai"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      6
+    ],
+    "explanation": "Kaarikizhar paadalil edhiri kottaiyilirundhu petra ariya porutkalai thagudhiyaana makkalukku muraiyaaga vazhangum arasanin eekaiyum perunthanmaiyum pugazhappadugindrana."
+  },
+  {
+    "question_id": "TH21",
+    "category": "Thanglish",
+    "question": "Por kalathil yaanaiyai veezhthi maranam adaindha veerargalukku nadukal nattuvaanga nu solra paadal edhu?",
+    "options": [
+      "A) Avanoda ninaivaaga nadukal naatti vazhipadugiraanga",
+      "B) Avanoda veettai idichuvidugiraanga",
+      "C) Avanoda aayudhangalai kadalil podugiraanga",
+      "D) Avanoda peyarai marandhuvidugiraanga"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      332
+    ],
+    "explanation": "Indha paadalil veeran poril yaanaiyai veezhthi uyir vittadharkaaga avanukku nadukal naatti vazhipaduvadhe sirandha ninaivu seyal endru sollappadugiradhu."
+  },
+  {
+    "question_id": "TH22",
+    "category": "Thanglish",
+    "question": "Eendru purantharuthal thaayin kadamai, vel seivadhu kollan kadamai nu solra paadal edhu?",
+    "options": [
+      "A) Oru samudhaayathin pala uruppinargal serndhu oru nalla veeranai uruvaakkugiraanga",
+      "B) Veeram pirappileye mudivu seiyappadugiradhu",
+      "C) Aayudham irundhaal mattum veeran aagalaam",
+      "D) Arasanukku mattum ella poruppum irukku"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      309,
+      312
+    ],
+    "explanation": "Avvaiyarin paadal, kuzhandhaiyai valarppadhu thaayin kadamai, nalla manithanaaga uruvaakkudhu thandhaiyin kadamai, vel seivadhu kollanin kadamai, neri kaattudhu arasanin kadamai, poridudhu ilaignanin kadamai endru samudhaaya poruppugalai pagirndhu kaattugiradhu."
+  },
+  {
+    "question_id": "TH23",
+    "category": "Thanglish",
+    "question": "Oor thalaivan valamudan irundhaal oor makkal vaazhvadhara soozhalum nandraaga irukkum nu solra paadal edhu?",
+    "options": [
+      "A) Thalaivanoda nilaiyum oorin vaazhvadhara soozhalum ondrodu ondru inaindhirukkum",
+      "B) Oor valam thalaivanukku sambandham illaadhadhu",
+      "C) Oor makkal ellarum thanithaniyaaga vaazhanum",
+      "D) Thalaivan porukku ponaal dhaan oor valarum"
+    ],
+    "correct_answer": "A",
+    "source_verses": [
+      318
+    ],
+    "explanation": "Indha paadal, thalaivan valamudan irundhaal oor vaazhum; avan paadhikkappattaal oorukkum varumai varum ennum samudhaaya saarbaana uravai vivarikkiradhu."
+  },
+  {
+    "question_id": "TH24",
+    "category": "Thanglish",
+    "question": "Sirukudi Kizhan Pannan than varumaiyaiyum paaraamal pulavarin thuyaram theertha kodai paadal edhu?",
+    "options": [
+      "A) Udhavi seiya periya selvam irukkanum",
+      "B) Thevaiyaana nerathil iruppadhai pagirndhu thunbathai neekkudhal dhaan unmaiyaana eekai",
+      "C) Udhavi seidhadhai ellaridam sollanum",
+      "D) Udhavi seivadhu pugazh petra makkalukku mattum"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      70,
+      173,
+      384,
+      388
+    ],
+    "explanation": "Pannan thanakku irundha porulai koduthu pulavarin varumaiyai neekkinaar. Kodaiyin sirappu, koduppavaridam evvalavu irukkiradhu enbadhai vida, pirarin thevaiyai unarnthu udhavuvadhil irukkiradhu."
+  },
+  {
+    "question_id": "TH25",
+    "category": "Thanglish",
+    "question": "Por vetri mattumillaamal kodai, needhi, makkal nalan kaathaal dhaan arasanukku nilaitha pugazh varum nu solra paadalgal edhu?",
+    "options": [
+      "A) Por vetri mattum dhaan pugazh tharuum",
+      "B) Kodai, needhi, makkal paathukaappu, virundhombal pondra seyalgalum pugazhai nilaiyaaga uruvaakkum",
+      "C) Arasanoda kudumbam mattum avan pugazhai mudivu seiyum",
+      "D) Selva kuvippu mattum mukkiyam"
+    ],
+    "correct_answer": "B",
+    "source_verses": [
+      3,
+      5,
+      10,
+      27,
+      35
+    ],
+    "explanation": "Golden Dataset-il ulla pala paadalgal arasanin pugazh padai valimaiyaal mattum allaamal, eekai, needhi, naattu paathukaappu, makkal nalan matrum nalla seyalgal moolam uruvaagum enbadhai kaattugindrana."
+  }
+]

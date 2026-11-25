@@ -123,21 +123,21 @@ def query_rag(
         processor = _query_processor
         processed = processor.process(request.query)
 
-        # Pass processed object or effective query to HybridRetrievalService
-        effective_query = processed.transliterated_query or processed.normalized_query
-
+        # Preserve original/normalized user query throughout retrieval and reranking
         retrieval_service = HybridRetrievalService(
             db,
             embedding_service=get_embedding_service(),
             reranker_service=get_reranker_service(),
         )
         candidates = retrieval_service.search(
-            effective_query,
+            query=processed.normalized_query,
             transliterated_query=processed.transliterated_query,
             script_type=processed.script,
             top_k=50,
             poet=processed.extracted_author,
             thinai=processed.extracted_thinai,
+            verse_number=processed.extracted_verse_number,
+            lexical_expansion=processed.lexical_expansion,
         )
 
         return QueryResponse(

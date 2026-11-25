@@ -76,7 +76,9 @@ SANAGAM_DICTIONARY: dict[str, str] = {
     "paadal": "பாடல்",
     "padal": "பாடல்",
     "paattu": "பாட்டு",
+    "paatu": "பாட்டு",
     "pattu": "பாட்டு",
+    "patu": "பாட்டு",
     "kavithai": "கவிதை",
     "thinai": "திணை",
     "thurai": "த்துறை",
@@ -85,6 +87,8 @@ SANAGAM_DICTIONARY: dict[str, str] = {
     "kapilar": "கபிலர்",
     "avvaiyar": "ஔவையார்",
     "avvai": "ஔவை",
+    "avaiyar": "ஔவையார்",
+    "avai": "ஔவை",
     "kaniyan": "கனியன்",
     "poothanar": "பூதனார்",
     "paranar": "பரணர்",
@@ -94,6 +98,73 @@ SANAGAM_DICTIONARY: dict[str, str] = {
     "karikalan": "கரிகாலன்",
     "nedunchezhiyan": "நெடுஞ்செழியன்",
     "athyamaan": "அதியமான்",
+    "adhiyamaan": "அதியமான்",
+    "adhiman": "அதியமான்",
+    "kavarpendu": "காவற்பெண்டு",
+    "cheraman": "சேரமான்",
+    "kanaikkal": "கணைக்கால்",
+    "irumporai": "இரும்பொறை",
+    "mosikeeranar": "மோசிகீரனார்",
+    "perunchotru": "பெருஞ்சோற்று",
+    "uthiyan": "உதியன்",
+    "cheralathan": "சேரலாதன்",
+    "cheralathanukku": "சேரலாதனுக்கு",
+    "pandiyan": "பாண்டியன்",
+    "arivudai": "அறிவுடை",
+    "nambi": "நம்பி",
+
+    # Sangam phrases & vocabulary
+    "sittril": "சிற்றில்",
+    "natthoon": "நற்றூண்",
+    "pattri": "பற்றி",
+    "yaandu": "யாண்டு",
+    "ulan": "உளன்",
+    "aayinum": "ஆயினும்",
+    "ariyen": "அறியேன்",
+    "sellalam": "செல்லலம்",
+    "oru": "ஒரு",
+    "naal": "நாள்",
+    "iru": "இரு",
+    "nellum": "நெல்லும்",
+    "uyirandre": "உயிரன்றே",
+    "neerum": "நீரும்",
+    "uyirthe": "உயிர்த்தே",
+    "malarthalai": "மலர்தலை",
+    "ulagam": "உலகம்",
+    "chiraiyil": "சிறையில்",
+    "chirai": "சிறை",
+    "naraiyilavaadhal": "நரையிலவாதல்",
+    "narai": "நரை",
+    "illathathukku": "இல்லாததற்கு",
+    "padaippu": "படைப்பு",
+    "padaitthu": "படைத்து",
+    "aram": "அறம்",
+    "kadavul": "கடவுள்",
+    "kadavulin": "கடவுளின்",
+    "perumai": "பெருமை",
+    "therinja": "தெரிந்த",
+    "theriyuma": "தெரியுமா",
+    "unaku": "உனக்கு",
+    "enakku": "எனக்கு",
+    "alutha": "அழுத",
+    "azhutha": "அழுத",
+    "arasan": "அரசன்",
+    "thalaivan": "தலைவன்",
+    "thalaivi": "தலைவி",
+    "thai": "தாய்",
+    "thanthai": "தந்தை",
+    "magan": "மகன்",
+    "magal": "மகள்",
+    "edhu": "எது",
+    "ethu": "எது",
+    "kaga": "காக",
+    "anbu": "அன்பு",
+    "veeran": "வீரன்",
+    "thambi": "தம்பி",
+    "annan": "அண்ணன்",
+    "akkal": "அக்கா",
+    "oor": "ஊர்",
+    "nadu": "நாடு",
 
     # Thinai Names
     "kurinji": "குறிஞ்சி",
@@ -226,10 +297,12 @@ CONSONANTS: list[tuple[str, str]] = [
     ("ng", "ங்"),
     ("nk", "ங்க்"),
     ("nd", "ந்த்"),
-    ("np", "என்ப"),
-    ("mb", "ம்ப"),
     ("nt", "ண்ட்"),
     ("rr", "ற்"),
+    ("tt", "ட்ட்"),
+    ("kk", "க்க்"),
+    ("pp", "ப்ப்"),
+    ("cc", "ச்ச்"),
     ("nn", "ன்"),
     ("ll", "ல்"),
 
@@ -294,18 +367,17 @@ class ThanglishTransliterationService:
     def transliterate(self, text: str) -> str:
         """
         Transliterate a full query string from Thanglish to Tamil script.
+        Correctly preserves punctuation, whitespace, and non-letter tokens.
         """
         normalized = normalize_text(text)
         if not normalized:
             return text
 
-        tokens = re.split(r"(\s+)", normalized)
+        tokens = re.findall(r"[a-zA-Z]+|[^a-zA-Z]+", normalized)
         transliterated_tokens = []
 
         for token in tokens:
-            if not token.strip():
-                transliterated_tokens.append(token)
-            elif re.match(r"^[a-zA-Z]+$", token):
+            if re.match(r"^[a-zA-Z]+$", token):
                 transliterated_tokens.append(self.transliterate_word(token))
             else:
                 transliterated_tokens.append(token)
@@ -317,18 +389,30 @@ class ThanglishTransliterationService:
     def _syllabic_convert(self, word: str) -> str:
         """
         Rule-based phonetic syllabic converter for out-of-vocabulary Latin words.
+        Handles digraphs, clusters, and word-final Tamil consonant rules.
         """
+        # Pre-process colloquial nasal-consonant clusters
+        w = word.lower()
+        w = w.replace("nja", "ஞ்ச").replace("nje", "ஞ்செ").replace("nji", "ஞ்சி").replace("nju", "ஞ்சு")
+        w = w.replace("mba", "ம்ப").replace("mbu", "ம்பு").replace("mbi", "ம்பி")
+
         i = 0
         result = []
-        n = len(word)
+        n = len(w)
 
         while i < n:
+            # If token was already partially transformed to Tamil characters
+            if '\u0B80' <= w[i] <= '\u0BFF':
+                result.append(w[i])
+                i += 1
+                continue
+
             matched = False
 
-            # If at start of word (or after non-letter), check independent vowels
+            # If at start of word, check independent vowels (e.g. 'a' -> 'அ', 'oo' -> 'ஊ')
             if i == 0:
                 for v_lat, v_tam in INDEPENDENT_VOWELS:
-                    if word.startswith(v_lat, i):
+                    if w.startswith(v_lat, i):
                         result.append(v_tam)
                         i += len(v_lat)
                         matched = True
@@ -336,9 +420,28 @@ class ThanglishTransliterationService:
                 if matched:
                     continue
 
+            # Word-final consonant special cases in Tamil (e.g. -n -> ன், -l -> ல், -r -> ர், -m -> ம்)
+            if i == n - 1:
+                if w[i] == "n":
+                    result.append("ன்")
+                    i += 1
+                    continue
+                elif w[i] == "l":
+                    result.append("ல்")
+                    i += 1
+                    continue
+                elif w[i] == "r":
+                    result.append("ர்")
+                    i += 1
+                    continue
+                elif w[i] == "m":
+                    result.append("ம்")
+                    i += 1
+                    continue
+
             # Check combined Syllabic (Consonant + Vowel) table
             for combo_lat, combo_tam in SYLLABIC_TABLE:
-                if word.startswith(combo_lat, i):
+                if w.startswith(combo_lat, i):
                     result.append(combo_tam)
                     i += len(combo_lat)
                     matched = True
@@ -349,7 +452,7 @@ class ThanglishTransliterationService:
 
             # Check Pure Consonants
             for c_lat, c_tam in CONSONANTS:
-                if word.startswith(c_lat, i):
+                if w.startswith(c_lat, i):
                     result.append(c_tam)
                     i += len(c_lat)
                     matched = True
@@ -360,14 +463,14 @@ class ThanglishTransliterationService:
 
             # Check Single Independent Vowels in middle
             for v_lat, v_tam in INDEPENDENT_VOWELS:
-                if word.startswith(v_lat, i):
+                if w.startswith(v_lat, i):
                     result.append(v_tam)
                     i += len(v_lat)
                     matched = True
                     break
 
             if not matched:
-                result.append(word[i])
+                result.append(w[i])
                 i += 1
 
         return "".join(result)

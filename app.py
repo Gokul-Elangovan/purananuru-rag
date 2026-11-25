@@ -119,6 +119,7 @@ def retrieve(query: str, top_k: int = 5) -> tuple[list[dict], dict]:
             poet=processed.extracted_author,
             thinai=processed.extracted_thinai,
             verse_number=processed.extracted_verse_number,
+            lexical_expansion=processed.lexical_expansion,
         )
 
         meta = {

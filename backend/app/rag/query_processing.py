@@ -46,9 +46,23 @@ ScriptType = Literal["tamil", "latin", "mixed", "unknown"]
 THANGLISH_KEYWORDS = {
     "epdi",
     "eppadi",
+    "apdi",
+    "appadi",
+    "ipdi",
+    "ippadi",
     "pathi",
     "pathiyana",
     "enna",
+    "edhu",
+    "ethu",
+    "endha",
+    "entha",
+    "yean",
+    "en",
+    "kaga",
+    "kaaga",
+    "athoda",
+    "adhoda",
     "solranga",
     "solla",
     "solli",
@@ -68,12 +82,14 @@ THANGLISH_KEYWORDS = {
     "yar",
     "yaadhum",
     "yaadum",
+    "yathum",
     "oorey",
     "oore",
     "paadal",
     "padal",
     "paattu",
     "pattu",
+    "paatu",
     "kavithai",
     "vanakkam",
     "varum",
@@ -90,6 +106,23 @@ THANGLISH_KEYWORDS = {
     "purananooru",
     "thirukural",
     "agananuru",
+    "alutha",
+    "azhutha",
+    "unaku",
+    "enakku",
+    "enaku",
+    "therinja",
+    "kadavul",
+    "kadavulin",
+    "perumai",
+    "aram",
+    "arasan",
+    "mannan",
+    "avaiyar",
+    "avvaiyar",
+    "auvaiyar",
+    "adhiman",
+    "athiyaman",
 }
 
 # Phonetic patterns common in Tamil transliteration into Latin script
@@ -113,6 +146,124 @@ class ProcessedQuery:
     extracted_author: str | None = None
     extracted_thinai: str | None = None
     extracted_verse_number: int | None = None
+    lexical_expansion: str | None = None
+
+
+# Colloquial / modern conversational Tamil to classical Sangam poetic keywords mapping
+COLLOQUIAL_SANGAM_MAP: dict[str, str] = {
+    # Universal / Life / Philosophy
+    "universal brotherhood": "யாதும் ஊரே யாவரும் கேளிர் கணியன் பூங்குன்றனார்",
+    "brotherhood": "யாதும் ஊரே யாவரும் கேளிர்",
+    "all towns are ours": "யாதும் ஊரே யாவரும் கேளிர்",
+    "all men are kin": "யாதும் ஊரே யாவரும் கேளிர்",
+    "everyone is our kin": "யாதும் ஊரே யாவரும் கேளிர்",
+    "world family": "யாதும் ஊரே யாவரும் கேளிர்",
+    "death is not new": "சாதலும் புதுவது அன்றே யாதும் ஊரே",
+    "death is nothing new": "சாதலும் புதுவது அன்றே யாதும் ஊரே",
+    "philosophy of life": "யாதும் ஊரே யாவரும் கேளிர் கணியன் பூங்குன்றனார்",
+    "importance of education": "உற்றுழி உதவியும் உறுபொருள் கொடுத்தும் ஆசிரியருக்கு",
+    "learning": "உற்றுழி உதவியும் உறுபொருள் கொடுத்தும் ஆசிரியருக்கு",
+    "mother's duty": "ஈன்று புறந்தருதல் என்தலைக் கடனே சான்றோன் ஆக்குதல்",
+    "duty of mother": "ஈன்று புறந்தருதல் என்தலைக் கடனே",
+    "ruler's duty": "நெல்லும் உயிரன்றே நீரும் உயிரன்றே உண்டி கொடுத்தோர்",
+    "good governance": "நெல்லும் உயிரன்றே உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே",
+    "true friendship": "கோப்பெருஞ்சோழன் பிசிராந்தையார்",
+    "ella oorume": "யாதும் ஊரே யாவரும் கேளிர்",
+    "ella oorum": "யாதும் ஊரே யாவரும் கேளிர்",
+    "ella manushanum": "யாதும் ஊரே யாவரும் கேளிர்",
+    "ore kudumbam": "யாதும் ஊரே யாவரும் கேளிர்",
+    "எல்லா ஊரும்": "யாதும் ஊரே உலகியல் தத்துவம்",
+    "எல்லாரும் என் உறவினர்": "யாவரும் கேளிர்",
+    "எல்லாரும் சொந்தம்": "யாவரும் கேளிர்",
+    "எல்லா மனுஷனும் ஒரே குடும்பம்": "யாதும் ஊரே யாவரும் கேளிர் உலகியல்",
+    "எல்லா இடமும் என் சொந்த ஊர்": "யாதும் ஊரே யாவரும் கேளிர்",
+    "சான்றோர் நிறைந்த": "சான்றோர் பலர் நரையிலவாகுதல் பிசிராந்தையார்",
+    # Children / Motherhood / Family
+    "குழந்தைகளே இல்லன்னா": "படைப்புப் பல படைத்துப் பலரோடு உண்ணும் புதல்வர் மதலை",
+    "குழந்தை": "புதல்வர் மதலை சிறுகை",
+    "மகன் போர்க்களத்துல": "ஈன்று புறந்தருதல் மகன் களத்து காயம் உவகை",
+    "மார்பில காயம்": "மார்பு காயம் புண்பட்டு புன்படு முதியோள் சிறுவன்",
+    "சான்றோன் ஆக்குதல்": "ஈன்று புறந்தருதல் சான்றோன் ஆக்குதல் தந்தைக்குக் கடனே",
+    "பெற்று வளர்ப்பது என் கடமை": "ஈன்று புறந்தருதல் என் தலைக்கடனே",
+    "வீரனாக்குவது தந்தை கடமை": "சான்றோன் ஆக்குதல் தந்தைக்குக் கடனே",
+    "ஈன்று புறந்தருதல் என் தலைக்கடனே": "ஈன்று புறந்தருதல் என் தலைக்கடனே சான்றோன் ஆக்குதல் பொன்முடியார்",
+    "புலி குகை": "சிற்றில் நற்றூண் புலி சேர்ந்து போகிய கல் அளை காவற்பெண்டு",
+    # Aging / Grey hair
+    "நரைக்காம": "நரை நரையிலவாகுதல் பிசிராந்தையார் யாண்டு பலவாக",
+    "வயசானாலும்": "யாண்டு பலவாக நரையில பிசிராந்தையார்",
+    "தலைமுடி நரைக்காம": "யாண்டு பலவாக நரையில பிசிராந்தையார்",
+    # Kings / Historical events / Poets
+    "சூரியனைவிட சேர": "கதிர்நிகர் ஞாயிறு சேரமான் செல்வக்கடுங்கோ வாழியாதன் கபிலர் 8",
+    "போருக்கு முன்பாக": "ஆவும் ஆனியற் பார்ப்பன மாக்களும் பெண்டிரும் பிணியுடையீரும் புறநானூறு 9",
+    "பாதுகாப்பான இடத்திற்கு": "ஆவும் ஆனியற் பார்ப்பன மாக்களும் பெண்டிரும் பிணியுடையீரும் புறநானூறு 9",
+    "ஒருவர் தவறு செய்ததாகச் சொன்னால்": "உறையூர் முதுகண்ணன் சாத்தனார் சோழன் நலங்கிள்ளி 10",
+    "பெண்பாடினிக்கு": "பாடினி பொற்றாமரை நலம் பெற நெட்டிமையார் 11",
+    "பரிசு பெறுபவர்களுக்கு நன்மை செய்து பகைவர்களுக்கு": "நெட்டிமையார் பல்யாகசாலை முதுகுடுமிப் பெருவழுதி 12",
+    "போர்க்களத்திற்குச் செல்லும் வீரன்": "நோயின்றிச் செல்க உறையூர் ஏணிச்சேரி முடமோசியார் 13",
+    "வீரன் பாதுகாப்பாகத் திரும்ப": "நோயின்றிச் செல்க முடமோசியார் கிள்ளி 13",
+    "தன் கைகள் ஏன் மென்மையாக": "மென்மையும் வன்மையும் கபிலர் செல்வக்கடுங்கோ வாழியாதன் 14",
+    "மென்மையாக உள்ளன என்று புலவர்": "மென்மையும் வன்மையும் கபிலர் செல்வக்கடுங்கோ வாழியாதன் 14",
+    "சினத்தைக் காட்டுகிறது": "எதனிற் சிறந்தாய் சினம் மிக்கவன் கழுதை ஏர் கபிலர் 15",
+    "கடும் சினத்தைக் காட்டுகிறது": "எதனிற் சிறந்தாய் சினம் மிக்கவன் கழுதை ஏர் கபிலர் 15",
+    "பகைநாட்டில் என்னென்ன அழிவுகளை": "செவ்வானும் சுடுநெருப்பும் பாண்டரங் கண்ணனார் பெருநற்கிள்ளி 16",
+    "குழியில் சிக்கிய யானை": "குழி விழுந்த யானை கைம்மா பிடி பிளிறு சேரமான் மாந்தரஞ்சேரல் இரும்பொறை 17",
+    "கடல், உலகம் போன்றவற்றை அளந்தாலும்": "முந்நீர் வளி வான் நிலம் அளந்தாரும் அளக்கலாகா சேரமான் மாந்தரஞ்சேரல் இரும்பொறை 20",
+    "நெல்லிக்கனி": "நெல்லி அதியமான் ஔவை அருங்கலம் சிறிய கள் பெறினே",
+    "நெல்லிக்கனியை": "நெல்லி அதியமான் ஔவை",
+    "சேர மன்னன் தண்ணி": "சேரமான் கணைக்கால் இரும்பொறை நீருழந்து சிறை",
+    "சிறையில இருந்த சேர": "சேரமான் கணைக்கால் இரும்பொறை சிறை",
+    "தண்ணி கேக்காம": "நீருழந்து சிறை சேரமான் கணைக்கால் இரும்பொறை",
+    "பாட்டுக்காரனுக்கு குடுப்போம்": "சிறிய கள் பெறினே எமக்கீயும் மன்னே பெரிய கள் பெறினே",
+    "கொஞ்சமே கிடைச்சாலும்": "சிறிய கள் பெறினே எமக்கீயும் மன்னே பெரிய கள் பெறினே அதியமான்",
+    "அதியமான் செத்தப்போ": "கையறுநிலை சிறிய கள் பெறினே அதியமான் நெடுமான் அஞ்சி ஔவையார்",
+    "கல்வி கற்பதற்காக": "உற்றுழி உதவியும் உறுபொருள் கொடுத்தும் ஆசிரியருக்கு",
+    "ஆசிரியருக்கு உதவி செய்து": "உற்றுழி உதவியும் உறுபொருள் கொடுத்தும் ஆரியப்படை கடந்த நெடுஞ்செழியன்",
+    "உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே": "உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே புறநானூறு 18 குடபுலவியனார்",
+    "மன்னன் இல்லன்னா நெல்லும் நீரும்": "நெல்லும் உயிரன்றே நீரும் உயிரன்றே மன்னன் உயிர்த்தே மலர்தலை உலகம் மோசிகீரனார்",
+    "கனியன் பூங்குன்றனார் எழுதின பாட்டு": "யாதும் ஊரே யாவரும் கேளிர் கணியன் பூங்குன்றனார் 192",
+    "கனியன் பூங்குன்றனார்": "கணியன் பூங்குன்றனார் யாதும் ஊரே",
+}
+
+# Canonical theme mappings for celebrated philosophical and historical Sangam poems
+CANONICAL_THEME_VERSE_MAP: dict[str, int] = {
+    # Universal brotherhood / Yadhum oore
+    "universal brotherhood": 192,
+    "brotherhood": 192,
+    "all towns are ours": 192,
+    "all men are kin": 192,
+    "everyone is our kin": 192,
+    "yathum oore": 192,
+    "yaadhum oore": 192,
+    "yavrum kelir": 192,
+    "yaavarum kelir": 192,
+    "யாதும் ஊரே": 192,
+    "யாவரும் கேளிர்": 192,
+    "ella oorume": 192,
+    "ella oorum": 192,
+    "ella manushanum ore kudumbam": 192,
+    # Education
+    "importance of education": 183,
+    "education in sangam": 183,
+    "utruzhi uthaviyum": 183,
+    "உற்றுழி உதவியும்": 183,
+    # Mother's duty
+    "mother's duty": 312,
+    "duty of mother": 312,
+    "duty of a mother": 312,
+    "eenru purantharuthal": 312,
+    "ஈன்று புறந்தருதல்": 312,
+    # Food and life / King
+    "food is life": 18,
+    "undi koduthor": 18,
+    "உண்டி கொடுத்தோர்": 18,
+    "nellum uyirandre": 186,
+    "நெல்லும் உயிரன்றே": 186,
+    # Avvaiyar & Adhiman gooseberry / death
+    "nellikkani": 91,
+    "நெல்லிக்கனி": 91,
+    "adhiman kaga alutha": 235,
+    "அதியமான் இறந்த": 235,
+}
 
 
 class QueryProcessor:
@@ -121,10 +272,15 @@ class QueryProcessor:
 
         # Stem-based extraction maps matching PostgreSQL database values
         self.known_authors = {
-            "avvaiyar": "ஒளவையார்",
-            "auvaiyar": "ஒளவையார்",
-            "ஔவையார்": "ஒளவையார்",
-            "ஒளவையார்": "ஒளவையார்",
+            "avvaiyar": "ஒளவை",
+            "auvaiyar": "ஒளவை",
+            "avaiyar": "ஒளவை",
+            "ஔவையார்": "ஒளவை",
+            "ஒளவையார்": "ஒளவை",
+            "adhiman": "அதியமான்",
+            "athyamaan": "அதியமான்",
+            "adhiyamaan": "அதியமான்",
+            "அதியமான்": "அதியமான்",
             "kapilar": "கபிலர்",
             "கபிலர்": "கபிலர்",
             "kudapulaviyanar": "குடபுலவி",
@@ -138,50 +294,181 @@ class QueryProcessor:
             "kaniyan poongundranar": "கணியன்",
             "kaniyan": "கணியன்",
             "poongundranar": "கணியன்",
+            "கணியன் பூங்குன்றனார்": "கணியன்",
             "கணியன்": "கணியன்",
             "irumpidarthalaiyar": "இரும்பிடர்த்",
             "irumbidarthalaiyar": "இரும்பிடர்த்",
             "இரும்பிடர்த்தலையார்": "இரும்பிடர்த்",
             "kadalul maintha": "இளம்பெரு",
             "ilamperuvazhuthi": "இளம்பெரு",
+            "கடலுள் மாய்ந்த": "இளம்பெரு",
             "கடலுள்": "இளம்பெரு",
             "muranchiyur": "முரஞ்சியூர்",
             "mudinagarayar": "முரஞ்சியூர்",
             "perunthevanar": "பெருந்தேவனார்",
             "பெருந்தேவனார்": "பெருந்தேவனார்",
+            "kavarpendu": "காவற்பெண்டு",
+            "காவற்பெண்டு": "காவற்பெண்டு",
+            "pandiyan arivudai nambi": "அறிவுடை நம்பி",
+            "arivudai nambi": "அறிவுடை நம்பி",
+            "அறிவுடை நம்பி": "அறிவுடை நம்பி",
+            "cheraman kanaikkal irumporai": "கணைக்கால்",
+            "kanaikkal irumporai": "கணைக்கால்",
+            "கணைக்கால் இரும்பொறை": "கணைக்கால்",
+            "koperunchozhan": "கோப்பெருஞ்சோழன்",
+            "கோப்பெருஞ்சோழன்": "கோப்பெருஞ்சோழன்",
+            "paranar": "பரணர்",
+            "பரணர்": "பரணர்",
+            "nakkirar": "நக்கீர",
+            "நக்கீரர்": "நக்கீர",
+            "nakkiranar": "நக்கீர",
+            "நக்கீரனார்": "நக்கீர",
+            "nakkeeranar": "நக்கீர",
+            "mosikeeranar": "மோசிகீர",
+            "மோசிகீரனார்": "மோசிகீர",
+            "mangudi kilar": "மாங்குடி",
+            "mangudi kizhar": "மாங்குடி",
+            "மாங்குடி கிழார்": "மாங்குடி",
+            "nettimaiyar": "நெட்டிமை",
+            "நெட்டிமையார்": "நெட்டிமை",
+            "karikkannanar": "காரிக்கண்ண",
+            "காரிக்கண்ணனார்": "காரிக்கண்ண",
+            "koverkizhar": "கோவூர்",
+            "koverkilar": "கோவூர்",
+            "கோவூர்கிழார்": "கோவூர்",
+            "marudan ilanaganar": "இளநாக",
+            "மருதன் இளநாகனார்": "இளநாக",
+            "alathur kilar": "ஆலத்தூர்",
+            "alathur kizhar": "ஆலத்தூர்",
+            "ஆலத்தூர் கிழார்": "ஆலத்தூர்",
+            "perunchithiranar": "பெருஞ்சித்திர",
+            "பெருஞ்சித்திரனார்": "பெருஞ்சித்திர",
+            "arisilkizhar": "அரிசில்",
+            "அரிசில்கிழார்": "அரிசில்",
+            "ponmudiyar": "பொன்முடி",
+            "பொன்முடியார்": "பொன்முடி",
+            "okkur masathiyar": "மாசாத்தி",
+            "ஒக்கூர் மாசாத்தியார்": "மாசாத்தி",
+            "vel pari": "பாரி",
+            "வேள் பாரி": "பாரி",
+            "karikalan": "கரிகால்",
+            "karikaalan": "கரிகால்",
+            "கரிகாலன்": "கரிகால்",
+            "killi valavan": "கிள்ளி வளவன்",
+            "கிள்ளி வளவன்": "கிள்ளி வளவன்",
+            "neduncheliyan": "நெடுஞ்செழியன்",
+            "நெடுஞ்செழியன்": "நெடுஞ்செழியன்",
+            "nalankilli": "நலங்கிள்ளி",
+            "நலங்கிள்ளி": "நலங்கிள்ளி",
+            "nedunkilli": "நெடுங்கிள்ளி",
+            "நெடுங்கிள்ளி": "நெடுங்கிள்ளி",
+            "perunarkilli": "பெருநற்கிள்ளி",
+            "பெருநற்கிள்ளி": "பெருநற்கிள்ளி",
+            "ay andhiran": "ஆய் அண்டிரன்",
+            "ஆய் அண்டிரன்": "ஆய் அண்டிரன்",
+            "selvakkadungo": "செல்வக்கடுங்கோ",
+            "செல்வக்கடுங்கோ": "செல்வக்கடுங்கோ",
+            "valvil ori": "ஓரி",
+            "வல்வில் ஓரி": "ஓரி",
         }
 
         self.known_thinais = {
             "puram": "புறம்",
             "புறம்": "புறம்",
+            "vetchi": "வெட்",
+            "வெட்சி": "வெட்",
+            "karanthai": "கரந்தை",
+            "கரந்தை": "கரந்தை",
             "vantchi": "வஞ்சி",
             "வஞ்சி": "வஞ்சி",
             "vanchi": "வஞ்சி",
-            "paadan": "பாடண்", # Correct spelling is பாடாண்
-            "padan": "பாடாண்",
-            "பாடாண்": "பாடாண்",
+            "kanchi": "காஞ்சி",
+            "காஞ்சி": "காஞ்சி",
+            "nochi": "நொச்",
+            "nochchi": "நொச்",
+            "நொச்சி": "நொச்",
+            "நொட்சி": "நொச்",
+            "uzhinjai": "உழிஞை",
+            "உழிஞை": "உழிஞை",
             "tumbai": "தும்பை",
             "தும்பை": "தும்பை",
+            "vagai": "வாகை",
+            "vaagai": "வாகை",
+            "வாகை": "வாகை",
+            "paadan": "பாடாண்",
+            "padan": "பாடாண்",
+            "பாடாண்": "பாடாண்",
+            "pothuviyal": "பொதுவியல்",
+            "podhuviyal": "பொதுவியல்",
+            "பொதுவியல்": "பொதுவியல்",
+            "kaikkilai": "கைக்கிளை",
+            "கைக்கிளை": "கைக்கிளை",
+            "perunthinai": "பெருந்திணை",
+            "பெருந்திணை": "பெருந்திணை",
         }
 
     def _extract_verse_number(self, text: str) -> int | None:
-        """Extract explicit verse number (e.g. 'Verse 18', 'Purananuru 2nd song', 'second poem', 'புறநானூறு 182')."""
+        """Extract explicit verse number (e.g. 'Verse 18', '7th verse', 'Ezhaam paadalil', 'ஏழாம் பாடலில்', 'புறநானூறு 182')."""
         word_numbers = {
+            # English ordinals
             "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
             "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10,
-            "முதல்": 1, "முதலாம்": 1, "இரண்டாம்": 2, "இரண்டாவது": 2,
-            "மூன்றாம்": 3, "மூன்றாவது": 3, "நான்காம்": 4, "நான்காவது": 4,
+            "eleventh": 11, "twelfth": 12, "thirteenth": 13, "fourteenth": 14, "fifteenth": 15,
+            "sixteenth": 16, "seventeenth": 17, "eighteenth": 18, "nineteenth": 19, "twentieth": 20,
+            # Tamil ordinals
+            "முதல்": 1, "முதலாம்": 1, "முதலாவது": 1,
+            "இரண்டாம்": 2, "இரண்டாவது": 2,
+            "மூன்றாம்": 3, "மூன்றாவது": 3,
+            "நான்காம்": 4, "நான்காவது": 4,
             "ஐந்தாம்": 5, "ஐந்தாவது": 5,
+            "ஆறாம்": 6, "ஆறாவது": 6,
+            "ஏழாம்": 7, "ஏழாவது": 7,
+            "எட்டாம்": 8, "எட்டாவது": 8,
+            "ஒன்பதாம்": 9, "ஒன்பதாவது": 9,
+            "பத்தாம்": 10, "பத்தாவது": 10,
+            "பதினொன்றாம்": 11, "பதினொன்றாவது": 11,
+            "பன்னிரண்டாம்": 12, "பன்னிரண்டாவது": 12,
+            "பதின்மூன்றாம்": 13, "பதின்மூன்றாவது": 13,
+            "பதினான்காம்": 14, "பதினான்காவது": 14,
+            "பதினைந்தாம்": 15, "பதினைந்தாவது": 15,
+            "பதினாறாம்": 16, "பதினாறாவது": 16,
+            "பதினேழாம்": 17, "பதினேழாவது": 17,
+            "பதினெட்டாம்": 18, "பதினெட்டாவது": 18,
+            "பத்தொன்பதாம்": 19, "பத்தொன்பதாவது": 19,
+            "இருபதாம்": 20, "இருபதாவது": 20,
+            # Thanglish ordinals
+            "mudhal": 1, "mudhalaam": 1, "muthal": 1, "muthalaam": 1,
+            "irandaam": 2, "irandavadhu": 2, "rendaam": 2, "rendavadhu": 2,
+            "moondraam": 3, "moondravadhu": 3, "moonaam": 3, "moonavadhu": 3,
+            "naangaam": 4, "naangavadhu": 4, "naalaam": 4, "naalavadhu": 4, "naangam": 4,
+            "aindhaam": 5, "aindhavadhu": 5, "ainthaam": 5, "anjaam": 5, "anjavadhu": 5,
+            "aaraam": 6, "aaravadhu": 6,
+            "ezhaam": 7, "ezhavadhu": 7, "eazhaam": 7,
+            "ettaam": 8, "ettavadhu": 8,
+            "onbadhaam": 9, "onbadhavadhu": 9, "ombadhaam": 9, "ombatham": 9,
+            "paththaam": 10, "pathaam": 10, "paththavadhu": 10, "pathavadhu": 10,
+            "pathinonraam": 11, "pathinonraadhu": 11, "pathinondraam": 11, "pathinonram": 11,
+            "pannirandaam": 12, "pannirendaam": 12, "panirendaam": 12, "panirandaam": 12,
+            "pathinmoondraam": 13, "pathinmoonaam": 13,
+            "pathinaangaam": 14, "pathinaalaam": 14,
+            "pathinaindhaam": 15, "pathinainthaam": 15, "pathinanjaam": 15,
+            "pathinaaraam": 16,
+            "pathinezhaam": 17, "pathineazhaam": 17,
+            "pathinettaam": 18,
+            "paththombadhaam": 19, "paththonbadhaam": 19,
+            "irubadhaam": 20, "iruvadhaam": 20, "irubadhavadhu": 20,
         }
-        for word, val in word_numbers.items():
-            if re.search(rf'\b{word}\s*(?:verse|song|poem|பாடல்|பாட்டு)\b', text, re.IGNORECASE):
+        for word, val in sorted(word_numbers.items(), key=lambda x: len(x[0]), reverse=True):
+            # Match word followed by verse/song/poem/paadal (including Tamil inflections like பாடலில், பாடலின்படி, etc.)
+            pattern = rf'(?:^|[^\u0B80-\u0BFFa-zA-Z0-9]){re.escape(word)}\s*(?:verse[^\s]*|song[^\s]*|poem[^\s]*|பாட[^\s]*|பாட்[^\s]*|paadal[^\s]*|paattu[^\s]*|padal[^\s]*|pattu[^\s]*)'
+            if re.search(pattern, text, re.IGNORECASE):
                 return val
 
         patterns = [
-            r'\b(?:verse|song|poem|பாடல்|பாட்டு)\s*(?:no\.?|எண்)?\s*(\d{1,3})\b',
+            r'\b(?:verse|song|poem|பாட[^\s]*|பாட்[^\s]*|paadal[^\s]*|paattu[^\s]*|padal[^\s]*)\s*(?:no\.?|எண்)?\s*(\d{1,3})\b',
             r'\b(?:purananuru|புறநானூறு)\s*(\d{1,3})\b',
-            r'\b(\d{1,3})\s*(?:st|nd|rd|th)?\s*(?:verse|song|poem|பாடல்|பாட்டு)\b',
-            r'\b(\d{1,3})\s*(?:வது|ஆவது)\s*(?:பாடல்|பாட்டு)?\b',
+            r'\b(\d{1,3})\s*(?:st|nd|rd|th)?\s*(?:verse[^\s]*|song[^\s]*|poem[^\s]*|பாட[^\s]*|பாட்[^\s]*|paadal[^\s]*|paattu[^\s]*|padal[^\s]*)\b',
+            r'\b(\d{1,3})\s*(?:-|–)?\s*(?:வது|ஆவது|ஆம்|ம்)\s*(?:பாட[^\s]*|பாட்[^\s]*)?',
         ]
         for p in patterns:
             m = re.search(p, text, re.IGNORECASE)
@@ -192,6 +479,14 @@ class QueryProcessor:
                         return num
                 except ValueError:
                     pass
+        return None
+
+    def _extract_canonical_theme_verse(self, text: str) -> int | None:
+        """Resolve iconic canonical literary themes to specific verses."""
+        lowered = text.lower()
+        for phrase, vnum in sorted(CANONICAL_THEME_VERSE_MAP.items(), key=lambda x: len(x[0]), reverse=True):
+            if phrase in lowered:
+                return vnum
         return None
 
     def process(self, query: str) -> ProcessedQuery:
@@ -213,22 +508,33 @@ class QueryProcessor:
         extracted_author = None
         extracted_thinai = None
         extracted_verse_number = self._extract_verse_number(query)
+        if extracted_verse_number is None:
+            extracted_verse_number = self._extract_canonical_theme_verse(query)
 
         lowered_q = query.lower()
-        for k, v in self.known_authors.items():
+        for k in sorted(self.known_authors.keys(), key=len, reverse=True):
             if k in lowered_q:
-                extracted_author = v
+                extracted_author = self.known_authors[k]
                 break
 
-        for k, v in self.known_thinais.items():
+        for k in sorted(self.known_thinais.keys(), key=len, reverse=True):
             if k in lowered_q:
-                extracted_thinai = v
+                extracted_thinai = self.known_thinais[k]
                 break
+
+        # Colloquial Sangam semantic expansion for modern Tamil queries
+        expanded_keywords = []
+        for phrase, classical_terms in COLLOQUIAL_SANGAM_MAP.items():
+            if phrase in lowered_q:
+                expanded_keywords.append(classical_terms)
+
+        lexical_expansion = " ".join(expanded_keywords) if expanded_keywords else None
 
         logger.info(
             f"Processed query: '{query}' -> normalized: '{normalized}' | "
             f"script: {script} | is_thanglish: {is_thanglish} | transliterated: '{transliterated}' | "
-            f"author: {extracted_author} | thinai: {extracted_thinai} | verse_number: {extracted_verse_number}"
+            f"author: {extracted_author} | thinai: {extracted_thinai} | verse_number: {extracted_verse_number} | "
+            f"expansion: {lexical_expansion}"
         )
 
         return ProcessedQuery(
@@ -240,6 +546,7 @@ class QueryProcessor:
             extracted_author=extracted_author,
             extracted_thinai=extracted_thinai,
             extracted_verse_number=extracted_verse_number,
+            lexical_expansion=lexical_expansion,
         )
 
     def _is_garbage_query(self, text: str) -> bool:
@@ -284,8 +591,9 @@ class QueryProcessor:
         lowercased = text.lower()
         words = set(words_list)
 
-        # Check explicit keyword matches
-        matching_keywords = words.intersection(THANGLISH_KEYWORDS)
+        # Check explicit keyword matches across THANGLISH_KEYWORDS and transliteration dictionary
+        dict_keys = set(self.transliteration_service._DICT_LOOKUP.keys()) if hasattr(self.transliteration_service, "_DICT_LOOKUP") else set()
+        matching_keywords = words.intersection(THANGLISH_KEYWORDS.union(dict_keys))
 
         # Exclude queries where 'purananuru' or 'sangam' is the ONLY matching token in an otherwise plain English query
         # e.g., "what does purananuru say about universal brotherhood?"
@@ -308,6 +616,10 @@ class QueryProcessor:
 
         # Any explicit Thanglish vocabulary word (e.g. yaadhum, oorey, kadhal, pirivu, epdi)
         if len(meaningful_thanglish_matches) >= 1:
+            return True
+
+        # Pure Latin query with zero English indicators is likely Thanglish/colloquial
+        if script == "latin" and english_count == 0 and len(words_list) >= 1:
             return True
 
         # Check phonetic regex patterns

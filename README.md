@@ -45,41 +45,43 @@ The platform integrates **dense semantic vector retrieval (LaBSE + PostgreSQL pg
                         ┌───────────────────────────┐
                         │     Query Processor       │
                         │  - Unicode NFC Normalizer │
-                        │  - Script Detector        │
+                        │  - Elongation Compressor  │
+                        │  - Syllabic Transliterate │
                         │  - Ordinal Number Parser  │
-                        │  - Thanglish Heuristics   │
+                        │  - Poet/King/Thinai Parser│
                         └─────────────┬─────────────┘
                                       │
-              ┌───────────────────────┴───────────────────────┐
-              ▼                                               ▼
-  ┌───────────────────────┐                       ┌───────────────────────┐
-  │     Dense Search      │                       │     Lexical Search    │
-  │ LaBSE 768-d Vector    │                       │ PostgreSQL TSVECTOR   │
-  │ Cosine Similarity     │                       │ GIN Full-Text Index   │
-  │ (pgvector on port 5433)                       │ Websearch + Fallback  │
-  └───────────┬───────────┘                       └───────────┬───────────┘
-              │                                               │
-              │ Top 15 Candidates                             │ Top 15 Candidates
-              └───────────────────────┬───────────────────────┘
+               ┌──────────────────────┼──────────────────────┐
+               ▼                      ▼                      ▼
+   ┌───────────────────────┐ ┌──────────────────────┐ ┌───────────────────────┐
+   │     Dense Search      │ │    Lexical Search    │ │  pg_trgm Fuzzy Search │
+   │ LaBSE 768-d Vector    │ │ PostgreSQL TSVECTOR  │ │ GIN Trigram Indexes   │
+   │ Cosine Similarity     │ │ GIN Full-Text Index  │ │ Cross-Script Poet &   │
+   │ (Top 50 Candidates)   │ │ (Top 50 Candidates)  │ │ King Matches (Top 15) │
+   └───────────┬───────────┘ └──────────┬───────────┘ └───────────┬───────────┘
+               │                        │                         │
+               └──────────────────────┬─┴─────────────────────────┘
                                       ▼
                         ┌───────────────────────────┐
-                        │  Reciprocal Rank Fusion   │
-                        │     & Score Blending      │
-                        │ (0.7 Dense + 0.3 Lexical) │
+                        │ Dynamic Score Fusion & RRF│
+                        │ - Script-aware weights    │
+                        │ - Dual-stream bonus (+.35)│
+                        │ - Fuzzy rescue (+.35-0.65)│
                         └─────────────┬─────────────┘
                                       ▼
                         ┌───────────────────────────┐
                         │   Cross-Encoder Rerank    │
                         │  bge-reranker-v2-m3       │
-                        │ (Top 10 candidates scored)│
+                        │ (Top candidate reranking) │
                         └─────────────┬─────────────┘
-                                      │ Top-K Verses + Poet Attribution
+                                      │ Top Retrieved Verses + Poet Attribution
                                       ▼
                         ┌───────────────────────────┐
                         │ Language-Adaptive Prompt  │
                         │ - Tamil -> Pure தமிழ்     │
                         │ - English -> English      │
                         │ - Thanglish -> Thanglish  │
+                        │ (Top-1 Verse Rich Context)│
                         └─────────────┬─────────────┘
                                       │
                                       ▼
@@ -94,28 +96,30 @@ The platform integrates **dense semantic vector retrieval (LaBSE + PostgreSQL pg
                         ┌───────────────────────────┐
                         │   Frontend Web UI & SSE   │
                         │ http://127.0.0.1:7861     │
-                        │ Real-time NDJSON Stream   │
+                        │ Candidate Cards + Stream  │
                         └───────────────────────────┘
 ```
 
 ---
 
-### 2. Hybrid Retrieval & Score Fusion Pipeline
+### 2. Tri-Stream Hybrid Retrieval & Score Fusion Pipeline
 
-The retrieval engine resolves the classical vs. modern dialect gap in Tamil literature through a multi-stage hybrid approach:
+The retrieval engine bridges the gap between classical 2,000-year-old Tamil poetry, modern colloquial Tamil, and informal Romanized Thanglish through an advanced multi-stage architecture:
 
-1. **Query Pre-Processing**:
-   - Strips Zero-Width Non-Joiners (`U+200C`) and normalizes Tamil characters into canonical Unicode NFC.
-   - Extracts explicit verse identifiers (e.g., `"verse 192"`, `"பாடல் 18"`, `"18வது பாடல்"`, `"tenth verse"`).
-   - Detects script (`tamil`, `english`, or `thanglish`).
-2. **Dual-Channel Retrieval**:
-   - **Dense Vector Search**: Queries the 768-dimensional LaBSE embeddings stored in PostgreSQL using `pgvector` cosine distance (`<=>`).
-   - **Lexical BM25 / TSVECTOR Search**: Queries PostgreSQL's `tsvector` with dictionary normalization against the original Tamil stanzas, English translations, and transliterated keywords.
-3. **Reciprocal Rank Fusion (RRF) & Normalized Scoring**:
-   - Blends ranks and normalized scores ($0.7 \times \text{Dense} + 0.3 \times \text{Lexical}$).
-   - Filters candidates against `MIN_SCORE_THRESHOLD = 0.12` to reject unrelated noise.
+1. **Query Pre-Processing & Normalization**:
+   - **Vowel & Consonant Normalization**: Compresses multi-character elongations (e.g., `"sooollluuu brooo"` $\rightarrow$ `"sollu bro"`) while strictly preserving genuine Tamil geminate digraphs (`tt`, `ll`, `rr`).
+   - **Syllabic Thanglish Transliteration**: Deconstructs Latin representations into phonetic Tamil clusters (`adhiman` $\rightarrow$ `அதியமான்`, `kaga` $\rightarrow$ `க்காக`, `paatu` $\rightarrow$ `பாட்டு`) with robust fallback for out-of-vocabulary words.
+   - **Entity & Ordinal Extraction**: Robustly detects verse numbers (both Hindu-Arabic numerals `"192"` and Tamil ordinals `"பத்தொன்பதாம்"` using Unicode word boundaries), Thinai categories, and Poet/Patron names.
+2. **Tri-Stream Retrieval**:
+   - **Dense Vector Search (LaBSE)**: Encodes queries using 768-dimensional LaBSE embeddings, querying PostgreSQL via `pgvector` HNSW cosine distance (`<=>`). Retrieves top 50 semantic candidates.
+   - **Lexical Full-Text Search (`tsvector`)**: Searches original classical Tamil, modern commentaries, and English translations with `websearch_to_tsquery` over PostgreSQL GIN indexes. Retrieves top 50 lexical candidates.
+   - **Cross-Script Fuzzy Retrieval (`pg_trgm`)**: Trigram similarity matching over `poet`, `patron`, and `title` fields. Converts Romanized author/patron tokens into Tamil script to catch spelling mistakes and phonological variations. Retrieves top 15 fuzzy candidates.
+3. **Dynamic Fusion & RRF**:
+   - **Script-Aware Scoring**: Blends normalized scores dynamically (Pure Tamil: $0.40 \times \text{Dense} + 0.60 \times \text{Lexical}$; English/Thanglish: $0.85 \times \text{Dense} + 0.15 \times \text{Lexical}$).
+   - **Dual-Stream Agreement Bonus**: Verses retrieved independently in both dense and lexical top ranks receive a $+0.35$ high-confidence bonus.
+   - **Fuzzy Rescue**: High-confidence trigram matches receive a $+0.35$ to $+0.65$ score boost, rescuing misspelled author and patron queries.
 4. **Cross-Encoder Re-Ranking**:
-   - Re-ranks the top 10 fused candidates using `BAAI/bge-reranker-v2-m3` to ensure the most semantically relevant verse context is placed first.
+   - Scores candidate verse contexts against the raw query using `BAAI/bge-reranker-v2-m3` to place the most contextually relevant verse in Rank 1.
 
 ---
 
@@ -483,7 +487,10 @@ Now open **http://127.0.0.1:7861** in any web browser.
 
 ---
 
-## 🎬 Interactive Auto-Demo Tour
+## 🎬 Interactive Auto-Demo Tour & Video Walkthrough
+
+> 📹 **Demo Video Walkthrough:** [`purananuru_github_demo.mp4`](./purananuru_github_demo.mp4) — *Full 4-minute walkthrough in English (1080p, 38 MB).*  
+> ⚡ **60-Second Social Reel:** [`purananuru_instagram_reel.mp4`](./purananuru_instagram_reel.mp4) — *Fast-paced highlight cut with Gen Z Tamil-English voiceover.*
 
 The application features a built-in automated guided walkthrough designed for presentations, videos, and portfolio reviews:
 
@@ -567,6 +574,34 @@ Streams newline-delimited JSON (`application/x-ndjson`) events.
 - **PyTorch DLL / Constrained OS Policy Fallback**: If SentenceTransformers cannot load native libraries in a locked environment, the system automatically degrades to PostgreSQL `TSVECTOR` full-text search with zero downtime.
 - **Provider Switching & Streaming Circuit Breaker**: If Sarvam AI encounters a rate limit or Anthropic returns an authentication failure, the system falls back to available secondary providers before any partial answer is emitted.
 - **No-Key Operation**: If no external API keys are configured, the system operates in high-speed, local **Retrieval-Only Mode**, returning ranked verses, poet metadata, and bilingual translations.
+
+---
+
+## 📊 Comprehensive Retrieval Benchmarks
+
+The hybrid retrieval engine was benchmarked across standard and stress-test evaluation suites:
+
+### 1. Production Benchmark Suite (`data/updated_evaluation.json` — 48 Queries)
+Evaluated across English Conceptual, Tamil Conceptual, Modern Tamil, and Colloquial Thanglish:
+
+| Category | Queries | Recall@1 | Recall@5 | Recall@10 | MRR |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **English Conceptual** | 12 | 91.7% | **100.0%** | 100.0% | 0.958 |
+| **Tamil Conceptual** | 12 | 91.7% | **100.0%** | 100.0% | 0.958 |
+| **Colloquial Thanglish** | 12 | 83.3% | **100.0%** | 100.0% | 0.896 |
+| **Modern Tamil** | 12 | 91.7% | **100.0%** | 100.0% | 0.940 |
+| **Overall (Macro Avg)** | **48** | **89.58%** | **100.00%** | **100.00%** | **0.9382** |
+
+### 2. Golden Evaluation Suite (`data/evaluation_questions.json` — 80 Queries)
+Evaluated across diverse query styles (74 in-scope verses):
+
+| Query Type | Questions | Recall@1 | Recall@5 | Recall@10 |
+| :--- | :---: | :---: | :---: | :---: |
+| **Thanglish Queries** | 20 | 80.0% | **90.0%** | 90.0% |
+| **Tamil Casual / Colloquial** | 20 | 70.0% | **80.0%** | 85.0% |
+| **English Conceptual** | 20 | 85.0% | **100.0%** | 100.0% |
+| **Tamil Exact Quotes** | 14 | 85.7% | **100.0%** | 100.0% |
+| **Overall** | **74** | **79.73%** | **89.19%** | **90.54%** |
 
 ---
 

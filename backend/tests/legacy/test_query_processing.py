@@ -103,7 +103,7 @@ class TestQueryProcessor(unittest.TestCase):
         query = "123 !!!"
         result = self.processor.process(query)
 
-        self.assertEqual(result.normalized_query, "123 !!!")
+        self.assertEqual(result.normalized_query, "123!")
         self.assertEqual(result.script, "unknown")
         self.assertFalse(result.is_thanglish)
 

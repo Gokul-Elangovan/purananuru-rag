@@ -22,7 +22,13 @@ PROJECT_ROOT = BACKEND_DIR.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.utils.text_normalizer import normalize_text, normalize_list
+from app.utils.text_normalizer import (
+    normalize_text,
+    normalize_list,
+    collapse_repeated_characters,
+    normalize_punctuation,
+    normalize_query_object,
+)
 
 
 
@@ -47,6 +53,27 @@ class TestTextNormalizer(unittest.TestCase):
         items = ["  யாதும்  ", None, "   ", "  ஊரே  "]
         result = normalize_list(items)
         self.assertEqual(result, ["யாதும்", "ஊரே"])
+
+    def test_repeated_characters_collapse(self):
+        self.assertEqual(normalize_text("sooollluuu brooo"), "sollu bro")
+        self.assertEqual(normalize_text("rombaaa periya paatu"), "romba periya paatu")
+        # Preserves valid doubled consonants in Thanglish
+        self.assertEqual(normalize_text("pattri"), "pattri")
+        self.assertEqual(normalize_text("sittril"), "sittril")
+        # Preserves Tamil Unicode
+        self.assertEqual(normalize_text("யாதும் ஊரே"), "யாதும் ஊரே")
+
+    def test_punctuation_normalization(self):
+        self.assertEqual(normalize_text("enna paatu idhu ???"), "enna paatu idhu?")
+        self.assertEqual(normalize_text("yaadhum oorey !!!"), "yaadhum oorey!")
+
+    def test_normalize_query_object(self):
+        raw = "  sooollluuu brooo ???  "
+        obj = normalize_query_object(raw)
+        self.assertEqual(obj.raw_query, raw)
+        self.assertEqual(obj.normalized_query, "sollu bro?")
+        self.assertEqual(obj.cleaned_query, "sollu bro?")
+        self.assertTrue(obj.has_elongations)
 
 
 if __name__ == "__main__":
