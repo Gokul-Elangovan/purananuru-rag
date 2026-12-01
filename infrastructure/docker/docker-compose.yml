@@ -5,9 +5,9 @@ services:
     restart: unless-stopped
 
     environment:
-      POSTGRES_DB: purananuru
-      POSTGRES_USER: purananuru
-      POSTGRES_PASSWORD: purananuru_dev
+      POSTGRES_DB: ${POSTGRES_DB:-purananuru}
+      POSTGRES_USER: ${POSTGRES_USER:-purananuru}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-purananuru_dev}
 
     ports:
       - "5433:5432"

@@ -26,6 +26,7 @@ LOGGING & ERROR TRACING:
 ====================================================================================================
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -34,9 +35,11 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.router import router as api_router
+from app.database import SessionLocal
+from app.services.catalog import get_database_health
 from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -54,12 +57,18 @@ def on_startup() -> None:
 def on_shutdown() -> None:
     logger.info("🛑 Purananuru RAG FastAPI application shutting down.")
 
+_allowed_origins = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://127.0.0.1:7861,http://localhost:7861").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,  # Cannot be True when allow_origins=["*"] — CORS spec violation
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 app.include_router(api_router, prefix="/api")
@@ -67,7 +76,18 @@ app.include_router(api_router, prefix="/api")
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok"}
+    db = SessionLocal()
+    try:
+        db_info = get_database_health(db)
+        return {"status": "ok", **db_info}
+    except Exception as exc:
+        logger.error("Health check failed: %s", exc)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Database unavailable",
+        )
+    finally:
+        db.close()
 
 
 if __name__ == "__main__":

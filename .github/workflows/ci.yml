@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-and-security-checks:
+    name: Frontend Syntax & Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate UI JavaScript syntax
+        run: |
+          node --check ui/js/config.js
+          node --check ui/js/app.js
+
+      - name: Check for accidental secrets in tracked files
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys
+          pats = [
+              re.compile(r"sk-ant-[A-Za-z0-9_-]{12,}"),
+              re.compile(r"AIza[0-9A-Za-z_-]{20,}"),
+              re.compile(r"(?:ghp_|github_pat_|sk_live_)[A-Za-z0-9_]{10,}"),
+              re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+          ]
+          files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          bad = []
+          for f in files:
+              data = open(f, "rb").read()
+              if b"\x00" in data:
+                  continue
+              txt = data.decode("utf-8", errors="ignore")
+              for idx, line in enumerate(txt.splitlines(), 1):
+                  for p in pats:
+                      if p.search(line):
+                          bad.append(f"{f}:{idx}")
+          if bad:
+              print("Potential secrets detected:", bad)
+              sys.exit(1)
+          print(f"Scanned {len(files)} tracked files: clean.")
+          PY
+
+  backend-unit-and-migrations:
+    name: Backend Migrations & Unit Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: purananuru
+          POSTGRES_USER: purananuru
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U purananuru -d purananuru"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DATABASE_URL: postgresql+pg8000://purananuru:ci_test_password@127.0.0.1:5433/purananuru
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install core backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi uvicorn sqlalchemy alembic pg8000 pgvector pydantic-settings python-dotenv requests anthropic httpx
+
+      - name: Create backend/.env for CI
+        run: |
+          cat <<'EOF' > backend/.env
+          DATABASE_URL=postgresql+pg8000://purananuru:ci_test_password@127.0.0.1:5433/purananuru
+          ALLOWED_ORIGINS=http://127.0.0.1:7861,http://localhost:7861
+          EOF
+
+      - name: Apply Alembic migrations
+        run: alembic -c backend/alembic.ini upgrade head
+
+      - name: Verify Golden_Dataset ingestion
+        run: python backend/scripts/ingest.py
+
+      - name: Run unit tests (offline & lexical/fallback paths)
+        run: |
+          python -m unittest discover -s backend/tests/unit -p "test_models.py" -v
+          python -m unittest discover -s backend/tests/unit -p "test_normalizer.py" -v
+          python -m unittest discover -s backend/tests/unit -p "test_thanglish_transliteration.py" -v
+          python -m unittest discover -s backend/tests/unit -p "test_thanglish_robustness.py" -v
+          python -m unittest discover -s backend/tests/unit -p "test_query_processing.py" -v
+          python -m unittest discover -s backend/tests/unit -p "test_language_adaptive_prompt.py" -v
+          python -m unittest discover -s backend/tests/unit -p "test_app_production.py" -v

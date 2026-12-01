@@ -38,9 +38,11 @@ logger = get_logger(__name__)
 
 # Configurable parameters
 DEFAULT_OLLAMA_URL = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
-DEFAULT_OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
-HYDE_TIMEOUT = float(os.getenv("HYDE_TIMEOUT", "2.0"))
-ENABLE_HYDE = os.getenv("ENABLE_HYDE", "true").lower() in ("true", "1", "yes")
+DEFAULT_OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+HYDE_TIMEOUT = float(os.getenv("HYDE_TIMEOUT", "4.0"))
+# Disabled by default: local 3B CPU inference adds ~18s latency and noisy pseudo-Tamil;
+# enable via ENABLE_HYDE=true when backed by GPU or fast endpoint.
+ENABLE_HYDE = os.getenv("ENABLE_HYDE", "false").lower() in ("true", "1", "yes")
 CIRCUIT_BREAKER_COOLDOWN = 60.0  # seconds to wait before retrying unreachable Ollama
 
 

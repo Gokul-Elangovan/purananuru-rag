@@ -69,6 +69,61 @@ class TestQueryAPI(unittest.TestCase):
         response = self.client.post("/api/query", json={"query": "   "})
         self.assertEqual(response.status_code, 422)
 
+    def test_overlong_query_validation_error(self):
+        response = self.client.post("/api/query", json={"query": "a" * 1001})
+        self.assertEqual(response.status_code, 422)
+
+    def test_out_of_scope_query_returns_empty(self):
+        response = self.client.post(
+            "/api/query",
+            json={"query": "how to bake a chocolate cake in microwave"},
+        )
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["retrieval"]["candidate_count"], 0)
+        self.assertEqual(data["results"], [])
+
+        oos_domain_resp = self.client.post(
+            "/api/query",
+            json={"query": "explain kubernetes pod autoscaling in YAML"},
+        )
+        self.assertEqual(oos_domain_resp.status_code, 200)
+        oos_data = oos_domain_resp.json()
+        self.assertTrue(oos_data["query"]["is_out_of_scope"])
+        self.assertEqual(oos_data["retrieval"]["candidate_count"], 0)
+        self.assertEqual(oos_data["results"], [])
+
+    def test_thinai_filter_and_catalog_endpoints(self):
+        q_resp = self.client.post(
+            "/api/query",
+            json={"query": "heroism", "thinai": "தும்பை", "top_k": 5},
+        )
+        self.assertEqual(q_resp.status_code, 200)
+        q_data = q_resp.json()
+        self.assertEqual(q_data["query"]["extracted_thinai"], "தும்பை")
+        self.assertFalse(q_data["query"]["is_thanglish"])
+        self.assertGreater(q_data["retrieval"]["candidate_count"], 0)
+
+        health_resp = self.client.get("/health")
+        self.assertEqual(health_resp.status_code, 200)
+        self.assertEqual(health_resp.json()["status"], "ok")
+
+        dict_resp = self.client.get("/api/dictionary", params={"q": "கேளிர்"})
+        self.assertEqual(dict_resp.status_code, 200)
+        self.assertGreaterEqual(dict_resp.json()["count"], 1)
+
+        verse_resp = self.client.get("/api/verses/192")
+        self.assertEqual(verse_resp.status_code, 200)
+        self.assertEqual(verse_resp.json()["verse_number"], 192)
+        self.assertGreater(len(verse_resp.json()["glossary"]), 0)
+
+        bad_verse_resp = self.client.get("/api/verses/999")
+        self.assertEqual(bad_verse_resp.status_code, 422)
+
+        thinais_resp = self.client.get("/api/thinais")
+        self.assertEqual(thinais_resp.status_code, 200)
+        self.assertGreater(len(thinais_resp.json()["thinais"]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

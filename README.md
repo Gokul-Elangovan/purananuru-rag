@@ -7,10 +7,18 @@ A production-grade **Retrieval-Augmented Generation (RAG)** platform engineered 
 
 The platform integrates **dense semantic vector retrieval (LaBSE + PostgreSQL pgvector)**, **lexical full-text search (`TSVECTOR` + `GIN` index)**, **cross-encoder reranking (`BAAI/bge-reranker-v2-m3`)**, and **language-adaptive streaming LLM generation (Sarvam AI & Claude Haiku)** to deliver historically grounded, citation-backed answers in **Tamil (தமிழ்), English, and Thanglish**.
 
+<p align="center">
+  <img src="./docs/screenshots/01-home-landing.png" alt="Purananuru RAG Home Screen — Classical Sangam Olai Suvadi Interface" width="100%" />
+</p>
+<p align="center">
+  <a href="https://youtu.be/cZINcqHcPlY"><strong>▶ Watch Full Demo Walkthrough on YouTube</strong></a> · <a href="./docs/ARCHITECTURE.md"><strong>📖 Technical Architecture Guide</strong></a>
+</p>
+
 ---
 
 ## 📑 Table of Contents
 
+- [🖥️ Live Application Showcase](#-live-application-showcase)
 - [🏛️ System Architecture](#️-system-architecture)
   - [1. End-to-End System Flow](#1-end-to-end-system-flow)
   - [2. Hybrid Retrieval & Score Fusion Pipeline](#2-hybrid-retrieval--score-fusion-pipeline)
@@ -30,6 +38,20 @@ The platform integrates **dense semantic vector retrieval (LaBSE + PostgreSQL pg
 - [🧪 Testing & Benchmarking](#-testing--benchmarking)
 - [📡 API Reference](#-api-reference)
 - [🛡️ Production Fallback & Resilience Strategy](#️-production-fallback--resilience-strategy)
+
+---
+
+## 🖥️ Live Application Showcase
+
+| Grounded Olai Chat & Retrieval Trace | Verse Detail Drawer (Tamil & English) |
+| :---: | :---: |
+| <img src="./docs/screenshots/02-multilingual-chat-rag.png" alt="Multilingual RAG Chat Response & Retrieval Trace" width="100%" /> | <img src="./docs/screenshots/03-verse-drawer-glossary.png" alt="Verse Detail Drawer with Original Stanza & Explanations" width="100%" /> |
+| *Streamed citation-grounded answer on the Olai Suvadi scroll with cited verse chips and expandable per-verse hybrid/dense/lexical score trace.* | *Interactive slide-over drawer displaying poet attribution, Thinai/Thurai metadata, original Sangam poem, bilingual tabs, and word-by-word glossary.* |
+
+| Classical Tamil Word Dictionary | Curated Literary Collections |
+| :---: | :---: |
+| <img src="./docs/screenshots/04-word-dictionary.png" alt="Word Dictionary Search across 9,597 Glossary Entries" width="100%" /> | <img src="./docs/screenshots/05-literary-collections.png" alt="Literary Collections by Theme, Poet & Thinai" width="100%" /> |
+| *Fuzzy & cross-script lookup across 9,597 classical glossary entries (Tamil, Thanglish, or English) linking straight into the verse reader.* | *One-click exploration across historical themes (War & Valor, Generosity), poets (Avvaiyar, Kapilar), and Classical Thinais.* |
 
 ---
 
@@ -63,10 +85,10 @@ The platform integrates **dense semantic vector retrieval (LaBSE + PostgreSQL pg
                └──────────────────────┬─┴─────────────────────────┘
                                       ▼
                         ┌───────────────────────────┐
-                        │ Dynamic Score Fusion & RRF│
+                        │ Calibrated RRF Fusion     │
                         │ - Script-aware weights    │
-                        │ - Dual-stream bonus (+.35)│
-                        │ - Fuzzy rescue (+.35-0.65)│
+                        │ - Verse number boost      │
+                        │ - Similarity / OOS gate   │
                         └─────────────┬─────────────┘
                                       ▼
                         ┌───────────────────────────┐
@@ -111,15 +133,15 @@ The retrieval engine bridges the gap between classical 2,000-year-old Tamil poet
    - **Syllabic Thanglish Transliteration**: Deconstructs Latin representations into phonetic Tamil clusters (`adhiman` $\rightarrow$ `அதியமான்`, `kaga` $\rightarrow$ `க்காக`, `paatu` $\rightarrow$ `பாட்டு`) with robust fallback for out-of-vocabulary words.
    - **Entity & Ordinal Extraction**: Robustly detects verse numbers (both Hindu-Arabic numerals `"192"` and Tamil ordinals `"பத்தொன்பதாம்"` using Unicode word boundaries), Thinai categories, and Poet/Patron names.
 2. **Tri-Stream Retrieval**:
-   - **Dense Vector Search (LaBSE)**: Encodes queries using 768-dimensional LaBSE embeddings, querying PostgreSQL via `pgvector` HNSW cosine distance (`<=>`). Retrieves top 50 semantic candidates.
-   - **Lexical Full-Text Search (`tsvector`)**: Searches original classical Tamil, modern commentaries, and English translations with `websearch_to_tsquery` over PostgreSQL GIN indexes. Retrieves top 50 lexical candidates.
-   - **Cross-Script Fuzzy Retrieval (`pg_trgm`)**: Trigram similarity matching over `poet`, `patron`, and `title` fields. Converts Romanized author/patron tokens into Tamil script to catch spelling mistakes and phonological variations. Retrieves top 15 fuzzy candidates.
-3. **Dynamic Fusion & RRF**:
-   - **Script-Aware Scoring**: Blends normalized scores dynamically (Pure Tamil: $0.40 \times \text{Dense} + 0.60 \times \text{Lexical}$; English/Thanglish: $0.85 \times \text{Dense} + 0.15 \times \text{Lexical}$).
-   - **Dual-Stream Agreement Bonus**: Verses retrieved independently in both dense and lexical top ranks receive a $+0.35$ high-confidence bonus.
-   - **Fuzzy Rescue**: High-confidence trigram matches receive a $+0.35$ to $+0.65$ score boost, rescuing misspelled author and patron queries.
-4. **Cross-Encoder Re-Ranking**:
-   - Scores candidate verse contexts against the raw query using `BAAI/bge-reranker-v2-m3` to place the most contextually relevant verse in Rank 1.
+   - **Dense Vector Search (LaBSE)**: Encodes queries using 768-dimensional LaBSE embeddings, querying PostgreSQL via `pgvector` HNSW cosine index (`ix_verse_embeddings_hnsw_cosine`, cosine distance `<=>`). Retrieves top 50 semantic candidates, plus secondary transliterated/concept-expanded passes when applicable.
+   - **Lexical Full-Text Search (`tsvector`)**: Searches original classical Tamil, modern commentaries, and English translations with `websearch_to_tsquery` over PostgreSQL GIN indexes (`0.40+` coverage across curated stopword-filtered tokens). Retrieves top 50 lexical candidates.
+   - **Cross-Script Fuzzy Retrieval (`pg_trgm`)**: Trigram similarity matching over `poet`, `patron`, `title`, and `verse_glossary_entries.modern_tamil`. Converts Romanized author/patron tokens into Tamil script to catch spelling mistakes and phonological variations. Retrieves top 15 fuzzy candidates.
+3. **Calibrated Reciprocal Rank Fusion & Relevance Gating**:
+   - **Calibrated RRF (`k = 20`) & Script-Aware Weights**: Fuses dense, lexical, and fuzzy streams using script-tailored weighting (Tamil: `0.40` dense / `0.45` lexical / `0.15` fuzzy; Thanglish: `0.25` / `0.45` / `0.30`; English: `0.65` / `0.30` / `0.05`).
+   - **Exact Verse & Entity Filters**: Supports multi-verse lookups (`Verses 2 and 18`), OCR-tolerant poet/patron matching, Thinai filtering (`#thinaiFilter`), and secondary concept-expansion merging.
+   - **Out-of-Scope & Low-Similarity Gate**: Rejects irrelevant out-of-domain queries (`max_raw_sim < 0.25` with zero lexical/fuzzy matches, or detected non-literary domains) so unsupported queries never hallucinate citations.
+4. **Cross-Encoder Re-Ranking (Optional)**:
+   - Scores candidate verse contexts (title, poet, thinai, Tamil, and full explanations) using `BAAI/bge-reranker-v2-m3` when CUDA GPU is present or `ENABLE_LOCAL_RERANKER=true` is set (disabled on CPU by default for sub-second response latency).
 
 ---
 
@@ -217,11 +239,14 @@ purananuru-rag/
 │   │   │   ├── verse_embedding.py     # 768-d pgvector embeddings
 │   │   │   └── verse_glossary_entry.py# 9,597 Word-by-word glossary definitions
 │   │   ├── rag/                       # Retrieval & RAG Components
-│   │   │   ├── embedding.py           # LaBSE SentenceTransformer service
-│   │   │   ├── hybrid_retrieval.py    # Hybrid RRF (Dense + Lexical) search
-│   │   │   ├── query_processing.py    # Unicode normalization, ordinals, script detection
+│   │   │   ├── embedding.py           # LaBSE SentenceTransformer service (cache-first loading)
+│   │   │   ├── hybrid_retrieval.py    # Calibrated RRF (Dense + Lexical + Fuzzy) search & gating
+│   │   │   ├── hyde.py                # Optional HyDE query expansion helper (Ollama)
+│   │   │   ├── query_processing.py    # Unicode normalization, ordinals, OOS & entity detection
 │   │   │   ├── reranker.py            # Cross-encoder reranker
 │   │   │   └── thanglish_transliteration.py # Thanglish transliteration dictionary
+│   │   ├── services/
+│   │   │   └── catalog.py             # Shared dictionary, verse detail, thinai & health queries
 │   │   └── utils/
 │   │       ├── logger.py              # Centralized logging utility
 │   │       └── text_normalizer.py     # Unicode NFC & ZWNJ cleaner
@@ -229,12 +254,15 @@ purananuru-rag/
 │   ├── migrations/                    # Alembic Database Migrations
 │   │   └── versions/
 │   │       ├── a5db1881bb0d_create_initial_literature_schema.py
-│   │       └── 0c96eb797aea_add_verse_full_text_search_vector.py
+│   │       ├── 0c96eb797aea_add_verse_full_text_search_vector.py
+│   │       ├── b6e1a90c23f1_add_pg_trgm_fuzzy_indexes.py
+│   │       └── c7f2a10b4e91_add_pgvector_hnsw_index.py
 │   │
 │   ├── scripts/                       # Operational & Ingestion Scripts
 │   │   ├── ingest.py                  # Ingests Golden_Dataset.json into PostgreSQL
 │   │   ├── generate_embeddings.py     # Generates LaBSE embeddings into pgvector
-│   │   ├── run_all_tests.py           # Master test runner
+│   │   ├── run_all_tests.py           # Shim forwarding to scripts/quality/run_all_tests.py
+│   │   ├── quality/run_all_tests.py   # Master unit test suite runner
 │   │   ├── analyze_dataset.py         # Data validation & field coverage inspection
 │   │   └── data_pipeline/             # Reorganized ingestion & embedding pipelines
 │   │
@@ -247,6 +275,10 @@ purananuru-rag/
 │   ├── Golden_Dataset.json            # 400 Verses with poets, poems, explanations & glossaries
 │   ├── evaluation_questions.json      # Gold evaluation test queries
 │   └── evaluation_questions_200.json  # Extended 200-question evaluation benchmark
+│
+├── docs/                              # Technical & Project Documentation
+│   ├── ARCHITECTURE.md                # Full contributor & RAG technical guide
+│   └── DEVELOPMENT_STATUS.md          # Historical milestone status notes
 │
 ├── infrastructure/docker/             # 🐳 Container Infrastructure
 │   └── docker-compose.yml             # PostgreSQL 16 + pgvector container
@@ -487,12 +519,11 @@ Now open **http://127.0.0.1:7861** in any web browser.
 
 ---
 
-## 🎬 Interactive Auto-Demo Tour & Video Walkthrough
+## 🎬 Interactive Auto-Demo Tour
 
-> 📹 **Demo Video Walkthrough:** [`purananuru_github_demo.mp4`](./purananuru_github_demo.mp4) — *Full 4-minute walkthrough in English (1080p, 38 MB).*  
-> ⚡ **60-Second Social Reel:** [`purananuru_instagram_reel.mp4`](./purananuru_instagram_reel.mp4) — *Fast-paced highlight cut with Gen Z Tamil-English voiceover.*
+> 📹 **Watch the Full Demo Walkthrough on YouTube:** [Purananuru RAG — End-to-End Walkthrough](https://youtu.be/cZINcqHcPlY)
 
-The application features a built-in automated guided walkthrough designed for presentations, videos, and portfolio reviews:
+The application includes a built-in automated guided walkthrough directly in the header for live demos and portfolio presentations:
 
 1. Click the **`🎬 Auto Demo`** button in the header.
 2. The button transforms into **`[ 🔴 Stop Demo ]`** and the system will automatically:
@@ -556,16 +587,23 @@ Streams newline-delimited JSON (`application/x-ndjson`) events.
 {
   "message": "யாதும் ஊரே யாவரும் கேளிர் பற்றி விளக்குக",
   "provider": "sarvam",
-  "top_k": 3
+  "top_k": 3,
+  "thinai": null
 }
 ```
 
 **Streamed Event Types:**
-- `meta`: Query classification details (script, detected verse numbers, tokens).
-- `results`: Array of retrieved verse cards (verse number, poet, original text, explanations).
+- `meta`: Query classification details (script, detected verse numbers, thinai, out-of-scope flag, tokens).
+- `results`: Array of retrieved verse cards with hybrid, dense, lexical, and fuzzy rank/score metadata.
 - `token`: Chunk of streaming answer text from the LLM.
-- `notice`: Informs user if running in retrieval-only mode or no results found.
+- `notice`: Informs user if running in retrieval-only mode or if no relevant verses were found.
 - `done`: Signals completion of stream.
+
+### 3. Catalog, Dictionary & Health Endpoints
+- `GET /health`: Returns database readiness counts (`verses`, `embeddings`, `glossary_entries`), model status, and loaded LLM providers (`503` if PostgreSQL is unreachable).
+- `GET /api/thinais`: Returns canonical Classical Tamil Thinai categories with corpus verse counts.
+- `GET /api/dictionary?q=<term>&limit=20`: Searches 9,597 word-by-word glossary entries across Tamil, Thanglish, and English with `pg_trgm` fuzzy fallback.
+- `GET /api/verses/{verse_number}`: Fetches complete verse metadata, bilingual explanations, and word-by-word glossary entries (`1–400`).
 
 ---
 
@@ -579,33 +617,36 @@ Streams newline-delimited JSON (`application/x-ndjson`) events.
 
 ## 📊 Comprehensive Retrieval Benchmarks
 
-The hybrid retrieval engine was benchmarked across standard and stress-test evaluation suites:
 
-### 1. Production Benchmark Suite (`data/updated_evaluation.json` — 48 Queries)
-Evaluated across English Conceptual, Tamil Conceptual, Modern Tamil, and Colloquial Thanglish:
+The hybrid retrieval engine (with `HyDE` and local cross-encoder disabled for sub-second CPU latency) was benchmarked across all evaluation suites after production optimization:
 
-| Category | Queries | Recall@1 | Recall@5 | Recall@10 | MRR |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **English Conceptual** | 12 | 91.7% | **100.0%** | 100.0% | 0.958 |
-| **Tamil Conceptual** | 12 | 91.7% | **100.0%** | 100.0% | 0.958 |
-| **Colloquial Thanglish** | 12 | 83.3% | **100.0%** | 100.0% | 0.896 |
-| **Modern Tamil** | 12 | 91.7% | **100.0%** | 100.0% | 0.940 |
-| **Overall (Macro Avg)** | **48** | **89.58%** | **100.00%** | **100.00%** | **0.9382** |
+### 1. Golden Evaluation Suite (`data/evaluation_questions.json` — 80 Queries: 74 In-Scope + 6 Out-of-Scope)
 
-### 2. Golden Evaluation Suite (`data/evaluation_questions.json` — 80 Queries)
-Evaluated across diverse query styles (74 in-scope verses):
+| Category | Queries | Recall@1 | Recall@5 | Recall@10 | Recall@20 | MRR |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **English Conceptual** | 9 | 100.0% | **100.0%** | 100.0% | 100.0% | 1.0000 |
+| **Exact/Literary Terminology** | 8 | 100.0% | **100.0%** | 100.0% | 100.0% | 1.0000 |
+| **Tamil Exact** | 10 | 100.0% | **100.0%** | 100.0% | 100.0% | 1.0000 |
+| **Thinai-specific** | 7 | 100.0% | **100.0%** | 100.0% | 100.0% | 1.0000 |
+| **Thanglish** | 10 | 90.0% | **100.0%** | 100.0% | 100.0% | 0.9500 |
+| **Tamil Casual / Colloquial** | 30 | 66.7% | **90.0%** | 100.0% | 100.0% | 0.7606 |
+| **Overall (74 In-Scope)** | **74** | **85.14%** | **95.95%** | **100.00%** | **100.00%** | **0.8962** |
+| **Out-of-Scope Rejection** | **6** | **6 / 6 (100.0%)** cleanly gated (`0` false citations) | — | — | — | — |
 
-| Query Type | Questions | Recall@1 | Recall@5 | Recall@10 |
-| :--- | :---: | :---: | :---: | :---: |
-| **Thanglish Queries** | 20 | 80.0% | **90.0%** | 90.0% |
-| **Tamil Casual / Colloquial** | 20 | 70.0% | **80.0%** | 85.0% |
-| **English Conceptual** | 20 | 85.0% | **100.0%** | 100.0% |
-| **Tamil Exact Quotes** | 14 | 85.7% | **100.0%** | 100.0% |
-| **Overall** | **74** | **79.73%** | **89.19%** | **90.54%** |
+### 2. Additional Benchmark Suites (`Updated48` & `Thanglish25`)
+
+| Dataset | Queries | Recall@1 | Recall@5 | Recall@10 | Recall@20 | MRR |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`data/updated_evaluation.json`** (48 Queries) | 48 | 85.42% | **89.58%** | 97.92% | 100.00% | 0.8809 |
+| **`data/thanglish_evaluation_dataset_25.json`** (25 Thanglish Queries) | 25 | 68.00% | **76.00%** | 80.00% | 84.00% | 0.7224 |
 
 ---
 
-## 📜 Citation & Attribution
+## 📜 License, Security & Attribution
+
+- **License**: Released under the [MIT License](./LICENSE).
+- **Security**: Please review [SECURITY.md](./SECURITY.md) before reporting vulnerabilities or deploying publicly.
+- **Contributing**: See [CONTRIBUTING.md](./CONTRIBUTING.md) and [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
 If you use this repository or dataset in your research or project:
 

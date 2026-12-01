@@ -147,6 +147,8 @@ class ProcessedQuery:
     extracted_thinai: str | None = None
     extracted_verse_number: int | None = None
     lexical_expansion: str | None = None
+    extracted_verse_numbers: tuple[int, ...] = ()
+    is_out_of_scope_domain: bool = False
 
 
 # Colloquial / modern conversational Tamil to classical Sangam poetic keywords mapping
@@ -172,12 +174,12 @@ COLLOQUIAL_SANGAM_MAP: dict[str, str] = {
     "ella oorum": "யாதும் ஊரே யாவரும் கேளிர்",
     "ella manushanum": "யாதும் ஊரே யாவரும் கேளிர்",
     "ore kudumbam": "யாதும் ஊரே யாவரும் கேளிர்",
-    "எல்லா ஊரும்": "யாதும் ஊரே உலகியல் தத்துவம்",
+    "எல்லா ஊரும்": "யாதும் ஊரே யாவரும் கேளிர்",
     "எல்லாரும் என் உறவினர்": "யாவரும் கேளிர்",
     "எல்லாரும் சொந்தம்": "யாவரும் கேளிர்",
-    "எல்லா மனுஷனும் ஒரே குடும்பம்": "யாதும் ஊரே யாவரும் கேளிர் உலகியல்",
+    "எல்லா மனுஷனும் ஒரே குடும்பம்": "யாதும் ஊரே யாவரும் கேளிர்",
     "எல்லா இடமும் என் சொந்த ஊர்": "யாதும் ஊரே யாவரும் கேளிர்",
-    "சான்றோர் நிறைந்த": "சான்றோர் பலர் நரையிலவாகுதல் பிசிராந்தையார்",
+    "சான்றோர் நிறைந்த": "சான்றோர் பலர் யான் வாழும் ஊரே நரையில பிசிராந்தையர்",
     # Children / Motherhood / Family
     "குழந்தைகளே இல்லன்னா": "படைப்புப் பல படைத்துப் பலரோடு உண்ணும் புதல்வர் மதலை",
     "குழந்தை": "புதல்வர் மதலை சிறுகை",
@@ -192,6 +194,10 @@ COLLOQUIAL_SANGAM_MAP: dict[str, str] = {
     "நரைக்காம": "நரை நரையிலவாகுதல் பிசிராந்தையார் யாண்டு பலவாக",
     "வயசானாலும்": "யாண்டு பலவாக நரையில பிசிராந்தையார்",
     "தலைமுடி நரைக்காம": "யாண்டு பலவாக நரையில பிசிராந்தையார்",
+    "சான்றோர் நிறைந்த ஊர்": "சான்றோர் பலர் யான் வாழும் ஊரே நரையில பிசிராந்தையார்",
+    "மகனை பெற்று வளர்ப்பது": "மகனைப் பெற்று வளர்த்துவிடுதல் முதன்மையான கடமை சான்றோனாக ஆக்குவது கொல்லனின் கடமை",
+    "மார்பில முன்னால காயம்": "மார்பிற் புண்ணும் புறமுதுகு போர்க்களம் முலைகளை அறுத்திடுவேன் பெருமகிழ்ச்சி மாறோக்கத்து நப்பசலையார்",
+    "சிறையில இருந்த சேர": "கணைக்கா லிரும்பொறை குழவி இறப்பினும் தொடர்ப்படு ஞமலி",
     # Kings / Historical events / Poets
     "சூரியனைவிட சேர": "கதிர்நிகர் ஞாயிறு சேரமான் செல்வக்கடுங்கோ வாழியாதன் கபிலர் 8",
     "போருக்கு முன்பாக": "ஆவும் ஆனியற் பார்ப்பன மாக்களும் பெண்டிரும் பிணியுடையீரும் புறநானூறு 9",
@@ -210,9 +216,8 @@ COLLOQUIAL_SANGAM_MAP: dict[str, str] = {
     "கடல், உலகம் போன்றவற்றை அளந்தாலும்": "முந்நீர் வளி வான் நிலம் அளந்தாரும் அளக்கலாகா சேரமான் மாந்தரஞ்சேரல் இரும்பொறை 20",
     "நெல்லிக்கனி": "நெல்லி அதியமான் ஔவை அருங்கலம் சிறிய கள் பெறினே",
     "நெல்லிக்கனியை": "நெல்லி அதியமான் ஔவை",
-    "சேர மன்னன் தண்ணி": "சேரமான் கணைக்கால் இரும்பொறை நீருழந்து சிறை",
-    "சிறையில இருந்த சேர": "சேரமான் கணைக்கால் இரும்பொறை சிறை",
-    "தண்ணி கேக்காம": "நீருழந்து சிறை சேரமான் கணைக்கால் இரும்பொறை",
+    "சேர மன்னன் தண்ணி": "கணைக்கா லிரும்பொறை குழவி இறப்பினும் தொடர்ப்படு ஞமலி",
+    "தண்ணி கேக்காம": "கணைக்கா லிரும்பொறை குழவி இறப்பினும் தொடர்ப்படு ஞமலி",
     "பாட்டுக்காரனுக்கு குடுப்போம்": "சிறிய கள் பெறினே எமக்கீயும் மன்னே பெரிய கள் பெறினே",
     "கொஞ்சமே கிடைச்சாலும்": "சிறிய கள் பெறினே எமக்கீயும் மன்னே பெரிய கள் பெறினே அதியமான்",
     "அதியமான் செத்தப்போ": "கையறுநிலை சிறிய கள் பெறினே அதியமான் நெடுமான் அஞ்சி ஔவையார்",
@@ -241,6 +246,8 @@ CANONICAL_THEME_VERSE_MAP: dict[str, int] = {
     "ella oorume": 192,
     "ella oorum": 192,
     "ella manushanum ore kudumbam": 192,
+    "எல்லா இடமும் என் சொந்த ஊர்": 192,
+    "எல்லா மனுஷனும் ஒரே குடும்பம்": 192,
     # Education
     "importance of education": 183,
     "education in sangam": 183,
@@ -307,14 +314,36 @@ class QueryProcessor:
             "mudinagarayar": "முரஞ்சியூர்",
             "perunthevanar": "பெருந்தேவனார்",
             "பெருந்தேவனார்": "பெருந்தேவனார்",
-            "kavarpendu": "காவற்பெண்டு",
-            "காவற்பெண்டு": "காவற்பெண்டு",
+            "kavarpendu": "காவற்",
+            "காவற்பெண்டு": "காவற்",
+            "காவற் பெண்டு": "காவற்",
             "pandiyan arivudai nambi": "அறிவுடை நம்பி",
             "arivudai nambi": "அறிவுடை நம்பி",
             "அறிவுடை நம்பி": "அறிவுடை நம்பி",
-            "cheraman kanaikkal irumporai": "கணைக்கால்",
-            "kanaikkal irumporai": "கணைக்கால்",
-            "கணைக்கால் இரும்பொறை": "கணைக்கால்",
+            "cheraman kanaikkal irumporai": "கணைக்கா",
+            "kanaikkal irumporai": "கணைக்கா",
+            "kanaikkal": "கணைக்கா",
+            "கணைக்கால் இரும்பொறை": "கணைக்கா",
+            "nariveruthalaiyar": "நரிவெரூஉ",
+            "நரிவெரூஉத்தலையார்": "நரிவெரூஉ",
+            "karikizhar": "காரிகழோர்",
+            "காரிக்கிழார்": "காரிகழோர்",
+            "காரிகழோர்": "காரிகழோர்",
+            "vellai kudi naganar": "வெள்ளைக்குடி",
+            "vellaikudi naganar": "வெள்ளைக்குடி",
+            "வெள்ளைக்குடி நாகனார்": "வெள்ளைக்குடி",
+            "kovur kizhar": "கோவூர்",
+            "kovur kilar": "கோவூர்",
+            "nakkannaiyar": "நக்கண்ணை",
+            "நக்கண்ணையார்": "நக்கண்ணை",
+            "mudukannan sathanar": "முதுகண்ணன்",
+            "mudukannan": "முதுகண்ணன்",
+            "முதுகண்ணன் சாத்தனார்": "முதுகண்ணன்",
+            "pannan": "பண்ணன்",
+            "sirukudi kizhan pannan": "பண்ணன்",
+            "பண்ணன்": "பண்ணன்",
+            "ezhiniyathan": "எழினியாதன்",
+            "எழினியாதன்": "எழினியாதன்",
             "koperunchozhan": "கோப்பெருஞ்சோழன்",
             "கோப்பெருஞ்சோழன்": "கோப்பெருஞ்சோழன்",
             "paranar": "பரணர்",
@@ -481,6 +510,51 @@ class QueryProcessor:
                     pass
         return None
 
+    def _extract_verse_numbers(self, text: str) -> list[int]:
+        """Extract one or more explicit verse numbers (including plural 'Verses 2 and 18')."""
+        found: list[int] = []
+
+        # Plural patterns like 'Verses 2 and 18', 'Verses 2, 18', 'paadalgal 3, 10'
+        plural_match = re.search(
+            r'\b(?:verses|songs|poems|paadalgal|பாடல்கள்)\s+([\d,\sand&]+)',
+            text,
+            re.IGNORECASE,
+        )
+        if plural_match:
+            nums = [int(n) for n in re.findall(r'\b(\d{1,3})\b', plural_match.group(1))]
+            for n in nums:
+                if 1 <= n <= 400 and n not in found:
+                    found.append(n)
+            if found:
+                return found
+
+        single = self._extract_verse_number(text)
+        if single is not None:
+            found.append(single)
+        return found
+
+    def _is_out_of_scope_domain(self, text: str) -> bool:
+        """Detect explicit non-Purananuru works/topics when Purananuru itself is not referenced."""
+        lowered = text.lower()
+        # If user explicitly mentions Purananuru or asks about a Purananuru verse/poet, keep in-scope
+        if any(tok in lowered for tok in ("purananuru", "purananooru", "புறநானூறு", "puram")):
+            return False
+
+        # Explicit non-Purananuru Tamil works / epics / CS-only non-Sangam entities
+        non_purananuru_works = (
+            "tolkappiyam", "tholkappiyam", "தொல்காப்பியம்",
+            "porulathikaram", "பொருளதிகாரம்",
+            "tirukkural", "thirukkural", "திருக்குறள்",
+            "silappathikaram", "cilappatikaram", "சிலப்பதிகாரம்",
+            "kannagi", "kovalan", "கண்ணகி", "கோவலன்",
+            "manimekalai", "மணிமேகலை",
+            "pattupattu", "பத்துப்பாட்டு",
+            "akam thinai", "agananuru", "அகநானூறு",
+            "entirely of love poems", "love poetry set in akam",
+            "computer science", "docker", "kubernetes",
+        )
+        return any(w in lowered for w in non_purananuru_works)
+
     def _extract_canonical_theme_verse(self, text: str) -> int | None:
         """Resolve iconic canonical literary themes to specific verses."""
         lowered = text.lower()
@@ -507,9 +581,15 @@ class QueryProcessor:
         # Basic metadata extraction
         extracted_author = None
         extracted_thinai = None
-        extracted_verse_number = self._extract_verse_number(query)
+        extracted_verse_numbers = self._extract_verse_numbers(query)
+        extracted_verse_number = extracted_verse_numbers[0] if extracted_verse_numbers else None
         if extracted_verse_number is None:
-            extracted_verse_number = self._extract_canonical_theme_verse(query)
+            canonical_v = self._extract_canonical_theme_verse(query)
+            if canonical_v is not None:
+                extracted_verse_number = canonical_v
+                extracted_verse_numbers = [canonical_v]
+
+        is_out_of_scope_domain = self._is_out_of_scope_domain(query)
 
         lowered_q = query.lower()
         for k in sorted(self.known_authors.keys(), key=len, reverse=True):
@@ -534,7 +614,7 @@ class QueryProcessor:
             f"Processed query: '{query}' -> normalized: '{normalized}' | "
             f"script: {script} | is_thanglish: {is_thanglish} | transliterated: '{transliterated}' | "
             f"author: {extracted_author} | thinai: {extracted_thinai} | verse_number: {extracted_verse_number} | "
-            f"expansion: {lexical_expansion}"
+            f"verse_numbers: {extracted_verse_numbers} | oos_domain: {is_out_of_scope_domain} | expansion: {lexical_expansion}"
         )
 
         return ProcessedQuery(
@@ -547,6 +627,8 @@ class QueryProcessor:
             extracted_thinai=extracted_thinai,
             extracted_verse_number=extracted_verse_number,
             lexical_expansion=lexical_expansion,
+            extracted_verse_numbers=tuple(extracted_verse_numbers),
+            is_out_of_scope_domain=is_out_of_scope_domain,
         )
 
     def _is_garbage_query(self, text: str) -> bool:
@@ -608,10 +690,29 @@ class QueryProcessor:
             "tell", "me", "give", "explain", "describe", "according", "to", "between",
             "relationship", "concept", "philosophical", "king", "poet", "verse", "song",
             "meaning", "advice", "reason", "world", "food", "water", "land", "life", "and", "or",
-            "exist", "state", "say", "true", "false", "have", "has", "had"
+            "exist", "state", "say", "true", "false", "have", "has", "had",
+            "chapter", "contains", "couplets", "defining", "virtue", "primary", "focus",
+            "subject", "matter", "composed", "entirely", "love", "anthology", "ancient",
+            "epic", "narrates", "tragic", "story", "modern", "computer", "science", "stand",
+            "refers", "classical", "natural", "entity", "title", "royal", "epithet",
+            "dynasty", "belong", "belongs", "praise", "lineage", "governance", "depicts",
+            "father", "daughter", "marriage", "mother", "lamenting", "heroic", "battlefield",
+            "poverty", "continue", "despite", "advanced", "age", "grey", "hair",
+            "heroism", "valor", "bravery", "courage", "war", "peace", "generosity", "charity",
+            "friendship", "hospitality", "wisdom", "justice", "duty", "education", "death",
+            "mortality", "grief", "nature", "kindness", "patience", "ethics", "rule", "ruler",
         }
+        # Explicit conversational Thanglish grammar/slang markers (distinct from English quoting a Sangam phrase)
+        CONVERSATIONAL_THANGLISH = {
+            "epdi", "eppadi", "apdi", "ipdi", "pathi", "paththi", "pathiyana", "enna", "edhu", "ethu",
+            "solranga", "solla", "solli", "sollu", "sollunga", "iruku", "irukku", "irukanga",
+            "yaaru", "yaru", "paadal", "padal", "paattu", "paatu", "pattu", "thanglish",
+            "bro", "kaga", "kaaga", "athoda", "adhoda", "unaku", "enakku", "enaku", "alutha",
+            "natpu", "romba", "nalla", "illa", "illai", "paadina", "ketka", "thanni", "chiraiyil",
+        }
+        has_conv_thanglish = bool(words.intersection(CONVERSATIONAL_THANGLISH))
         english_count = sum(1 for w in words_list if w in ENGLISH_INDICATORS)
-        if english_count >= 3 and english_count > len(meaningful_thanglish_matches):
+        if english_count >= 3 and not has_conv_thanglish and english_count > len(meaningful_thanglish_matches):
             return False
 
         # Any explicit Thanglish vocabulary word (e.g. yaadhum, oorey, kadhal, pirivu, epdi)

@@ -13,7 +13,13 @@ export const GREETING_SUB = "Ask about a verse, a poet or a theme, in Tamil, Eng
 
 export const SCRIPT_LABELS = { tamil: "Tamil", latin: "English", mixed: "Mixed", unknown: "Unknown" };
 
-export const API = { config: "/api/config", chat: "/api/chat" };
+export const API = {
+  config: "/api/config",
+  chat: "/api/chat",
+  dictionary: "/api/dictionary",
+  verses: "/api/verses",
+  thinais: "/api/thinais",
+};
 
 // Scores are shown exactly as the backend sends them: same key, same value, no rounding.
 // The label only names the backend field. Add a line here if the backend exposes more.
@@ -23,6 +29,7 @@ export const SCORE_DEFS = [
   { key: "hybrid_score", label: "Hybrid score" },
   { key: "norm_dense_score", label: "Dense score (normalised by backend)" },
   { key: "norm_lexical_score", label: "Lexical score (normalised by backend)" },
+  { key: "fuzzy_score", label: "Fuzzy trigram score" },
   { key: "cosine_distance", label: "Cosine distance" },
   { key: "distance", label: "Distance" },
   { key: "similarity", label: "Similarity" },

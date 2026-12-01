@@ -78,7 +78,21 @@ function scoresBlock(v) {
   return box;
 }
 
+function buildGlossaryDetails(glossary) {
+  const gd = el("details", "gloss");
+  gd.append(el("summary", null, `Word-by-word glossary (${glossary.length})`));
+  glossary.forEach((g) => {
+    const item = el("div", "gloss-item");
+    item.append(el("b", null, g.phrase || ""));
+    const parts = [g.english, g.modern_tamil && `Tamil: ${g.modern_tamil}`, g.grammar && `[${g.grammar}]`].filter(Boolean);
+    if (parts.length) item.append(document.createTextNode(parts.join(" · ")));
+    gd.append(item);
+  });
+  return gd;
+}
+
 function sources(meta, results) {
+  const wrap = el("div", "src-wrap");
   const s = el("div", "src"); s.append(el("span", "slabel", "Cited verses"));
   results.forEach((v) => {
     const c = el("button", "vchip"); c.type = "button";
@@ -87,17 +101,53 @@ function sources(meta, results) {
     c.append(el("i", null, "Verse " + (v.verse_number ?? "?")), t, tip);
     c.onclick = () => openDrawer(v); s.append(c);
   });
-  return s;
+  wrap.append(s);
+
+  if (meta || results.length) {
+    const det = el("details", "rtrace");
+    const langLabel = meta ? (SCRIPT_LABELS[meta.script] || meta.script || "") : "";
+    det.append(el("summary", null, `Retrieval details (${results.length} verse${results.length === 1 ? "" : "s"}${langLabel ? " · " + langLabel : ""})`));
+    if (meta) det.append(renderMeta(meta));
+    const list = el("div", "scores-list");
+    results.forEach((v) => {
+      const cardBox = el("div", "score-card");
+      cardBox.append(el("div", "score-card-head", `Verse ${v.verse_number ?? "?"}${v.title ? " · " + v.title : ""}`));
+      cardBox.append(scoresBlock(v));
+      list.append(cardBox);
+    });
+    det.append(list);
+    wrap.append(det);
+  }
+  return wrap;
 }
-const citeClick = (get) => (e) => {
+const citeClick = (get) => async (e) => {
   const c = e.target.closest(".cite"); if (!c) return;
-  const v = (get() || []).find((r) => String(r.verse_number) === c.dataset.v); if (v) openDrawer(v);
+  const num = c.dataset.v;
+  const v = (get() || []).find((r) => String(r.verse_number) === num);
+  if (v) { openDrawer(v); return; }
+  if (!num) return;
+  try {
+    const res = await fetch(`${API.verses}/${encodeURIComponent(num)}`);
+    if (!res.ok) return;
+    openDrawer(await res.json());
+  } catch { /* ignore network errors for inline citation click */ }
 };
 function openDrawer(v) {
   const body = $("dbody"), d = card(v, true);
   d.querySelector("summary").addEventListener("click", (e) => e.preventDefault());
   body.replaceChildren(d); syncStars();
   $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false");
+  if (!v.glossary && v.verse_number != null) {
+    fetch(`${API.verses}/${encodeURIComponent(v.verse_number)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((full) => {
+        if (!full || !Array.isArray(full.glossary) || !full.glossary.length) return;
+        v.glossary = full.glossary;
+        const vbody = d.querySelector(".vbody");
+        if (vbody && !vbody.querySelector(".gloss") && body.contains(d)) vbody.append(buildGlossaryDetails(full.glossary));
+      })
+      .catch(() => { /* glossary optional */ });
+  }
 }
 const closeDrawer = () => { $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); };
 
@@ -136,6 +186,7 @@ function card(v, open) {
     });
     body.append(tabs, pane);
   }
+  if (Array.isArray(v.glossary) && v.glossary.length) body.append(buildGlossaryDetails(v.glossary));
   d.append(body);
   return d;
 }
@@ -203,10 +254,11 @@ async function send(text) {
 
   let an = null, tx = null, st = null, raw = "", found = null;
   try {
+    const thinai = $("thinaiFilter")?.value || null;
     const res = await fetch(API.chat, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text, provider, top_k: +$("k").value }), signal: ctl.signal,
+      body: JSON.stringify({ message: text, provider, top_k: +$("k").value, thinai }), signal: ctl.signal,
     });
     if (!res.ok || !res.body) throw new Error("Server returned " + res.status);
 
@@ -238,6 +290,16 @@ async function send(text) {
         else if (ev.type === "notice") {
           if (ev.kind === "retrieval_only" && an) { an.remove(); an = tx = st = null; }
           turn.notes.push({ kind: "note", text: ev.text }); bot().append(el("p", "note", ev.text));
+          if (ev.kind === "no_results") {
+            const chips = el("div", "src"); chips.append(el("span", "slabel", "Try asking"));
+            EXAMPLES.slice(0, 3).forEach((ex) => {
+              const b = el("button", "vchip"); b.type = "button";
+              b.append(el("span", "t", ex));
+              b.onclick = () => ask(ex);
+              chips.append(b);
+            });
+            bot().append(chips);
+          }
         }
         else if (ev.type === "error") { turn.notes.push({ kind: "warn", text: ev.text }); bot().append(el("div", "warn", "⚠️ " + ev.text)); }
         if (follow) scrollDown();
@@ -332,6 +394,53 @@ function showPanel(v) {
       const b = el("button", "tile"); b.type = "button"; if (c.img) b.style.setProperty("--im", `url(/img/${c.img}.webp)`); if (c.pos) b.style.setProperty("--ipos", c.pos);
       b.append(el("b", null, c.t), el("span", null, c.d)); b.onclick = () => ask(c.q); box.append(b);
     });
+  } else if (v === "dictionary") {
+    head("Word Dictionary", "Search 9,597 Sangam word-by-word glossary entries in Tamil, Thanglish, or English.");
+    const box = el("form", "dict-box");
+    const inp = el("input"); inp.type = "search"; inp.placeholder = "Search word or meaning (e.g. கேளிர், kelir, generosity)...";
+    inp.setAttribute("aria-label", "Search dictionary");
+    const go = el("button", "vchip", "Search"); go.type = "submit";
+    const list = el("div", "blist");
+    const runLookup = async (term) => {
+      const qTerm = term.trim();
+      list.replaceChildren();
+      if (!qTerm) { list.append(el("p", "note", "Enter a Tamil, Thanglish, or English word to look up.")); return; }
+      list.append(el("p", "note", "Searching glossary..."));
+      try {
+        const res = await fetch(`${API.dictionary}?q=${encodeURIComponent(qTerm)}&limit=25`);
+        if (!res.ok) throw new Error("Lookup failed (" + res.status + ")");
+        const data = await res.json();
+        list.replaceChildren();
+        if (!data.entries || !data.entries.length) {
+          list.append(el("p", "note", `No dictionary entries matched "${qTerm}".`));
+          return;
+        }
+        data.entries.forEach((entry) => {
+          const item = el("div", "dict-entry");
+          const top = el("div", "dict-entry-head");
+          top.append(el("span", "dict-phrase", entry.phrase || ""));
+          const vbtn = el("button", "vchip", `Verse ${entry.verse_number}`); vbtn.type = "button";
+          vbtn.onclick = async () => {
+            try {
+              const r = await fetch(`${API.verses}/${encodeURIComponent(entry.verse_number)}`);
+              if (r.ok) openDrawer(await r.json());
+            } catch { /* ignore */ }
+          };
+          top.append(vbtn);
+          item.append(top);
+          if (entry.english) item.append(el("div", null, entry.english));
+          const metaParts = [entry.modern_tamil && `Tamil: ${entry.modern_tamil}`, entry.grammar && `Grammar: ${entry.grammar}`, entry.poet && `Poet: ${entry.poet}`].filter(Boolean);
+          if (metaParts.length) item.append(el("div", "dict-meta", metaParts.join(" · ")));
+          list.append(item);
+        });
+      } catch (err) {
+        list.replaceChildren(el("div", "warn", "⚠️ Could not query dictionary: " + err.message));
+      }
+    };
+    box.onsubmit = (e) => { e.preventDefault(); runLookup(inp.value); };
+    box.append(inp, go);
+    panel.append(box, list);
+    list.append(el("p", "note", "Try searching கேளிர், புறநானூறு, kelir, friendship, or bravery."));
   } else {
     head("Bookmarks", "Verses you have saved in this browser.");
     if (!bms.length) { const e = el("div", "empty"); const i = el("img"); i.src = "img/icon.png"; i.width = i.height = 56; i.alt = ""; e.append(i, el("p", null, "Tap ☆ on any verse to keep it here.")); panel.append(e); return; }
@@ -405,7 +514,20 @@ CARDS.forEach((c, i) => {
   $("cards").append(b);
 });
 
-renderHist(); loadProviders();
+async function loadThinais() {
+  const sel = $("thinaiFilter");
+  if (!sel) return;
+  try {
+    const data = await (await fetch(API.thinais)).json();
+    (data.thinais || []).forEach((t) => {
+      const opt = el("option", null, `${t.label} (${t.count})`);
+      opt.value = t.key;
+      sel.append(opt);
+    });
+  } catch { /* thinai filter remains All Thinais */ }
+}
+
+renderHist(); loadProviders(); loadThinais();
 
 /* ---------- 3D interaction: tilt + shine, pointer parallax, ink splash, quill dust ---------- */
 if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce) {

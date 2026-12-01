@@ -4,35 +4,33 @@ PURANANURU RAG - API ROUTER & ENDPOINTS
 ====================================================================================================
 
 PURPOSE:
-    Defines REST API endpoints and Pydantic schemas for the Purananuru RAG service (POST /api/query).
+    Defines REST API endpoints for the Purananuru RAG service:
+    - POST /api/query
+    - GET  /api/dictionary
+    - GET  /api/verses/{verse_number}
+    - GET  /api/thinais
 
 EXECUTION ROLE:
     [Production Core Pipeline] - API endpoint router handling HTTP request payload validation and response building.
-
-TECHNIQUES & ALGORITHMS:
-    - FastAPI APIRouter: Handles request routing and dependency injection of DB sessions.
-    - Pydantic V2 Models & Field Validators: Ensures non-empty payload validation and type enforcement.
-
-HOW IT WORKS:
-    1. Validates POST /api/query JSON request body using QueryRequest model.
-    2. Instantiates QueryProcessor to normalize, classify script, and transliterate Thanglish.
-    3. Executes HybridRetrievalService.search() on effective query string.
-    4. Constructs structured QueryResponse containing query metadata, retrieval info, and candidate verses.
-
-LOGGING & ERROR TRACING:
-    Logs request processing start, effective query used, candidate counts, and HTTP errors to app.log.
 ====================================================================================================
 """
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, Field, field_validator
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.rag.embedding import EmbeddingService
 from app.rag.hybrid_retrieval import HybridRetrievalService
 from app.rag.query_processing import QueryProcessor
-from app.rag.embedding import EmbeddingService
 from app.rag.reranker import RerankerService
+from app.schemas.query import (
+    QueryProcessedInfo,
+    QueryRequest,
+    QueryResponse,
+    RetrievalInfo,
+    VerseResultItem,
+)
+from app.services.catalog import get_verse_by_number, list_thinais, lookup_dictionary
 from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -56,58 +54,8 @@ def get_reranker_service() -> RerankerService:
         _reranker_service = RerankerService()
     return _reranker_service
 
+
 router = APIRouter()
-
-
-class QueryRequest(BaseModel):
-    query: str = Field(..., description="User search query string.")
-
-    @field_validator("query")
-    @classmethod
-    def query_must_not_be_empty(cls, v: str) -> str:
-        if not v or not v.strip():
-            raise ValueError("Query cannot be empty or whitespace-only.")
-        return v
-
-
-class QueryProcessedInfo(BaseModel):
-    original: str
-    normalized: str
-    script: str
-    is_thanglish: bool
-    transliterated: str | None = None
-    extracted_author: str | None = None
-    extracted_thinai: str | None = None
-
-
-class RetrievalInfo(BaseModel):
-    method: str = "hybrid"
-    candidate_count: int
-
-
-class VerseResultItem(BaseModel):
-    verse_id: int
-    verse_number: int
-    title: str
-    poet: str | None = None
-    text_original: str
-    explanation_tamil: str
-    explanation_english: str
-    thinai: str | None = None
-    thurai: str | None = None
-    similarity: float
-    dense_rank: int | None = None
-    lexical_rank: int | None = None
-    lexical_score: float | None = None
-    norm_dense_score: float
-    norm_lexical_score: float
-    hybrid_score: float
-
-
-class QueryResponse(BaseModel):
-    query: QueryProcessedInfo
-    retrieval: RetrievalInfo
-    results: list[VerseResultItem]
 
 
 @router.post("/query", response_model=QueryResponse, status_code=status.HTTP_200_OK)
@@ -116,14 +64,13 @@ def query_rag(
     db: Session = Depends(get_db),
 ) -> QueryResponse:
     """
-    Query API V1: Process incoming user query, execute Hybrid Retrieval V1,
+    Query API V1: Process incoming user query, execute Hybrid Retrieval,
     and return candidate verses with similarity and hybrid scores.
     """
     try:
-        processor = _query_processor
-        processed = processor.process(request.query)
+        processed = _query_processor.process(request.query)
+        effective_thinai = request.thinai.strip() if (request.thinai and request.thinai.strip()) else processed.extracted_thinai
 
-        # Preserve original/normalized user query throughout retrieval and reranking
         retrieval_service = HybridRetrievalService(
             db,
             embedding_service=get_embedding_service(),
@@ -133,11 +80,14 @@ def query_rag(
             query=processed.normalized_query,
             transliterated_query=processed.transliterated_query,
             script_type=processed.script,
-            top_k=50,
+            top_k=request.top_k,
             poet=processed.extracted_author,
-            thinai=processed.extracted_thinai,
+            thinai=effective_thinai,
             verse_number=processed.extracted_verse_number,
             lexical_expansion=processed.lexical_expansion,
+            is_thanglish=processed.is_thanglish,
+            verse_numbers=processed.extracted_verse_numbers,
+            is_out_of_scope=processed.is_out_of_scope_domain,
         )
 
         return QueryResponse(
@@ -148,7 +98,10 @@ def query_rag(
                 is_thanglish=processed.is_thanglish,
                 transliterated=processed.transliterated_query,
                 extracted_author=processed.extracted_author,
-                extracted_thinai=processed.extracted_thinai,
+                extracted_thinai=effective_thinai,
+                extracted_verse_number=processed.extracted_verse_number,
+                extracted_verse_numbers=list(processed.extracted_verse_numbers),
+                is_out_of_scope=processed.is_out_of_scope_domain,
             ),
             retrieval=RetrievalInfo(
                 method="hybrid",
@@ -168,3 +121,43 @@ def query_rag(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Internal server error occurred while processing query.",
         )
+
+
+@router.get("/dictionary", status_code=status.HTTP_200_OK)
+def search_dictionary(
+    q: str = Query(..., min_length=1, max_length=200, description="Tamil, Thanglish, or English word/phrase"),
+    limit: int = Query(20, ge=1, le=50),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Look up Sangam Tamil word-by-word glossary entries."""
+    try:
+        entries = lookup_dictionary(
+            db,
+            q,
+            limit=limit,
+            transliterator=_query_processor.transliteration_service,
+        )
+        return {"query": q, "count": len(entries), "entries": entries}
+    except Exception:
+        logger.exception("Dictionary lookup failed.")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Dictionary lookup error.",
+        )
+
+
+@router.get("/verses/{verse_number}", status_code=status.HTTP_200_OK)
+def get_verse(verse_number: int, db: Session = Depends(get_db)) -> dict:
+    """Retrieve a single Purananuru verse and its word-by-word glossary by verse number (1..400)."""
+    if verse_number < 1 or verse_number > 400:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Verse number must be between 1 and 400.")
+    verse = get_verse_by_number(db, verse_number)
+    if verse is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Verse {verse_number} not found.")
+    return verse
+
+
+@router.get("/thinais", status_code=status.HTTP_200_OK)
+def get_thinais(db: Session = Depends(get_db)) -> dict:
+    """List canonical Sangam Puram thinai filters and their corpus verse counts."""
+    return {"thinais": list_thinais(db)}

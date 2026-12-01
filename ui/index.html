@@ -33,6 +33,7 @@
       <nav id="nav" class="nav" aria-label="Sections">
         <button type="button" data-v="chat" aria-current="page">AI Literature Assistant</button>
         <button type="button" data-v="collections">Literary Collections</button>
+        <button type="button" data-v="dictionary">Word Dictionary</button>
         <button type="button" data-v="bookmarks">Bookmarks</button>
       </nav>
       <h2 class="hh">Chat History</h2>
@@ -81,6 +82,11 @@
               <div id="setmenu" class="menu" hidden>
                 <label>Verses to retrieve <b id="kval">3</b><input id="k" type="range" min="1" max="5" step="1"
                     value="3"></label>
+                <label class="tlabel" for="thinaiFilter">Thinai filter
+                  <select id="thinaiFilter" aria-label="Filter by Thinai">
+                    <option value="">All Thinais</option>
+                  </select>
+                </label>
               </div>
             </div>
             <span class="sp"></span>

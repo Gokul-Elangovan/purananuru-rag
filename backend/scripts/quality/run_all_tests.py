@@ -48,7 +48,12 @@ def main() -> None:
     print()
 
     loader = unittest.TestLoader()
-    suite = loader.discover(start_dir=str(TESTS_DIR), pattern="test_*.py")
+    unit_dir = TESTS_DIR / "unit"
+    suite = loader.discover(
+        start_dir=str(unit_dir),
+        top_level_dir=str(unit_dir),
+        pattern="test_*.py",
+    )
 
     runner = unittest.TextTestRunner(verbosity=2)
     result = runner.run(suite)

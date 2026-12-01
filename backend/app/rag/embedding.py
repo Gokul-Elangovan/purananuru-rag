@@ -41,7 +41,11 @@ class EmbeddingService:
         try:
             from sentence_transformers import SentenceTransformer
             logger.info(f"Loading dense embedding model: {MODEL_NAME}")
-            self.model = SentenceTransformer(MODEL_NAME)
+            try:
+                # Prefer local cache first so offline/cached startups avoid 60s+ hub network timeouts.
+                self.model = SentenceTransformer(MODEL_NAME, local_files_only=True)
+            except Exception:
+                self.model = SentenceTransformer(MODEL_NAME)
             self.is_available = True
             logger.info(f"Loaded embedding model successfully: {MODEL_NAME}")
         except Exception as exc:
