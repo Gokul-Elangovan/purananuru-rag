@@ -28,6 +28,7 @@ LOGGING & ERROR TRACING:
 
 import os
 import sys
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 # Ensure backend folder is in sys.path when executed directly
@@ -44,18 +45,19 @@ from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    logger.info("🚀 Purananuru RAG FastAPI application startup complete. API router mounted at /api.")
+    yield
+    logger.info("🛑 Purananuru RAG FastAPI application shutting down.")
+
+
 app = FastAPI(
     title="Purananuru RAG API",
     version="0.1.0",
+    lifespan=lifespan,
 )
-
-@app.on_event("startup")
-def on_startup() -> None:
-    logger.info("🚀 Purananuru RAG FastAPI application startup complete. API router mounted at /api.")
-
-@app.on_event("shutdown")
-def on_shutdown() -> None:
-    logger.info("🛑 Purananuru RAG FastAPI application shutting down.")
 
 _allowed_origins = [
     origin.strip()

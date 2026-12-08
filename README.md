@@ -642,6 +642,26 @@ The hybrid retrieval engine (with `HyDE` and local cross-encoder disabled for su
 
 ---
 
+## 🧠 Engineering Decisions & Trade-offs
+
+| Decision | Choice Made | Alternative Considered | Rationale & Trade-off |
+|---|---|---|---|
+| **Vector + Lexical Storage** | Single **PostgreSQL 16** instance (`pgvector` HNSW + `TSVECTOR` GIN + `pg_trgm`) | Dedicated vector DB (Qdrant/Pinecone) + separate Postgres | Eliminates cross-database sync complexity and keeps relational verse/glossary joins transactional; trades off horizontal sharding at multi-million-vector scale. |
+| **Score Fusion** | **Reciprocal Rank Fusion (RRF)** (`0.65` dense, `0.30` keyword, `0.05` fuzzy, `k=20`) | Raw cosine + BM25 linear combination | Rank-based fusion avoids score-scale mismatch between cosine similarity and Postgres `ts_rank` across Tamil, English, and Thanglish queries. |
+| **Cross-Encoder Reranking** | Rerank only `RERANK_TOP_N = 10` candidates (`BAAI/bge-reranker-v2-m3`) | Rerank all 50 fused candidates | Bounds cross-encoder CPU/GPU latency per request while preserving precision on the top-10 results. |
+| **LLM Resilience** | Multi-provider streaming (**Sarvam AI** / **Claude Haiku**) with retryable error classification & exponential backoff | Single-provider synchronous completion | Prevents single-vendor outages from breaking chat UX; adds provider-normalization complexity. |
+
+---
+
+## ⚠️ Known Limitations & Future Improvements
+
+- **Synchronous Request Path:** Database queries (`pg8000` + SQLAlchemy `Session`) and LLM HTTP calls currently run synchronously; migrating to `asyncpg` + `httpx.AsyncClient` will improve concurrency under load.
+- **Query & Embedding Caching:** Repeated queries recompute embeddings and retrieval; adding a Redis cache layer will reduce p95 latency and embedding overhead.
+- **Containerized API Service:** `docker-compose.yml` currently provisions PostgreSQL (`pgvector:pg16`); adding a backend `Dockerfile` and pinned dependencies will enable one-command full-stack deployment.
+- **Rate Limiting & Request Tracing:** Adding per-IP rate limiting on `/api/query` and `X-Request-ID` correlation headers for end-to-end latency observability.
+
+---
+
 ## 📜 License, Security & Attribution
 
 - **License**: Released under the [MIT License](./LICENSE).
