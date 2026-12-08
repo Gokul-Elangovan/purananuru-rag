@@ -3,6 +3,7 @@ from datetime import datetime
 from sqlalchemy import (
     BigInteger,
     DateTime,
+    FetchedValue,
     ForeignKey,
     Integer,
     Text,
@@ -62,6 +63,7 @@ class Verse(Base):
 
     search_vector: Mapped[Any] = mapped_column(
         TSVECTOR,
+        FetchedValue(),
         deferred=True,
     )
 
